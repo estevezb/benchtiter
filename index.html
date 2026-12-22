@@ -1,0 +1,3597 @@
+<!DOCTYPE html>
+<!--
+BenchTiter — Copyright (c) 2026 Brian Estevez. All Rights Reserved.
+Free to use in the browser for educational purposes; provided "as is" without warranty of any kind.
+No permission is granted to copy, modify, redistribute, or use commercially without prior written consent.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BenchTiter — Biology Lab Companion</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --border: #d0d7de;
+      --text: #1f2328;
+      --muted: #59636e;
+      --primary: #0f5c78;
+      --primary-dark: #0a4257;
+      --accent: #e6f3f7;
+
+      /* Distinct Panel / Tab Themes */
+      --p1a: #0f5c78;
+      --p1a-soft: #e6f4f8;
+      --p1b: #3b5bdb;
+      --p1b-soft: #edf2ff;
+      --p1c: #b45309;
+      --p1c-soft: #fef3c7;
+      --p2: #6d28d9;
+      --p2-soft: #f3e8ff;
+      --p3: #1b7f4c;
+      --p3-soft: #e6f7ee;
+      --p5: #0369a1;
+      --p5-soft: #e0f2fe;
+
+      --ok-bg: #dafbe1;
+      --ok-border: #2da44e;
+      --ok-text: #116329;
+      --warn-bg: #fff8c5;
+      --warn-border: #bf8700;
+      --warn-text: #6a4c00;
+      --err-bg: #ffebe9;
+      --err-border: #cf222e;
+      --err-text: #82071e;
+      --dial-red: #c92a2a;
+      --radius: 10px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 1.05rem 1.25rem;
+      border-bottom: 4px solid var(--primary-dark);
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .brand {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .tagline {
+      font-size: 0.92rem;
+      opacity: 0.92;
+      margin: 0.15rem 0 0;
+    }
+
+    nav.tabs {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tabs-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      padding: 0.5rem 1rem 0;
+    }
+
+    .tab-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid transparent;
+      border-bottom: none;
+      border-radius: 8px 8px 0 0;
+      padding: 0.6rem 0.95rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .tab-btn:hover { color: var(--text); background: var(--bg); }
+
+    .tab-btn.active {
+      background: var(--bg);
+      color: var(--primary);
+      border-color: var(--border);
+      position: relative;
+      top: 1px;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 1.15rem auto 2.5rem;
+      padding: 0 1rem;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* ---------- Qualitative Readiness Gauge Strip (Zero Numbers) ---------- */
+    .gauge-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.75rem 1rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    .gauge-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .gauge-heading {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .ctrl-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .btn-xs {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.28rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-xs:hover {
+      background: var(--accent);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .gauge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.65rem;
+    }
+
+    .gauge-grid.single-gauge {
+      grid-template-columns: minmax(220px, 340px);
+    }
+
+    .gauge-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 0.45rem 0.75rem;
+      background: #fbfcfd;
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .gauge-card.p1a { border-left-color: var(--p1a); }
+    .gauge-card.p1b { border-left-color: var(--p1b); }
+    .gauge-card.p1c { border-left-color: var(--p1c); }
+    .gauge-card.p2  { border-left-color: var(--p2); }
+    .gauge-card.p3  { border-left-color: var(--p3); }
+
+    .gauge-card.calibrated {
+      background: #f0fdf4;
+      box-shadow: 0 0 0 2px rgba(45, 164, 78, 0.22);
+    }
+
+    .gauge-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      min-width: 0;
+    }
+
+    .gauge-label {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .gauge-state {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .gauge-card.calibrated .gauge-state {
+      color: var(--ok-text);
+      font-weight: 600;
+    }
+
+    .dial-svg {
+      width: 68px;
+      height: 40px;
+      flex-shrink: 0;
+      overflow: visible;
+    }
+
+    .dial-needle {
+      transform-origin: 40px 36px;
+      transition: transform 0.55s cubic-bezier(0.34, 1.35, 0.64, 1);
+    }
+
+    /* ---------- Panel Selector Dropdown Toolbar ---------- */
+    .panel-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.7rem 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .panel-toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .panel-toolbar-left label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      white-space: nowrap;
+    }
+
+    .panel-toolbar-left select {
+      max-width: 440px;
+      font-weight: 600;
+    }
+
+    /* ---------- Collapsible & Standalone Visually Distinct Panels ---------- */
+    details.panel-card,
+    article.page-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--primary);
+      border-radius: var(--radius);
+      margin-bottom: 1rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      overflow: hidden;
+    }
+
+    details.panel-1a { border-left-color: var(--p1a); }
+    details.panel-1b { border-left-color: var(--p1b); }
+    details.panel-1c { border-left-color: var(--p1c); }
+    article.page-2   { border-left-color: var(--p2); }
+    article.page-3   { border-left-color: var(--p3); }
+    article.page-5   { border-left-color: var(--p5); }
+
+    summary.panel-summary,
+    .page-card-header {
+      list-style: none;
+      padding: 0.85rem 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    summary.panel-summary {
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s ease;
+    }
+
+    summary.panel-summary::-webkit-details-marker { display: none; }
+
+    details.panel-1a > summary.panel-summary { background: var(--p1a-soft); }
+    details.panel-1b > summary.panel-summary { background: var(--p1b-soft); }
+    details.panel-1c > summary.panel-summary { background: var(--p1c-soft); }
+    article.page-2 > .page-card-header { background: var(--p2-soft); border-bottom: 1px solid var(--border); }
+    article.page-3 > .page-card-header { background: var(--p3-soft); border-bottom: 1px solid var(--border); }
+    article.page-5 > .page-card-header { background: var(--p5-soft); border-bottom: 1px solid var(--border); }
+
+    details.panel-card[open] > summary.panel-summary {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .summary-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.7rem;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .panel-badge {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #ffffff;
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .panel-1a .panel-badge { background: var(--p1a); }
+    .panel-1b .panel-badge { background: var(--p1b); }
+    .panel-1c .panel-badge { background: var(--p1c); }
+    .page-2 .panel-badge   { background: var(--p2); }
+    .page-3 .panel-badge   { background: var(--p3); }
+    .page-5 .panel-badge   { background: var(--p5); }
+
+    .panel-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .thumb-link {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      border-radius: 6px;
+      background: #ffffff;
+      padding: 2px;
+      line-height: 0;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .thumb-link:hover {
+      transform: scale(1.06);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .panel-thumb {
+      height: 40px;
+      width: auto;
+      max-width: 72px;
+      object-fit: contain;
+      border-radius: 4px;
+      display: block;
+    }
+
+    .summary-right {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-shrink: 0;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #cfd7e0;
+      border: 1.5px solid #9aa4b2;
+      display: inline-block;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .status-dot.lvl1 { background: #f59f00; border-color: #d97706; }
+    .status-dot.lvl2 { background: #3b82f6; border-color: #1d4ed8; }
+    .status-dot.lvl3 { background: #2da44e; border-color: #1a7f37; }
+
+    .chevron {
+      font-size: 1rem;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+      display: inline-block;
+    }
+
+    details.panel-card[open] .chevron {
+      transform: rotate(90deg);
+    }
+
+    .panel-body {
+      padding: 1.15rem 1.25rem 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-desc {
+      margin: 0 0 1rem;
+      font-size: 0.91rem;
+      color: var(--text);
+      background: #f8fafc;
+      border-left: 3px solid var(--border);
+      padding: 0.55rem 0.78rem;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .panel-1a .card-desc { border-left-color: var(--p1a); }
+    .panel-1b .card-desc { border-left-color: var(--p1b); }
+    .panel-1c .card-desc { border-left-color: var(--p1c); }
+    .page-2 .card-desc   { border-left-color: var(--p2); }
+    .page-3 .card-desc   { border-left-color: var(--p3); }
+    .page-5 .card-desc   { border-left-color: var(--p5); }
+
+    .inst-tag {
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: var(--primary-dark);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.75rem;
+    }
+
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .field-label {
+      display: block;
+      line-height: 1.35;
+    }
+
+    .field-label sub,
+    h2 sub,
+    button sub {
+      font-size: 0.74em;
+      line-height: 0;
+      vertical-align: sub;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    select,
+    textarea {
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      padding: 0.48rem 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #ffffff;
+      color: var(--text);
+      width: 100%;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid rgba(15, 92, 120, 0.25);
+      border-color: var(--primary);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 0.95rem;
+      align-items: center;
+    }
+
+    button.btn {
+      font-family: var(--font-sans);
+      font-size: 0.89rem;
+      font-weight: 600;
+      padding: 0.5rem 0.95rem;
+      border-radius: 6px;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    button.btn:hover { background: var(--primary-dark); }
+
+    button.btn-secondary {
+      background: var(--surface);
+      color: var(--primary);
+      border-color: var(--border);
+    }
+
+    button.btn-secondary:hover { background: var(--accent); border-color: var(--primary); }
+
+    button.btn-danger-outline {
+      background: var(--surface);
+      color: var(--err-text);
+      border-color: #f0b8bd;
+    }
+
+    button.btn-danger-outline:hover {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+    }
+
+    .seg-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+
+    .seg-toggle button {
+      border: none;
+      background: var(--surface);
+      color: var(--muted);
+      padding: 0.42rem 0.9rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .seg-toggle button.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .result-box {
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.92rem;
+    }
+
+    .result-box.ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .result-box.warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .result-box.err {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    .mono { font-family: var(--font-mono); }
+
+    .step-line {
+      font-family: var(--font-mono);
+      font-size: 0.87rem;
+      background: rgba(255, 255, 255, 0.72);
+      padding: 0.45rem 0.65rem;
+      border-radius: 5px;
+      margin-top: 0.45rem;
+      overflow-x: auto;
+    }
+
+    .dial-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      align-items: center;
+      margin-top: 1rem;
+      padding: 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fbfcfd;
+    }
+
+    .dial-window {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      background: #1f2328;
+      padding: 0.55rem;
+      border-radius: 8px;
+      min-width: 78px;
+      align-items: center;
+    }
+
+    .dial-slot {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .dial-slot select {
+      width: 54px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+      padding: 0.25rem 0.2rem;
+      border: 2px solid #444c56;
+      background: #ffffff;
+      color: #111111;
+    }
+
+    .dial-slot.red-digit select {
+      color: var(--dial-red);
+      border-color: var(--dial-red);
+      background: #fff5f5;
+    }
+
+    .dial-legend {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      margin-top: 0.85rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      background: var(--surface);
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.46rem 0.58rem;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    th {
+      background: var(--bg);
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .callout-trap {
+      margin-top: 0.85rem;
+      padding: 0.7rem 0.9rem;
+      border-left: 4px solid var(--primary);
+      background: var(--accent);
+      border-radius: 0 6px 6px 0;
+      font-size: 0.88rem;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.65rem;
+      margin-top: 0.75rem;
+    }
+
+    .stat-tile {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.6rem 0.75rem;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+    }
+
+    .stat-val {
+      font-family: var(--font-mono);
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 0.15rem;
+    }
+
+    .sub-section {
+      margin-top: 1.35rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .sub-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .sub-head h3 {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--primary-dark);
+    }
+
+    .inline-group-input {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .inline-group-input input {
+      width: 165px;
+      padding: 0.3rem 0.5rem;
+      font-size: 0.84rem;
+    }
+
+    .btn-del-row {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--err-text);
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 700;
+      padding: 0.12rem 0.42rem;
+      font-size: 0.82rem;
+    }
+
+    .btn-del-row:hover {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+    }
+
+    /* ---------- Tab 5: Data Plotter ---------- */
+    .plot-table-cell-input {
+      width: 100%;
+      min-width: 90px;
+      border: 1px solid transparent;
+      background: transparent;
+      padding: 0.25rem 0.35rem;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      border-radius: 4px;
+    }
+
+    .plot-table-cell-input:focus {
+      background: #ffffff;
+      border-color: var(--primary);
+      outline: none;
+    }
+
+    .plot-table-head-input {
+      width: 100%;
+      min-width: 110px;
+      border: 1px solid #c5d0dc;
+      background: #ffffff;
+      padding: 0.28rem 0.4rem;
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--primary-dark);
+      border-radius: 4px;
+    }
+
+    .plot-cell-bad {
+      background: var(--err-bg) !important;
+      border-color: var(--err-border) !important;
+    }
+
+    .plot-stage {
+      margin-top: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 0.75rem;
+      overflow-x: auto;
+    }
+
+    .plot-svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .checkbox-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .checkbox-inline input {
+      width: auto;
+      cursor: pointer;
+    }
+
+    .paste-box {
+      margin-top: 0.75rem;
+      padding: 0.85rem;
+      border: 1px dashed var(--primary);
+      border-radius: 8px;
+      background: #f8fbfd;
+    }
+
+    .copy-feedback {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ok-text);
+      margin-left: 0.3rem;
+    }
+
+    .dev-placeholder {
+      text-align: center;
+      padding: 2.5rem 1.25rem;
+      font-size: 1.05rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    footer {
+      max-width: 1100px;
+      margin: 0 auto 2rem;
+      padding: 0.85rem 1rem 0;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    footer a { color: var(--primary); }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <h1 class="brand">BenchTiter</h1>
+      <p class="tagline">Biology Lab Companion — Units, Labware, Dilutions &amp; Data Plotting</p>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="BenchTiter Tools">
+  <div class="tabs-inner">
+    <button class="tab-btn active" data-tab="tool1">1. Units, Labware &amp; Dilutions</button>
+    <button class="tab-btn" data-tab="tool2">2. Micropipettes</button>
+    <button class="tab-btn" data-tab="tool3">3. Water-Mass Check</button>
+    <button class="tab-btn" data-tab="tool4">4. Live Counter</button>
+    <button class="tab-btn" data-tab="tool5">5. Data Plotter</button>
+  </div>
+</nav>
+
+<main>
+  <!-- ==================== TAB 1: UNITS, BASIC LABWARE & DILUTIONS ==================== -->
+  <section id="tool1" class="tab-panel active">
+
+    <!-- QUALITATIVE READINESS GAUGE STRIP (3 GAUGES) -->
+    <section class="gauge-strip" aria-label="Practice Readiness Gauges">
+      <div class="gauge-top">
+        <span class="gauge-heading">Practice Readiness</span>
+        <div class="ctrl-group">
+          <button type="button" class="btn-xs" id="btn-mute-1" aria-pressed="false" title="Toggle audio">Audio: On</button>
+          <button type="button" class="btn-xs" id="btn-reset-g1">Reset Gauges</button>
+        </div>
+      </div>
+
+      <div class="gauge-grid">
+        <div class="gauge-card p1a" id="gcard-1A">
+          <div class="gauge-meta">
+            <span class="gauge-label">1A. Metric Units</span>
+            <span class="gauge-state" id="gstate-1A">Starting</span>
+          </div>
+          <svg class="dial-svg" viewBox="0 0 80 44" aria-hidden="true">
+            <path d="M 10 36 A 30 30 0 0 1 25 10.02" fill="none" stroke="#e5e7eb" stroke-width="6"/>
+            <path d="M 25 10.02 A 30 30 0 0 1 55 10.02" fill="none" stroke="#fde68a" stroke-width="6"/>
+            <path d="M 55 10.02 A 30 30 0 0 1 70 36" fill="none" stroke="#4ade80" stroke-width="6"/>
+            <g class="dial-needle" id="needle-1A" style="transform: rotate(-75deg);">
+              <line x1="40" y1="36" x2="40" y2="11" stroke="#1f2328" stroke-width="2.4" stroke-linecap="round"/>
+            </g>
+            <circle cx="40" cy="36" r="3.6" fill="#1f2328"/>
+          </svg>
+        </div>
+
+        <div class="gauge-card p1b" id="gcard-1B">
+          <div class="gauge-meta">
+            <span class="gauge-label">1B. Basic Labware</span>
+            <span class="gauge-state" id="gstate-1B">Starting</span>
+          </div>
+          <svg class="dial-svg" viewBox="0 0 80 44" aria-hidden="true">
+            <path d="M 10 36 A 30 30 0 0 1 25 10.02" fill="none" stroke="#e5e7eb" stroke-width="6"/>
+            <path d="M 25 10.02 A 30 30 0 0 1 55 10.02" fill="none" stroke="#fde68a" stroke-width="6"/>
+            <path d="M 55 10.02 A 30 30 0 0 1 70 36" fill="none" stroke="#4ade80" stroke-width="6"/>
+            <g class="dial-needle" id="needle-1B" style="transform: rotate(-75deg);">
+              <line x1="40" y1="36" x2="40" y2="11" stroke="#1f2328" stroke-width="2.4" stroke-linecap="round"/>
+            </g>
+            <circle cx="40" cy="36" r="3.6" fill="#1f2328"/>
+          </svg>
+        </div>
+
+        <div class="gauge-card p1c" id="gcard-1C">
+          <div class="gauge-meta">
+            <span class="gauge-label">1C. Dilutions</span>
+            <span class="gauge-state" id="gstate-1C">Starting</span>
+          </div>
+          <svg class="dial-svg" viewBox="0 0 80 44" aria-hidden="true">
+            <path d="M 10 36 A 30 30 0 0 1 25 10.02" fill="none" stroke="#e5e7eb" stroke-width="6"/>
+            <path d="M 25 10.02 A 30 30 0 0 1 55 10.02" fill="none" stroke="#fde68a" stroke-width="6"/>
+            <path d="M 55 10.02 A 30 30 0 0 1 70 36" fill="none" stroke="#4ade80" stroke-width="6"/>
+            <g class="dial-needle" id="needle-1C" style="transform: rotate(-75deg);">
+              <line x1="40" y1="36" x2="40" y2="11" stroke="#1f2328" stroke-width="2.4" stroke-linecap="round"/>
+            </g>
+            <circle cx="40" cy="36" r="3.6" fill="#1f2328"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL SELECTOR DROPDOWN BAR (1B–1C hidden by default) -->
+    <div class="panel-toolbar">
+      <div class="panel-toolbar-left">
+        <label for="panel-jump">Open Panel:</label>
+        <select id="panel-jump">
+          <option value="sec-units" selected>1A. Metric Unit Conversion Trainer (Open)</option>
+          <option value="sec-basic-ware">1B. Basic Labware Selector (Dropdown)</option>
+          <option value="sec-dil">1C. Dilution Calculator &amp; Serial Dilution Table (Dropdown)</option>
+        </select>
+      </div>
+      <div class="ctrl-group">
+        <button type="button" class="btn-xs" id="btn-expand-all">Expand All (1A–1C)</button>
+        <button type="button" class="btn-xs" id="btn-collapse-sub">Hide 1B–1C</button>
+      </div>
+    </div>
+
+    <!-- ==================== 1A: METRIC UNIT CONVERTER ==================== -->
+    <details class="panel-card panel-1a" id="sec-units" open>
+      <summary class="panel-summary">
+        <div class="summary-left">
+          <span class="panel-badge">1A</span>
+          <h2 class="panel-title">Metric Unit Conversion Trainer</h2>
+          <a class="thumb-link" href="https://commons.wikimedia.org/wiki/File:Metric_Prifixes.png" target="_blank" rel="noopener noreferrer" title="Wikimedia Commons: Metric_Prifixes.png" onclick="event.stopPropagation();">
+            <img class="panel-thumb" data-fallback="1A" src="https://commons.wikimedia.org/wiki/Special:FilePath/Metric_Prifixes.png?width=160" alt="Metric prefixes scale" />
+          </a>
+        </div>
+        <div class="summary-right">
+          <span class="status-dot" id="dot-1A" aria-hidden="true"></span>
+          <span class="chevron" aria-hidden="true">&#9656;</span>
+        </div>
+      </summary>
+
+      <div class="panel-body">
+        <p class="card-desc"><span class="inst-tag">INSTRUCTIONS:</span> Convert between metric units of volume or mass. Type your answer first, then click <strong>Check / Show Steps</strong> to see the math.</p>
+
+        <div class="seg-toggle" role="group" aria-label="Measurement Type">
+          <button type="button" id="dim-vol" class="active">Volume (L / mL / &micro;L)</button>
+          <button type="button" id="dim-mass">Mass (g / mg / &micro;g)</button>
+        </div>
+
+        <div class="grid-4">
+          <label class="field">
+            <span class="field-label">Starting Amount</span>
+            <input type="number" id="unit-val" step="any" value="25" />
+          </label>
+          <label class="field">
+            <span class="field-label">From Unit</span>
+            <select id="unit-from"></select>
+          </label>
+          <label class="field">
+            <span class="field-label">To Unit</span>
+            <select id="unit-to"></select>
+          </label>
+          <label class="field">
+            <span class="field-label">Your Answer (Optional)</span>
+            <input type="number" id="unit-pred" step="any" placeholder="Type your answer" />
+          </label>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn" id="btn-unit-calc">Check / Show Steps</button>
+          <button type="button" class="btn btn-secondary" id="btn-unit-practice">New Practice Problem</button>
+          <button type="button" class="btn btn-secondary" id="btn-unit-swap">Swap Units</button>
+        </div>
+
+        <div id="unit-out" class="result-box"></div>
+      </div>
+    </details>
+
+    <!-- ==================== 1B: BASIC LABWARE SELECTOR (NO MICROPIPETTES) ==================== -->
+    <details class="panel-card panel-1b" id="sec-basic-ware">
+      <summary class="panel-summary">
+        <div class="summary-left">
+          <span class="panel-badge">1B</span>
+          <h2 class="panel-title">Basic Labware Selector</h2>
+          <span class="thumb-link" title="Transfer pipette and graduated cylinders">
+            <img class="panel-thumb" id="img-basic-ware" alt="Graduated cylinder and transfer pipette icon" />
+          </span>
+        </div>
+        <div class="summary-right">
+          <span class="status-dot" id="dot-1B" aria-hidden="true"></span>
+          <span class="chevron" aria-hidden="true">&#9656;</span>
+        </div>
+      </summary>
+
+      <div class="panel-body">
+        <p class="card-desc"><span class="inst-tag">INSTRUCTIONS:</span> Enter the volume of liquid you need to measure, pick a basic lab tool (transfer pipette, graduated cylinder, beaker, or flask), and click <strong>Check My Tool</strong>.</p>
+
+        <div class="grid-3">
+          <label class="field">
+            <span class="field-label">Volume to Measure</span>
+            <input type="number" id="bw-vol" step="any" value="15" />
+          </label>
+          <label class="field">
+            <span class="field-label">Unit</span>
+            <select id="bw-unit">
+              <option value="mL" selected>mL (milliliters)</option>
+              <option value="uL">&micro;L (microliters)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-label">Chosen Lab Tool</span>
+            <select id="bw-select">
+              <option value="TPIP3">3 mL Disposable Plastic Transfer Pipette (0.5 – 3 mL)</option>
+              <option value="CYL10">10 mL Graduated Cylinder (1 – 10 mL)</option>
+              <option value="CYL25" selected>25 mL Graduated Cylinder (2.5 – 25 mL)</option>
+              <option value="CYL50">50 mL Graduated Cylinder (5 – 50 mL)</option>
+              <option value="CYL100">100 mL Graduated Cylinder (10 – 100 mL)</option>
+              <option value="BEAK100">100 mL Beaker (approx. markings)</option>
+              <option value="FLASK100">100 mL Erlenmeyer Flask (approx. markings)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn" id="btn-bw-check">Check My Tool</button>
+          <button type="button" class="btn btn-secondary" id="btn-bw-practice">New Practice Volume</button>
+        </div>
+
+        <div id="bw-out" class="result-box"></div>
+      </div>
+    </details>
+
+    <!-- ==================== 1C: C1V1 = C2V2 & SERIAL DILUTIONS ==================== -->
+    <details class="panel-card panel-1c" id="sec-dil">
+      <summary class="panel-summary">
+        <div class="summary-left">
+          <span class="panel-badge">1C</span>
+          <h2 class="panel-title">C<sub>1</sub>V<sub>1</sub> = C<sub>2</sub>V<sub>2</sub> &amp; Serial Dilution Builder</h2>
+          <a class="thumb-link" href="https://commons.wikimedia.org/wiki/File:Diluting_a_solution_in_a_graduated_cylinder.png" target="_blank" rel="noopener noreferrer" title="Wikimedia Commons: Diluting_a_solution_in_a_graduated_cylinder.png" onclick="event.stopPropagation();">
+            <img class="panel-thumb" data-fallback="1C" src="https://commons.wikimedia.org/wiki/Special:FilePath/Diluting_a_solution_in_a_graduated_cylinder.png?width=160" alt="Diluting a solution in a graduated cylinder" />
+          </a>
+        </div>
+        <div class="summary-right">
+          <span class="status-dot" id="dot-1C" aria-hidden="true"></span>
+          <span class="chevron" aria-hidden="true">&#9656;</span>
+        </div>
+      </summary>
+
+      <div class="panel-body">
+        <p class="card-desc"><span class="inst-tag">INSTRUCTIONS:</span> Choose <strong>Single Dilution</strong> or <strong>Serial Dilution Table</strong>, enter your starting concentration and volumes, and optionally type your answer before clicking calculate.</p>
+
+        <div class="seg-toggle" role="group" aria-label="Dilution Mode">
+          <button type="button" id="dil-mode-single" class="active">Single Dilution (C<sub>1</sub>V<sub>1</sub> = C<sub>2</sub>V<sub>2</sub>)</button>
+          <button type="button" id="dil-mode-serial">Serial Dilution Table</button>
+        </div>
+
+        <!-- Single Dilution Pane -->
+        <div id="pane-single">
+          <div class="grid-3">
+            <label class="field">
+              <span class="field-label">Starting Stock Conc. (C<sub>1</sub>)</span>
+              <input type="number" id="s-c1" step="any" value="3" />
+            </label>
+            <label class="field">
+              <span class="field-label">Goal Conc. (C<sub>2</sub>)</span>
+              <input type="number" id="s-c2" step="any" value="0.75" />
+            </label>
+            <label class="field">
+              <span class="field-label">Conc. Unit (same for C<sub>1</sub> &amp; C<sub>2</sub>)</span>
+              <select id="s-cunit">
+                <option value="%" selected>% (w/v or v/v)</option>
+                <option value="mg/mL">mg/mL</option>
+                <option value="ug/mL">&micro;g/mL</option>
+                <option value="M">M (mol/L)</option>
+                <option value="mM">mM</option>
+                <option value="uM">&micro;M</option>
+                <option value="X">X (fold stock)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="grid-3" style="margin-top:0.8rem;">
+            <label class="field">
+              <span class="field-label">Final Total Volume Needed (V<sub>2</sub>)</span>
+              <input type="number" id="s-v2" step="any" value="20" />
+            </label>
+            <label class="field">
+              <span class="field-label">Volume Unit</span>
+              <select id="s-vunit">
+                <option value="mL" selected>mL</option>
+                <option value="uL">&micro;L</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label">Your Answer: Stock Volume V<sub>1</sub> (Optional)</span>
+              <input type="number" id="s-pred-v1" step="any" placeholder="Type your answer" />
+            </label>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn" id="btn-single-calc">Calculate / Check V<sub>1</sub></button>
+            <button type="button" class="btn btn-secondary" id="btn-single-practice">New Practice Problem</button>
+          </div>
+          <div id="single-out" class="result-box"></div>
+        </div>
+
+        <!-- Serial Dilution Pane -->
+        <div id="pane-serial" class="hidden">
+          <div class="grid-4">
+            <label class="field">
+              <span class="field-label">Starting Stock Conc. (C<sub>0</sub>)</span>
+              <input type="number" id="ser-c0" step="any" value="100" />
+            </label>
+            <label class="field">
+              <span class="field-label">Conc. Unit</span>
+              <select id="ser-cunit">
+                <option value="mg/mL" selected>mg/mL</option>
+                <option value="%">%</option>
+                <option value="ug/mL">&micro;g/mL</option>
+                <option value="mM">mM</option>
+                <option value="cells/mL">cells/mL</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label">Sample Transferred per Tube</span>
+              <input type="number" id="ser-vtrans" step="any" value="1" />
+            </label>
+            <label class="field">
+              <span class="field-label">Water / Buffer per Tube</span>
+              <input type="number" id="ser-vdil" step="any" value="9" />
+            </label>
+          </div>
+
+          <div class="grid-3" style="margin-top:0.8rem;">
+            <label class="field">
+              <span class="field-label">Volume Unit</span>
+              <select id="ser-vunit">
+                <option value="mL" selected>mL</option>
+                <option value="uL">&micro;L</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label">Number of Tubes (2 – 8)</span>
+              <input type="number" id="ser-tubes" min="2" max="8" step="1" value="4" />
+            </label>
+            <label class="field">
+              <span class="field-label">Your Answer: Tube 2 Conc. (Optional)</span>
+              <input type="number" id="ser-pred-t2" step="any" placeholder="Type your answer" />
+            </label>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn" id="btn-serial-calc">Build Table / Check Answer</button>
+            <button type="button" class="btn btn-secondary" id="btn-serial-practice">New Practice Problem</button>
+            <button type="button" class="btn btn-secondary" id="btn-serial-copy">Copy Table</button>
+            <button type="button" class="btn btn-secondary" id="btn-serial-csv">Export CSV</button>
+            <span class="copy-feedback" id="serial-copy-msg"></span>
+          </div>
+
+          <div id="serial-pred-out" class="result-box hidden"></div>
+          <div id="serial-summary" class="callout-trap"></div>
+          <div class="table-scroll" id="serial-table-wrap"></div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ==================== TAB 2: MICROPIPETTES (ISOLATED BEFORE WATER-MASS CHECK) ==================== -->
+  <section id="tool2" class="tab-panel">
+
+    <section class="gauge-strip" aria-label="Micropipette Readiness Gauge">
+      <div class="gauge-top">
+        <span class="gauge-heading">Practice Readiness</span>
+        <div class="ctrl-group">
+          <button type="button" class="btn-xs" id="btn-mute-2" aria-pressed="false" title="Toggle audio">Audio: On</button>
+          <button type="button" class="btn-xs" id="btn-reset-g2">Reset Gauge</button>
+        </div>
+      </div>
+
+      <div class="gauge-grid single-gauge">
+        <div class="gauge-card p2" id="gcard-2">
+          <div class="gauge-meta">
+            <span class="gauge-label">2. Micropipette Dial</span>
+            <span class="gauge-state" id="gstate-2">Starting</span>
+          </div>
+          <svg class="dial-svg" viewBox="0 0 80 44" aria-hidden="true">
+            <path d="M 10 36 A 30 30 0 0 1 25 10.02" fill="none" stroke="#e5e7eb" stroke-width="6"/>
+            <path d="M 25 10.02 A 30 30 0 0 1 55 10.02" fill="none" stroke="#fde68a" stroke-width="6"/>
+            <path d="M 55 10.02 A 30 30 0 0 1 70 36" fill="none" stroke="#4ade80" stroke-width="6"/>
+            <g class="dial-needle" id="needle-2" style="transform: rotate(-75deg);">
+              <line x1="40" y1="36" x2="40" y2="11" stroke="#1f2328" stroke-width="2.4" stroke-linecap="round"/>
+            </g>
+            <circle cx="40" cy="36" r="3.6" fill="#1f2328"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <article class="page-card page-2" id="sec-micropipette">
+      <div class="page-card-header">
+        <div class="summary-left">
+          <span class="panel-badge">2</span>
+          <h2 class="panel-title">Micropipette Selector &amp; 3-Digit Dial Trainer</h2>
+          <a class="thumb-link" href="https://commons.wikimedia.org/wiki/File:Pipette_gallery.jpg" target="_blank" rel="noopener noreferrer" title="Wikimedia Commons: Pipette_gallery.jpg">
+            <img class="panel-thumb" data-fallback="2" src="https://commons.wikimedia.org/wiki/Special:FilePath/Pipette_gallery.jpg?width=160" alt="Micropipette gallery" />
+          </a>
+        </div>
+        <div class="summary-right">
+          <span class="status-dot" id="dot-2" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="panel-body">
+        <p class="card-desc"><span class="inst-tag">INSTRUCTIONS:</span> Enter your target volume, pick a micropipette that fits that volume, then set the 3 digits in the dial window to match and check your setting.</p>
+
+        <div class="grid-3">
+          <label class="field">
+            <span class="field-label">Target Volume</span>
+            <input type="number" id="mp-vol" step="any" value="150" />
+          </label>
+          <label class="field">
+            <span class="field-label">Unit</span>
+            <select id="mp-unit">
+              <option value="uL" selected>&micro;L (microliters)</option>
+              <option value="mL">mL (milliliters)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-label">Micropipette Model</span>
+            <select id="mp-select">
+              <option value="P10">P10 Micropipette (0.5 – 10 &micro;L)</option>
+              <option value="P20">P20 Micropipette (2 – 20 &micro;L)</option>
+              <option value="P200" selected>P200 Micropipette (20 – 200 &micro;L)</option>
+              <option value="P1000">P1000 Micropipette (100 – 1,000 &micro;L)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn" id="btn-mp-check">Check Micropipette</button>
+          <button type="button" class="btn btn-secondary" id="btn-mp-practice">New Practice Volume</button>
+        </div>
+
+        <div id="mp-out" class="result-box"></div>
+
+        <div id="dial-section" class="dial-wrap">
+          <div>
+            <div style="font-size:0.84rem;font-weight:700;margin-bottom:0.35rem;">3-Digit Dial Window (<span id="dial-model-label">P200</span>)</div>
+            <div class="dial-window" aria-label="Micropipette 3-digit dial">
+              <div class="dial-slot" id="slot-d1">
+                <select id="dial-d1" aria-label="Top dial digit"></select>
+              </div>
+              <div class="dial-slot" id="slot-d2">
+                <select id="dial-d2" aria-label="Middle dial digit"></select>
+              </div>
+              <div class="dial-slot" id="slot-d3">
+                <select id="dial-d3" aria-label="Bottom dial digit"></select>
+              </div>
+            </div>
+          </div>
+          <div style="flex:1;min-width:230px;">
+            <div id="dial-place-info" class="dial-legend"></div>
+            <div class="btn-row" style="margin-top:0.65rem;">
+              <button type="button" class="btn" id="btn-dial-check">Check My Dial Setting</button>
+              <button type="button" class="btn btn-secondary" id="btn-dial-fill">Show Correct Dial</button>
+            </div>
+            <div id="dial-out" class="result-box" style="margin-top:0.65rem;"></div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ==================== TAB 3: WATER-MASS CHECK (MULTI-VESSEL + COPY/CSV) ==================== -->
+  <section id="tool3" class="tab-panel">
+
+    <section class="gauge-strip" aria-label="Water-Mass Check Readiness Gauge">
+      <div class="gauge-top">
+        <span class="gauge-heading">Practice Readiness</span>
+        <div class="ctrl-group">
+          <button type="button" class="btn-xs" id="btn-mute-3" aria-pressed="false" title="Toggle audio">Audio: On</button>
+          <button type="button" class="btn-xs" id="btn-reset-g3">Reset Gauge</button>
+        </div>
+      </div>
+
+      <div class="gauge-grid single-gauge">
+        <div class="gauge-card p3" id="gcard-3">
+          <div class="gauge-meta">
+            <span class="gauge-label">3. Water-Mass Check</span>
+            <span class="gauge-state" id="gstate-3">Starting</span>
+          </div>
+          <svg class="dial-svg" viewBox="0 0 80 44" aria-hidden="true">
+            <path d="M 10 36 A 30 30 0 0 1 25 10.02" fill="none" stroke="#e5e7eb" stroke-width="6"/>
+            <path d="M 25 10.02 A 30 30 0 0 1 55 10.02" fill="none" stroke="#fde68a" stroke-width="6"/>
+            <path d="M 55 10.02 A 30 30 0 0 1 70 36" fill="none" stroke="#4ade80" stroke-width="6"/>
+            <g class="dial-needle" id="needle-3" style="transform: rotate(-75deg);">
+              <line x1="40" y1="36" x2="40" y2="11" stroke="#1f2328" stroke-width="2.4" stroke-linecap="round"/>
+            </g>
+            <circle cx="40" cy="36" r="3.6" fill="#1f2328"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <article class="page-card page-3" id="sec-mass">
+      <div class="page-card-header">
+        <div class="summary-left">
+          <span class="panel-badge">3</span>
+          <h2 class="panel-title">Water-Mass Check (Accuracy vs. Precision)</h2>
+          <a class="thumb-link" href="https://commons.wikimedia.org/wiki/File:Precision_versus_accuracy.svg" target="_blank" rel="noopener noreferrer" title="Wikimedia Commons: Precision_versus_accuracy.svg">
+            <img class="panel-thumb" data-fallback="3" src="https://commons.wikimedia.org/wiki/Special:FilePath/Precision_versus_accuracy.svg?width=160" alt="Precision versus accuracy diagram" />
+          </a>
+        </div>
+        <div class="summary-right">
+          <span class="status-dot" id="dot-3" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="panel-body">
+        <p class="card-desc"><span class="inst-tag">INSTRUCTIONS:</span> Use a digital scale to check how closely your lab tools measure water (1 mL of water weighs about 1 gram). Pick the tool you tested, type your target volume and scale readings, then save each tool to the comparison table below.</p>
+
+        <div class="grid-4">
+          <label class="field">
+            <span class="field-label">Lab Tool Tested</span>
+            <select id="mass-vessel">
+              <option value="3 mL Transfer Pipette">3 mL Transfer Pipette</option>
+              <option value="10 mL Graduated Cylinder" selected>10 mL Graduated Cylinder</option>
+              <option value="25 mL Graduated Cylinder">25 mL Graduated Cylinder</option>
+              <option value="50 mL Graduated Cylinder">50 mL Graduated Cylinder</option>
+              <option value="100 mL Graduated Cylinder">100 mL Graduated Cylinder</option>
+              <option value="100 mL Beaker">100 mL Beaker</option>
+              <option value="100 mL Erlenmeyer Flask">100 mL Erlenmeyer Flask</option>
+              <option value="Micropipette">Micropipette</option>
+              <option value="CUSTOM">Other (type custom name)</option>
+            </select>
+          </label>
+          <label class="field hidden" id="mass-custom-wrap">
+            <span class="field-label">Custom Tool Name</span>
+            <input type="text" id="mass-vessel-custom" placeholder="e.g. P200 Micropipette" />
+          </label>
+          <label class="field">
+            <span class="field-label">Target Volume</span>
+            <input type="number" id="mass-vol" step="any" value="10" />
+          </label>
+          <label class="field">
+            <span class="field-label">Volume Unit</span>
+            <select id="mass-vunit">
+              <option value="mL" selected>mL</option>
+              <option value="uL">&micro;L</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-label">Scale Mass Unit</span>
+            <select id="mass-munit">
+              <option value="g" selected>grams (g)</option>
+              <option value="mg">milligrams (mg)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid-3" style="margin-top:0.8rem;">
+          <label class="field">
+            <span class="field-label">Water Density (g/mL)</span>
+            <input type="number" id="mass-density" step="0.001" value="1.000" title="1.000 g/mL standard room-temperature estimate" />
+          </label>
+          <label class="field">
+            <span class="field-label">Allowed Error (&plusmn;%)</span>
+            <input type="number" id="mass-tol" step="0.5" min="0.5" max="50" value="5" />
+          </label>
+          <label class="field">
+            <span class="field-label">Your Prediction (Optional)</span>
+            <select id="mass-pred">
+              <option value="">— Predict accuracy &amp; consistency —</option>
+              <option value="HH">On Target &amp; Consistent (High Accuracy, High Precision)</option>
+              <option value="LH">Off Target, but Consistent (Low Accuracy, High Precision)</option>
+              <option value="HL">On Average, but Scattered (High Accuracy, Low Precision)</option>
+              <option value="LL">Off Target &amp; Scattered (Low Accuracy, Low Precision)</option>
+            </select>
+          </label>
+        </div>
+
+        <div style="margin-top:0.8rem;">
+          <label class="field">
+            <span class="field-label">Measured Masses from Scale (separate trials with commas or spaces)</span>
+            <input type="text" id="mass-reps" value="9.92, 10.05, 9.98, 10.01" placeholder="e.g. 9.92, 10.05, 9.98, 10.01" />
+          </label>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn" id="btn-mass-calc">Check Measurements</button>
+          <button type="button" class="btn btn-secondary" id="btn-mass-save">Add to Comparison Table</button>
+          <button type="button" class="btn btn-secondary" id="btn-mass-practice">New Practice Dataset</button>
+          <button type="button" class="btn btn-secondary" id="btn-mass-demo">Load Example Comparison</button>
+        </div>
+
+        <div id="mass-out" class="result-box"></div>
+
+        <!-- MULTI-VESSEL SIDE-BY-SIDE COMPARISON TABLE -->
+        <div class="sub-section">
+          <div class="sub-head">
+            <h3>Labware Comparison Table</h3>
+            <div class="ctrl-group">
+              <label class="inline-group-input">
+                Group / Bench:
+                <input type="text" id="mass-group-label" placeholder="e.g. Group 3 (optional)" />
+              </label>
+              <button type="button" class="btn-xs" id="btn-mass-copy">Copy Table</button>
+              <button type="button" class="btn-xs" id="btn-mass-csv">Export CSV</button>
+              <button type="button" class="btn-xs" id="btn-mass-clear">Clear Table</button>
+              <span class="copy-feedback" id="mass-copy-msg"></span>
+            </div>
+          </div>
+          <div class="table-scroll" id="mass-compare-wrap"></div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ==================== TAB 4: LIVE COUNTER (CLEAN PLACEHOLDER) ==================== -->
+  <section id="tool4" class="tab-panel">
+    <div class="card">
+      <div class="dev-placeholder">Tool still in development</div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 5: DATA PLOTTER (BAR + DOT & LINE + DOT) ==================== -->
+  <section id="tool5" class="tab-panel">
+    <article class="page-card page-5" id="sec-plotter">
+      <div class="page-card-header">
+        <div class="summary-left">
+          <span class="panel-badge">5</span>
+          <h2 class="panel-title">Lab Data Table &amp; Plotter</h2>
+          <span class="thumb-link" title="Bar and line chart icon">
+            <img class="panel-thumb" id="img-plotter" alt="Bar and line graph icon" />
+          </span>
+        </div>
+      </div>
+
+      <div class="panel-body">
+        <p class="card-desc"><span class="inst-tag">INSTRUCTIONS:</span> Type or paste your lab data in the table below. Pick which column goes on the horizontal axis (X) and vertical axis (Y), then choose <strong>Bar + Dots</strong> or <strong>Line + Dots</strong>.</p>
+
+        <!-- Data Table Controls -->
+        <div class="sub-head">
+          <div class="ctrl-group">
+            <label class="inline-group-input">
+              Group / Bench:
+              <input type="text" id="plot-group-label" placeholder="e.g. Group 3 (optional)" />
+            </label>
+            <label class="inline-group-input">
+              Example Data:
+              <select id="plot-preset" style="width:auto;padding:0.28rem 0.5rem;font-size:0.84rem;">
+                <option value="">— Load sample —</option>
+                <option value="osmosis">Osmosis (% Mass Change vs. Salt %)</option>
+                <option value="enzyme">Enzyme Activity (Foam Height vs. % H2O2)</option>
+                <option value="labware">Labware Comparison (Text Categories)</option>
+                <option value="blank">Start Blank Table</option>
+              </select>
+            </label>
+          </div>
+          <div class="ctrl-group">
+            <button type="button" class="btn-xs" id="btn-plot-add-row">+ Add Row</button>
+            <button type="button" class="btn-xs" id="btn-plot-add-col">+ Add Column</button>
+            <button type="button" class="btn-xs" id="btn-plot-toggle-paste">Paste from Excel / Sheets</button>
+            <button type="button" class="btn-xs" id="btn-plot-copy">Copy Table</button>
+            <button type="button" class="btn-xs" id="btn-plot-csv">Export CSV</button>
+            <span class="copy-feedback" id="plot-copy-msg"></span>
+          </div>
+        </div>
+
+        <!-- Optional Paste Box -->
+        <div id="plot-paste-box" class="paste-box hidden">
+          <label class="field">
+            <span class="field-label">Paste rows copied from Excel, Google Sheets, or a CSV (first row should be column headers)</span>
+            <textarea id="plot-paste-area" rows="4" placeholder="Salt_%	Mass_Change_%&#10;0	4.8&#10;0	5.2&#10;3	-6.5"></textarea>
+          </label>
+          <div class="btn-row" style="margin-top:0.6rem;">
+            <button type="button" class="btn" id="btn-plot-apply-paste">Load Pasted Data</button>
+            <button type="button" class="btn btn-secondary" id="btn-plot-cancel-paste">Cancel</button>
+          </div>
+        </div>
+
+        <!-- Editable Data Table -->
+        <div class="table-scroll" id="plot-table-wrap"></div>
+
+        <!-- Plot Configuration -->
+        <div class="sub-section">
+          <div class="sub-head">
+            <h3>Plot Settings</h3>
+            <div class="seg-toggle" style="margin-bottom:0;" role="group" aria-label="Chart Type">
+              <button type="button" id="plot-type-bar" class="active">Bar + Dots</button>
+              <button type="button" id="plot-type-line">Line + Dots</button>
+            </div>
+          </div>
+
+          <div class="grid-4">
+            <label class="field">
+              <span class="field-label">Horizontal Axis (X)</span>
+              <select id="plot-x-col"></select>
+            </label>
+            <label class="field">
+              <span class="field-label">Vertical Axis (Y — numbers)</span>
+              <select id="plot-y-col"></select>
+            </label>
+            <label class="field">
+              <span class="field-label">Chart Title (Optional)</span>
+              <input type="text" id="plot-title" placeholder="Auto-generated from axes" />
+            </label>
+            <label class="field">
+              <span class="field-label">Y-Axis Label (Optional)</span>
+              <input type="text" id="plot-ylabel" placeholder="Uses Y column name" />
+            </label>
+          </div>
+
+          <div class="btn-row">
+            <label class="checkbox-inline">
+              <input type="checkbox" id="plot-show-sd" checked />
+              Show &plusmn;1 SD error bars (when n &ge; 2)
+            </label>
+            <label class="checkbox-inline">
+              <input type="checkbox" id="plot-show-zero" checked />
+              Show Y = 0 line
+            </label>
+            <button type="button" class="btn" id="btn-plot-render">Update Plot</button>
+            <button type="button" class="btn btn-secondary" id="btn-plot-png">Download Plot (.png)</button>
+          </div>
+
+          <div id="plot-msg" class="result-box hidden"></div>
+
+          <div class="plot-stage" id="plot-stage">
+            <svg id="plot-svg" class="plot-svg" viewBox="0 0 780 430" width="780" height="430" role="img" aria-label="Lab data plot"></svg>
+          </div>
+        </div>
+
+        <!-- Group Summary Stats -->
+        <div class="sub-section">
+          <div class="sub-head">
+            <h3>Group Summary</h3>
+            <div class="ctrl-group">
+              <button type="button" class="btn-xs" id="btn-summary-copy">Copy Summary</button>
+              <span class="copy-feedback" id="summary-copy-msg"></span>
+            </div>
+          </div>
+          <div id="plot-qc-note" class="result-box hidden" style="margin-top:0;margin-bottom:0.75rem;"></div>
+          <div class="table-scroll" id="plot-summary-wrap"></div>
+        </div>
+      </div>
+    </article>
+  </section>
+</main>
+
+<footer>
+  <span><strong>BenchTiter</strong> &copy; 2026 Brian Estevez, PhD</span>
+  <span>Panel thumbnails from <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> (click any thumbnail for image credit &amp; license).</span>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  function $(id) { return document.getElementById(id); }
+
+  function fmt(num, maxDec = 4) {
+    if (!Number.isFinite(num)) return "—";
+    if (num === 0) return "0";
+    const abs = Math.abs(num);
+    if (abs >= 1e6 || (abs > 0 && abs < 1e-4)) {
+      return num.toExponential(3);
+    }
+    return Number(num.toFixed(maxDec)).toString();
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function csvEscape(val) {
+    const s = String(val ?? "");
+    if (/[",\n\r]/.test(s)) {
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+    return s;
+  }
+
+  function downloadFile(content, filename, mimeType) {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function copyTextWithFeedback(text, feedbackId) {
+    const el = $(feedbackId);
+    const done = (ok) => {
+      if (!el) return;
+      el.textContent = ok ? "Copied!" : "Copy blocked — use Export CSV";
+      setTimeout(() => { el.textContent = ""; }, 2600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => done(true)).catch(() => fallbackCopy(text, done));
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+
+  function fallbackCopy(text, cb) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      cb(ok);
+    } catch (e) {
+      cb(false);
+    }
+  }
+
+  // ---------- Inline & Fallback SVG Icons ----------
+  const FALLBACK_SVGS = {
+    "1A": "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48"><rect width="64" height="48" rx="6" fill="#e6f3f7"/><path d="M8 34h48M14 34v-8M24 34v-12M34 34v-8M44 34v-12M54 34v-8" stroke="#0f5c78" stroke-width="3" stroke-linecap="round"/><text x="32" y="16" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0f5c78">mL / µL</text></svg>'),
+    "1B": "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48"><rect width="64" height="48" rx="6" fill="#edf2ff"/><rect x="13" y="8" width="12" height="31" rx="2" fill="#ffffff" stroke="#3b5bdb" stroke-width="2.2"/><rect x="14" y="21" width="10" height="17" fill="#93c5fd"/><line x1="16" y1="15" x2="22" y2="15" stroke="#3b5bdb" stroke-width="1.5"/><line x1="16" y1="21" x2="23" y2="21" stroke="#3b5bdb" stroke-width="1.5"/><line x1="16" y1="27" x2="22" y2="27" stroke="#3b5bdb" stroke-width="1.5"/><line x1="10" y1="40" x2="28" y2="40" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="45" cy="12" rx="6" ry="7" fill="#60a5fa" stroke="#1d4ed8" stroke-width="1.8"/><path d="M42 18h6l-1.5 22h-3z" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/></svg>'),
+    "1C": "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48"><rect width="64" height="48" rx="6" fill="#fef3c7"/><rect x="10" y="10" width="10" height="30" rx="3" fill="#b45309" opacity="0.9"/><rect x="27" y="10" width="10" height="30" rx="3" fill="#b45309" opacity="0.5"/><rect x="44" y="10" width="10" height="30" rx="3" fill="#b45309" opacity="0.22"/><rect x="10" y="10" width="10" height="30" rx="3" fill="none" stroke="#78350f" stroke-width="1.8"/><rect x="27" y="10" width="10" height="30" rx="3" fill="none" stroke="#78350f" stroke-width="1.8"/><rect x="44" y="10" width="10" height="30" rx="3" fill="none" stroke="#78350f" stroke-width="1.8"/></svg>'),
+    "2":  "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48"><rect width="64" height="48" rx="6" fill="#f3e8ff"/><path d="M28 6h8v18l-2 10-2 8-2-8-2-10z" fill="#6d28d9"/><rect x="25" y="4" width="14" height="4" rx="2" fill="#4c1d95"/><rect x="30" y="10" width="4" height="9" fill="#ffffff"/></svg>'),
+    "3":  "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48"><rect width="64" height="48" rx="6" fill="#e6f7ee"/><circle cx="32" cy="24" r="17" fill="none" stroke="#1b7f4c" stroke-width="2.5"/><circle cx="32" cy="24" r="10" fill="none" stroke="#1b7f4c" stroke-width="2"/><circle cx="32" cy="24" r="3" fill="#1b7f4c"/><circle cx="35" cy="22" r="2" fill="#c92a2a"/><circle cx="30" cy="26" r="2" fill="#c92a2a"/><circle cx="33" cy="26" r="2" fill="#c92a2a"/></svg>'),
+    "5":  "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48"><rect width="64" height="48" rx="6" fill="#e0f2fe"/><line x1="10" y1="38" x2="54" y2="38" stroke="#0369a1" stroke-width="2"/><line x1="10" y1="8" x2="10" y2="38" stroke="#0369a1" stroke-width="2"/><rect x="16" y="25" width="8" height="13" fill="#38bdf8"/><rect x="29" y="18" width="8" height="20" fill="#0284c7"/><rect x="42" y="12" width="8" height="26" fill="#0369a1"/><polyline points="20,22 33,15 46,10" fill="none" stroke="#b45309" stroke-width="2.2"/><circle cx="20" cy="22" r="2.5" fill="#b45309"/><circle cx="33" cy="15" r="2.5" fill="#b45309"/><circle cx="46" cy="10" r="2.5" fill="#b45309"/></svg>')
+  };
+
+  $("img-basic-ware").src = FALLBACK_SVGS["1B"];
+  $("img-plotter").src = FALLBACK_SVGS["5"];
+
+  document.querySelectorAll("img.panel-thumb[data-fallback]").forEach((img) => {
+    img.addEventListener("error", function () {
+      const key = this.getAttribute("data-fallback");
+      if (key && FALLBACK_SVGS[key]) {
+        this.src = FALLBACK_SVGS[key];
+      }
+    }, { once: true });
+  });
+
+  // ---------- Subtle Unadvertised Audio Cue ----------
+  const CUSTOM_AUDIO_URL = "";
+  let audioEnabled = true;
+  let audioCtx = null;
+
+  function playSubtleCue() {
+    if (!audioEnabled) return;
+    if (CUSTOM_AUDIO_URL) {
+      try {
+        const a = new Audio(CUSTOM_AUDIO_URL);
+        a.play().catch(() => synthesizeRegisterCue());
+        return;
+      } catch (e) {}
+    }
+    synthesizeRegisterCue();
+  }
+
+  function synthesizeRegisterCue() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const now = audioCtx.currentTime;
+
+      const bufSize = Math.floor(audioCtx.sampleRate * 0.05);
+      const noiseBuf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+      const data = noiseBuf.getChannelData(0);
+      for (let i = 0; i < bufSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.25));
+      }
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = noiseBuf;
+      const bandpass = audioCtx.createBiquadFilter();
+      bandpass.type = "bandpass";
+      bandpass.frequency.setValueAtTime(1800, now);
+      const nGain = audioCtx.createGain();
+      nGain.gain.setValueAtTime(0.22, now);
+      nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+      noise.connect(bandpass);
+      bandpass.connect(nGain);
+      nGain.connect(audioCtx.destination);
+      noise.start(now);
+
+      const tOsc = audioCtx.createOscillator();
+      const tGain = audioCtx.createGain();
+      tOsc.type = "triangle";
+      tOsc.frequency.setValueAtTime(1568, now + 0.055);
+      tGain.gain.setValueAtTime(0.001, now + 0.055);
+      tGain.gain.linearRampToValueAtTime(0.16, now + 0.062);
+      tGain.gain.exponentialRampToValueAtTime(0.001, now + 0.135);
+      tOsc.connect(tGain);
+      tGain.connect(audioCtx.destination);
+      tOsc.start(now + 0.055);
+      tOsc.stop(now + 0.14);
+
+      const bellFreqs = [2093.0, 2637.0, 3135.96, 4186.01];
+      const bellGains = [0.18, 0.12, 0.08, 0.11];
+      bellFreqs.forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now + 0.12);
+        g.gain.setValueAtTime(0.0001, now + 0.12);
+        g.gain.linearRampToValueAtTime(bellGains[idx], now + 0.128);
+        g.gain.exponentialRampToValueAtTime(0.0008, now + 0.72 - idx * 0.05);
+        osc.connect(g);
+        g.connect(audioCtx.destination);
+        osc.start(now + 0.12);
+        osc.stop(now + 0.75);
+      });
+    } catch (e) {}
+  }
+
+  function syncMuteButtons() {
+    const label = audioEnabled ? "Audio: On" : "Audio: Muted";
+    ["btn-mute-1", "btn-mute-2", "btn-mute-3"].forEach((id) => {
+      const btn = $(id);
+      btn.textContent = label;
+      btn.setAttribute("aria-pressed", String(!audioEnabled));
+    });
+  }
+
+  ["btn-mute-1", "btn-mute-2", "btn-mute-3"].forEach((id) => {
+    $(id).addEventListener("click", () => {
+      audioEnabled = !audioEnabled;
+      syncMuteButtons();
+    });
+  });
+
+  // ---------- Qualitative Gauge State ----------
+  const GAUGE_ANGLES = [-75, -25, 25, 75];
+  const GAUGE_LABELS = ["Starting", "Building", "Nearly Ready", "Ready"];
+
+  const gaugeState = {
+    "1A": { consecutive: 0, lastSig: null },
+    "1B": { consecutive: 0, lastSig: null },
+    "1C": { consecutive: 0, lastSig: null },
+    "2":  { consecutive: 0, lastSig: null },
+    "3":  { consecutive: 0, lastSig: null }
+  };
+
+  function renderGauges() {
+    Object.keys(gaugeState).forEach((k) => {
+      const level = Math.min(3, gaugeState[k].consecutive);
+      $("needle-" + k).style.transform = `rotate(${GAUGE_ANGLES[level]}deg)`;
+      $("gstate-" + k).textContent = GAUGE_LABELS[level];
+      $("gcard-" + k).classList.toggle("calibrated", level === 3);
+      $("dot-" + k).className = "status-dot" + (level > 0 ? ` lvl${level}` : "");
+    });
+  }
+
+  function updateGauge(winKey, problemSig, isCorrect) {
+    const g = gaugeState[winKey];
+    if (isCorrect) {
+      if (g.lastSig === problemSig) return;
+      g.consecutive += 1;
+      g.lastSig = problemSig;
+      renderGauges();
+      if (g.consecutive > 0 && g.consecutive % 3 === 0) {
+        playSubtleCue();
+      }
+    } else {
+      g.consecutive = 0;
+      renderGauges();
+    }
+  }
+
+  $("btn-reset-g1").addEventListener("click", () => {
+    ["1A", "1B", "1C"].forEach((k) => { gaugeState[k] = { consecutive: 0, lastSig: null }; });
+    renderGauges();
+  });
+  $("btn-reset-g2").addEventListener("click", () => {
+    gaugeState["2"] = { consecutive: 0, lastSig: null };
+    renderGauges();
+  });
+  $("btn-reset-g3").addEventListener("click", () => {
+    gaugeState["3"] = { consecutive: 0, lastSig: null };
+    renderGauges();
+  });
+
+  // ---------- Top-Level Tabs ----------
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+      btn.classList.add("active");
+      $(btn.dataset.tab).classList.add("active");
+      if (btn.dataset.tab === "tool5") {
+        renderPlot();
+      }
+    });
+  });
+
+  // ---------- Dropdown Panel Selector (Tab 1: 1A–1C) ----------
+  const TAB1_PANELS = ["sec-units", "sec-basic-ware", "sec-dil"];
+
+  $("panel-jump").addEventListener("change", () => {
+    const targetId = $("panel-jump").value;
+    TAB1_PANELS.forEach((id) => { $(id).open = (id === targetId); });
+    $(targetId).scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  $("btn-expand-all").addEventListener("click", () => {
+    TAB1_PANELS.forEach((id) => { $(id).open = true; });
+  });
+
+  $("btn-collapse-sub").addEventListener("click", () => {
+    $("sec-units").open = true;
+    ["sec-basic-ware", "sec-dil"].forEach((id) => { $(id).open = false; });
+    $("panel-jump").value = "sec-units";
+  });
+
+  // ==========================================================
+  // 1A: METRIC UNIT CONVERSION TRAINER
+  // ==========================================================
+  const UNIT_SETS = {
+    vol: [
+      { key: "L",  label: "L (liters)",       factorToBase: 1 },
+      { key: "mL", label: "mL (milliliters)", factorToBase: 1e-3 },
+      { key: "uL", label: "µL (microliters)", factorToBase: 1e-6 }
+    ],
+    mass: [
+      { key: "g",  label: "g (grams)",        factorToBase: 1 },
+      { key: "mg", label: "mg (milligrams)",  factorToBase: 1e-3 },
+      { key: "ug", label: "µg (micrograms)",  factorToBase: 1e-6 }
+    ]
+  };
+
+  let currentDim = "vol";
+
+  function populateUnitSelects(dim) {
+    currentDim = dim;
+    const list = UNIT_SETS[dim];
+    const fromSel = $("unit-from");
+    const toSel = $("unit-to");
+    fromSel.innerHTML = "";
+    toSel.innerHTML = "";
+    list.forEach((u) => {
+      fromSel.add(new Option(u.label, u.key));
+      toSel.add(new Option(u.label, u.key));
+    });
+    fromSel.value = dim === "vol" ? "mL" : "mg";
+    toSel.value = dim === "vol" ? "L" : "g";
+    $("unit-pred").value = "";
+    runUnitCalc(false);
+  }
+
+  function runUnitCalc(allowUpdate = true) {
+    const rawStr = $("unit-val").value.trim();
+    const val = parseFloat(rawStr);
+    const out = $("unit-out");
+    if (rawStr === "" || !Number.isFinite(val)) {
+      out.className = "result-box err";
+      out.innerHTML = "Enter a valid starting number.";
+      return;
+    }
+
+    const list = UNIT_SETS[currentDim];
+    const fromObj = list.find((u) => u.key === $("unit-from").value);
+    const toObj = list.find((u) => u.key === $("unit-to").value);
+    const ratio = fromObj.factorToBase / toObj.factorToBase;
+    const exact = val * ratio;
+    const fromDisp = fromObj.key.replace("u", "µ");
+    const toDisp = toObj.key.replace("u", "µ");
+
+    let stepLine = "";
+    if (ratio === 1) {
+      stepLine = `${fmt(val)} ${fromDisp} = ${fmt(exact)} ${toDisp} (same unit)`;
+    } else if (ratio > 1) {
+      stepLine = `${fmt(val)} ${fromDisp} &times; ${fmt(ratio, 0)} = ${fmt(exact)} ${toDisp} &nbsp;(1 ${fromDisp} = ${fmt(ratio, 0)} ${toDisp})`;
+    } else {
+      const inv = 1 / ratio;
+      stepLine = `${fmt(val)} ${fromDisp} &divide; ${fmt(inv, 0)} = ${fmt(exact)} ${toDisp} &nbsp;(1 ${toDisp} = ${fmt(inv, 0)} ${fromDisp})`;
+    }
+
+    let checkHtml = "";
+    let boxClass = "result-box";
+    const predStr = $("unit-pred").value.trim();
+
+    if (predStr !== "") {
+      const pred = parseFloat(predStr);
+      if (!Number.isFinite(pred)) {
+        boxClass = "result-box err";
+        checkHtml = "<div><strong>Check Your Answer:</strong> Enter a number in the answer box.</div>";
+      } else {
+        const tol = Math.max(Math.abs(exact) * 1e-3, 1e-9);
+        const isCorrect = Math.abs(pred - exact) <= tol;
+        const sig = `${currentDim}|${val}|${fromObj.key}|${toObj.key}`;
+
+        if (isCorrect) {
+          boxClass = "result-box ok";
+          if (allowUpdate) updateGauge("1A", sig, true);
+          checkHtml = `<div><strong>Correct!</strong> <span class="mono">${fmt(pred)} ${toDisp}</span> matches the converted value.</div>`;
+        } else {
+          boxClass = "result-box warn";
+          if (allowUpdate) updateGauge("1A", sig, false);
+          let hint = "Check whether the new unit is larger (divide) or smaller (multiply).";
+          if (exact !== 0 && pred !== 0) {
+            const multErr = pred / exact;
+            if (Math.abs(multErr - 1000) < 1 || Math.abs(multErr - 0.001) < 1e-4) {
+              hint = "Off by <strong>1,000&times;</strong>: check whether you should multiply or divide by 1,000.";
+            } else if (Math.abs(multErr - 10) < 0.05 || Math.abs(multErr - 0.1) < 0.005) {
+              hint = "Off by <strong>10&times;</strong>: count the decimal places one more time.";
+            } else if (Math.abs(multErr - 1e6) < 10 || Math.abs(multErr - 1e-6) < 1e-7) {
+              hint = "Multiply/divide direction looks flipped between these two units.";
+            }
+          }
+          checkHtml = `<div><strong>Not quite:</strong> You entered <span class="mono">${fmt(pred)} ${toDisp}</span>, expected <span class="mono">${fmt(exact)} ${toDisp}</span>. ${hint}</div>`;
+        }
+      }
+    }
+
+    out.className = boxClass;
+    out.innerHTML = `
+      ${checkHtml}
+      <div style="margin-top:${checkHtml ? "0.45rem" : "0"};">
+        <strong>Converted Value:</strong> <span class="mono">${fmt(val)} ${fromDisp} = ${fmt(exact)} ${toDisp}</span>
+      </div>
+      <div class="step-line">${stepLine}</div>
+    `;
+  }
+
+  const UNIT_PRACTICE = [
+    { dim: "vol", val: 50, from: "mL", to: "L" },
+    { dim: "vol", val: 0.75, from: "L", to: "mL" },
+    { dim: "vol", val: 2.5, from: "mL", to: "uL" },
+    { dim: "vol", val: 500, from: "uL", to: "mL" },
+    { dim: "vol", val: 1.5, from: "L", to: "mL" },
+    { dim: "mass", val: 250, from: "mg", to: "g" },
+    { dim: "mass", val: 0.5, from: "g", to: "mg" },
+    { dim: "mass", val: 800, from: "ug", to: "mg" },
+    { dim: "mass", val: 1.2, from: "mg", to: "ug" }
+  ];
+  let unitPracIdx = 0;
+
+  $("btn-unit-practice").addEventListener("click", () => {
+    const p = UNIT_PRACTICE[unitPracIdx % UNIT_PRACTICE.length];
+    unitPracIdx++;
+    $("dim-vol").classList.toggle("active", p.dim === "vol");
+    $("dim-mass").classList.toggle("active", p.dim === "mass");
+    populateUnitSelects(p.dim);
+    $("unit-val").value = String(p.val);
+    $("unit-from").value = p.from;
+    $("unit-to").value = p.to;
+    $("unit-pred").value = "";
+    $("unit-pred").focus();
+    $("unit-out").className = "result-box";
+    $("unit-out").innerHTML = `<strong>Practice Ready:</strong> Convert <span class="mono">${p.val} ${p.from.replace("u","µ")}</span> to <strong>${p.to.replace("u","µ")}</strong>. Type your answer above and click <strong>Check / Show Steps</strong>.`;
+  });
+
+  $("dim-vol").addEventListener("click", () => {
+    $("dim-vol").classList.add("active");
+    $("dim-mass").classList.remove("active");
+    populateUnitSelects("vol");
+  });
+
+  $("dim-mass").addEventListener("click", () => {
+    $("dim-mass").classList.add("active");
+    $("dim-vol").classList.remove("active");
+    populateUnitSelects("mass");
+  });
+
+  $("btn-unit-calc").addEventListener("click", () => runUnitCalc(true));
+  $("unit-from").addEventListener("change", () => runUnitCalc(false));
+  $("unit-to").addEventListener("change", () => runUnitCalc(false));
+  $("btn-unit-swap").addEventListener("click", () => {
+    const tmp = $("unit-from").value;
+    $("unit-from").value = $("unit-to").value;
+    $("unit-to").value = tmp;
+    $("unit-pred").value = "";
+    runUnitCalc(false);
+  });
+
+  // ==========================================================
+  // 1B: BASIC LABWARE SELECTOR (TRANSFER PIPETTE + CYLINDERS + BEAKER/FLASK)
+  // ==========================================================
+  const BASIC_LABWARE = {
+    TPIP3:    { name: "3 mL Disposable Plastic Transfer Pipette", minML: 0.5, maxML: 3,   accurate: true,  tip: "Great for quick 0.5–3 mL transfers; squeeze the bulb gently to avoid air bubbles." },
+    CYL10:    { name: "10 mL Graduated Cylinder",                 minML: 1,   maxML: 10,  accurate: true,  tip: "Read the bottom of the curved water surface (meniscus) at eye level." },
+    CYL25:    { name: "25 mL Graduated Cylinder",                 minML: 2.5, maxML: 25,  accurate: true,  tip: "Read the bottom of the curved water surface (meniscus) at eye level." },
+    CYL50:    { name: "50 mL Graduated Cylinder",                 minML: 5,   maxML: 50,  accurate: true,  tip: "Read the bottom of the curved water surface (meniscus) at eye level." },
+    CYL100:   { name: "100 mL Graduated Cylinder",                minML: 10,  maxML: 100, accurate: true,  tip: "Read the bottom of the curved water surface (meniscus) at eye level." },
+    BEAK100:  { name: "100 mL Beaker",                            minML: 10,  maxML: 100, accurate: false, tip: "Beakers are for holding and pouring liquids—their printed lines are only rough estimates (often off by 5–10% or more)." },
+    FLASK100: { name: "100 mL Erlenmeyer Flask",                  minML: 10,  maxML: 100, accurate: false, tip: "Erlenmeyer flasks are for swirling and mixing without spilling—their printed lines are only rough estimates." }
+  };
+
+  function runBasicWareCheck(allowUpdate = true) {
+    const raw = $("bw-vol").value.trim();
+    const val = parseFloat(raw);
+    const out = $("bw-out");
+    if (raw === "" || !Number.isFinite(val) || val <= 0) {
+      out.className = "result-box err";
+      out.innerHTML = "Enter a positive volume to measure.";
+      return;
+    }
+
+    const volML = $("bw-unit").value === "uL" ? val / 1000 : val;
+    const key = $("bw-select").value;
+    const tool = BASIC_LABWARE[key];
+    const dispVol = $("bw-unit").value === "uL"
+      ? `${fmt(val)} µL (${fmt(volML)} mL)`
+      : `${fmt(volML)} mL`;
+
+    const validAccurate = Object.entries(BASIC_LABWARE)
+      .filter(([, cfg]) => cfg.accurate && volML >= cfg.minML && volML <= cfg.maxML)
+      .map(([, cfg]) => `${cfg.name} (${cfg.minML}–${cfg.maxML} mL)`);
+
+    const sig = `${volML}`;
+
+    if (volML < 0.5) {
+      if (allowUpdate) updateGauge("1B", sig, false);
+      out.className = "result-box warn";
+      out.innerHTML = `<strong>Too Small for Basic Labware:</strong> <span class="mono">${dispVol}</span> is smaller than 0.5 mL. A 3 mL transfer pipette or graduated cylinder cannot measure this accurately—use a <strong>Micropipette (Tab 2)</strong> if available, or scale up your recipe volume.`;
+      return;
+    }
+
+    if (!tool.accurate) {
+      if (allowUpdate) updateGauge("1B", sig, false);
+      const rec = validAccurate.length > 0
+        ? `For an accurate measurement of <strong>${dispVol}</strong>, choose: <strong>${validAccurate.join("</strong> or <strong>")}</strong>.`
+        : `For volumes above 100 mL, use a larger graduated cylinder or measure in two fills with a 100 mL graduated cylinder.`;
+      out.className = "result-box warn";
+      out.innerHTML = `<strong>Not Recommended for Measuring:</strong> ${tool.tip}<div style="margin-top:0.35rem;">${rec}</div>`;
+      return;
+    }
+
+    const inRange = volML >= tool.minML && volML <= tool.maxML;
+    if (inRange) {
+      if (allowUpdate) updateGauge("1B", sig, true);
+      let overlap = "";
+      if (validAccurate.length > 1) {
+        overlap = `<div style="margin-top:0.35rem;"><strong>Other Good Options:</strong> ${validAccurate.join(" &bull; ")}. <em>Tip:</em> Picking the smallest cylinder that holds your full volume gives the finest scale markings.</div>`;
+      }
+      out.className = "result-box ok";
+      out.innerHTML = `<strong>Good Tool Choice!</strong> <span class="mono">${dispVol}</span> fits well in a <strong>${tool.name}</strong>.<div style="margin-top:0.3rem;"><strong>Lab Tip:</strong> ${tool.tip}</div>${overlap}`;
+    } else {
+      if (allowUpdate) updateGauge("1B", sig, false);
+      const reason = volML < tool.minML
+        ? `too small for the ${tool.name} (${tool.minML}–${tool.maxML} mL), so scale markings are too coarse to read reliably.`
+        : `larger than the ${tool.name}'s maximum capacity (${tool.maxML} mL).`;
+      const rec = validAccurate.length > 0
+        ? `Better choice(s) for ${dispVol}: <strong>${validAccurate.join(", ")}</strong>.`
+        : `Volume exceeds 100 mL — use a larger graduated cylinder or split the measurement into two clean pours.`;
+      out.className = "result-box err";
+      out.innerHTML = `<strong>Outside Best Range:</strong> <span class="mono">${dispVol}</span> is ${reason}<div style="margin-top:0.35rem;">${rec}</div>`;
+    }
+  }
+
+  const BW_PRACTICE = [
+    { vol: 2, unit: "mL" },
+    { vol: 8, unit: "mL" },
+    { vol: 18, unit: "mL" },
+    { vol: 35, unit: "mL" },
+    { vol: 75, unit: "mL" },
+    { vol: 1.5, unit: "mL" },
+    { vol: 12, unit: "mL" },
+    { vol: 45, unit: "mL" }
+  ];
+  let bwPracIdx = 0;
+
+  $("btn-bw-practice").addEventListener("click", () => {
+    const p = BW_PRACTICE[bwPracIdx % BW_PRACTICE.length];
+    bwPracIdx++;
+    $("bw-vol").value = String(p.vol);
+    $("bw-unit").value = p.unit;
+    $("bw-out").className = "result-box";
+    $("bw-out").innerHTML = `<strong>Practice Ready:</strong> Pick the best lab tool above to measure <span class="mono">${p.vol} ${p.unit}</span>, then click <strong>Check My Tool</strong>.`;
+  });
+
+  $("btn-bw-check").addEventListener("click", () => runBasicWareCheck(true));
+  $("bw-select").addEventListener("change", () => runBasicWareCheck(false));
+
+  // ==========================================================
+  // 1C: C1V1 = C2V2 & SERIAL DILUTION BUILDER
+  // ==========================================================
+  $("dil-mode-single").addEventListener("click", () => {
+    $("dil-mode-single").classList.add("active");
+    $("dil-mode-serial").classList.remove("active");
+    $("pane-single").classList.remove("hidden");
+    $("pane-serial").classList.add("hidden");
+  });
+
+  $("dil-mode-serial").addEventListener("click", () => {
+    $("dil-mode-serial").classList.add("active");
+    $("dil-mode-single").classList.remove("active");
+    $("pane-serial").classList.remove("hidden");
+    $("pane-single").classList.add("hidden");
+    runSerialCalc(false);
+  });
+
+  function runSingleCalc(allowUpdate = true) {
+    const out = $("single-out");
+    const c1 = parseFloat($("s-c1").value);
+    const c2 = parseFloat($("s-c2").value);
+    const v2 = parseFloat($("s-v2").value);
+    const cUnit = $("s-cunit").value.replace("u", "µ");
+    const vUnitRaw = $("s-vunit").value;
+    const vUnit = vUnitRaw.replace("u", "µ");
+
+    if (!Number.isFinite(c1) || !Number.isFinite(c2) || !Number.isFinite(v2) || c1 <= 0 || c2 < 0 || v2 <= 0) {
+      out.className = "result-box err";
+      out.innerHTML = "Enter positive numbers for C<sub>1</sub> and V<sub>2</sub>, and 0 or greater for C<sub>2</sub>.";
+      return;
+    }
+
+    if (c2 > c1) {
+      out.className = "result-box err";
+      out.innerHTML = `<strong>Not Possible:</strong> Goal concentration C<sub>2</sub> (${fmt(c2)} ${cUnit}) is higher than starting stock C<sub>1</sub> (${fmt(c1)} ${cUnit}). Adding water or buffer can only lower concentration.`;
+      return;
+    }
+
+    const v1 = (c2 * v2) / c1;
+    const vDil = v2 - v1;
+    const v1UL = vUnitRaw === "mL" ? v1 * 1000 : v1;
+    const df = c2 > 0 ? c1 / c2 : Infinity;
+
+    let predHtml = "";
+    let boxClass = "result-box ok";
+    const predStr = $("s-pred-v1").value.trim();
+
+    if (predStr !== "") {
+      const predV1 = parseFloat(predStr);
+      const sig = `single|${c1}|${c2}|${v2}|${vUnit}`;
+      const tol = Math.max(Math.abs(v1) * 0.015, 1e-4);
+      if (Number.isFinite(predV1) && Math.abs(predV1 - v1) <= tol) {
+        if (allowUpdate) updateGauge("1C", sig, true);
+        predHtml = `<div style="margin-bottom:0.55rem;"><strong>Correct!</strong> Stock volume V<sub>1</sub> is <span class="mono">${fmt(v1)} ${vUnit}</span>.</div>`;
+      } else {
+        boxClass = "result-box warn";
+        if (allowUpdate) updateGauge("1C", sig, false);
+        predHtml = `<div style="margin-bottom:0.55rem;"><strong>Check Your Setup:</strong> You entered <span class="mono">${predStr} ${vUnit}</span>, expected <span class="mono">${fmt(v1)} ${vUnit}</span>.</div>`;
+      }
+    }
+
+    let warnHtml = "";
+    if (c2 > 0 && v1UL < 0.5) {
+      boxClass = "result-box warn";
+      warnHtml = `<div style="margin-top:0.45rem;"><strong>Volume Too Small:</strong> ${fmt(v1UL)} µL is too tiny to measure in one step. Switch to <strong>Serial Dilution Table</strong> to dilute in steps.</div>`;
+    } else if (c2 > 0 && vUnitRaw === "mL" && v1 < 0.5) {
+      boxClass = "result-box warn";
+      warnHtml = `<div style="margin-top:0.45rem;"><strong>Small Volume Note:</strong> ${fmt(v1)} mL (${fmt(v1UL)} µL) is below 0.5 mL—too small for a 3 mL plastic transfer pipette or graduated cylinder. Either make a larger final volume (V<sub>2</sub>), use a <strong>Serial Dilution</strong>, or use a micropipette.</div>`;
+    }
+
+    out.className = boxClass;
+    out.innerHTML = `
+      ${predHtml}
+      <div class="stat-grid">
+        <div class="stat-tile">
+          <div class="stat-label">1. Stock to Add (V<sub>1</sub>)</div>
+          <div class="stat-val">${fmt(v1)} ${vUnit}</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">2. Water / Buffer to Add</div>
+          <div class="stat-val">${fmt(vDil)} ${vUnit}</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">3. Final Total Volume (V<sub>2</sub>)</div>
+          <div class="stat-val">${fmt(v2)} ${vUnit}</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Dilution Factor</div>
+          <div class="stat-val">${c2 > 0 ? "1 / " + fmt(df, 2) : "Blank (0)"}</div>
+        </div>
+      </div>
+      <div class="step-line">
+        V<sub>1</sub> = (C<sub>2</sub> &times; V<sub>2</sub>) / C<sub>1</sub> = (${fmt(c2)} ${cUnit} &times; ${fmt(v2)} ${vUnit}) / (${fmt(c1)} ${cUnit}) = ${fmt(v1)} ${vUnit}<br/>
+        Water / Buffer Added = ${fmt(v2)} ${vUnit} &minus; ${fmt(v1)} ${vUnit} = ${fmt(vDil)} ${vUnit}
+      </div>
+      ${warnHtml}
+    `;
+  }
+
+  const SINGLE_PRACTICE = [
+    { c1: 3,   c2: 1.5,  v2: 20,  cunit: "%",     vunit: "mL" },
+    { c1: 10,  c2: 2,    v2: 25,  cunit: "%",     vunit: "mL" },
+    { c1: 100, c2: 20,   v2: 50,  cunit: "mg/mL", vunit: "mL" },
+    { c1: 50,  c2: 5,    v2: 10,  cunit: "mM",    vunit: "mL" },
+    { c1: 100, c2: 25,   v2: 400, cunit: "ug/mL", vunit: "uL" }
+  ];
+  let singlePracIdx = 0;
+
+  $("btn-single-practice").addEventListener("click", () => {
+    const p = SINGLE_PRACTICE[singlePracIdx % SINGLE_PRACTICE.length];
+    singlePracIdx++;
+    $("s-c1").value = String(p.c1);
+    $("s-c2").value = String(p.c2);
+    $("s-v2").value = String(p.v2);
+    $("s-cunit").value = p.cunit;
+    $("s-vunit").value = p.vunit;
+    $("s-pred-v1").value = "";
+    $("s-pred-v1").focus();
+    $("single-out").className = "result-box";
+    $("single-out").innerHTML = `<strong>Practice Ready:</strong> Dilute <span class="mono">${p.c1} ${p.cunit.replace("u","µ")}</span> down to <span class="mono">${p.c2} ${p.cunit.replace("u","µ")}</span> in a total volume of <span class="mono">${p.v2} ${p.vunit.replace("u","µ")}</span>. Type your answer for V<sub>1</sub> above and click <strong>Calculate / Check V<sub>1</sub></strong>.`;
+  });
+
+  $("btn-single-calc").addEventListener("click", () => runSingleCalc(true));
+
+  let lastSerialRows = [];
+
+  function runSerialCalc(allowUpdate = true) {
+    const c0 = parseFloat($("ser-c0").value);
+    const vTrans = parseFloat($("ser-vtrans").value);
+    const vDil = parseFloat($("ser-vdil").value);
+    const tubes = parseInt($("ser-tubes").value, 10);
+    const cUnit = $("ser-cunit").value.replace("u", "µ");
+    const vUnit = $("ser-vunit").value.replace("u", "µ");
+    const sumBox = $("serial-summary");
+    const wrap = $("serial-table-wrap");
+    const predBox = $("serial-pred-out");
+
+    if (!Number.isFinite(c0) || c0 <= 0 || !Number.isFinite(vTrans) || vTrans <= 0 || !Number.isFinite(vDil) || vDil <= 0 || !Number.isFinite(tubes) || tubes < 2 || tubes > 8) {
+      sumBox.innerHTML = "Enter positive values for starting concentration, sample volume, water/buffer volume, and 2–8 tubes.";
+      wrap.innerHTML = "";
+      predBox.classList.add("hidden");
+      lastSerialRows = [];
+      return;
+    }
+
+    const vTotal = vTrans + vDil;
+    const stepFold = vTotal / vTrans;
+    const ratioDil = vDil / vTrans;
+    const tube2Conc = c0 / Math.pow(stepFold, 2);
+
+    const predStr = $("ser-pred-t2").value.trim();
+    if (predStr !== "") {
+      predBox.classList.remove("hidden");
+      const predT2 = parseFloat(predStr);
+      const sig = `serial|${c0}|${vTrans}|${vDil}`;
+      const tol = Math.max(Math.abs(tube2Conc) * 0.015, 1e-6);
+      if (Number.isFinite(predT2) && Math.abs(predT2 - tube2Conc) <= tol) {
+        if (allowUpdate) updateGauge("1C", sig, true);
+        predBox.className = "result-box ok";
+        predBox.innerHTML = `<strong>Correct!</strong> Tube 2 concentration is <span class="mono">${fmt(tube2Conc)} ${cUnit}</span>.`;
+      } else {
+        if (allowUpdate) updateGauge("1C", sig, false);
+        predBox.className = "result-box warn";
+        predBox.innerHTML = `<strong>Check the Step Factor:</strong> You entered <span class="mono">${predStr} ${cUnit}</span> for Tube 2, expected <span class="mono">${fmt(tube2Conc)} ${cUnit}</span> (each step dilutes by 1/${fmt(stepFold, 2)}, so Tube 2 = C<sub>0</sub> &divide; ${fmt(stepFold * stepFold, 2)}).`;
+      }
+    } else {
+      predBox.classList.add("hidden");
+    }
+
+    let trapNote = `<strong>Mix Check:</strong> Adding <strong>${fmt(vTrans)} ${vUnit}</strong> sample + <strong>${fmt(vDil)} ${vUnit}</strong> water/buffer gives <strong>${fmt(vTotal)} ${vUnit}</strong> total volume &rarr; a <strong>1:${fmt(ratioDil, 2)}</strong> sample-to-water ratio and a <strong>1/${fmt(stepFold, 2)}</strong> dilution each step.`;
+    if (Math.abs(vDil / vTrans - 10) < 1e-6) {
+      trapNote += `<br/><strong>Watch Out (1/11 Dilution):</strong> Mixing 1 part sample + 10 parts water makes <strong>11</strong> total parts (a <strong>1/11</strong> dilution), <em>not</em> 1/10. For a true <strong>1/10</strong> dilution, use 1 part sample + <strong>9 parts</strong> water.`;
+    }
+    sumBox.innerHTML = trapNote;
+
+    lastSerialRows = [];
+    let html = `
+      <table>
+        <thead>
+          <tr>
+            <th>Tube</th>
+            <th>Taken From</th>
+            <th>Sample Added (${vUnit})</th>
+            <th>Water/Buffer (${vUnit})</th>
+            <th>Total Volume (${vUnit})</th>
+            <th>Step Dilution</th>
+            <th>Total Dilution</th>
+            <th>Concentration (${cUnit})</th>
+          </tr>
+        </thead>
+        <tbody>
+    `;
+
+    for (let i = 1; i <= tubes; i++) {
+      const cumFold = Math.pow(stepFold, i);
+      const conc = c0 / cumFold;
+      const src = i === 1 ? "Stock (C0)" : `Tube ${i - 1}`;
+      const stepStr = `1 / ${fmt(stepFold, 2)}`;
+      const cumStr = `1 / ${fmt(cumFold, 2)}`;
+
+      lastSerialRows.push({
+        tube: `Tube ${i}`,
+        source: src,
+        addedSample: fmt(vTrans),
+        addedDiluent: fmt(vDil),
+        mixedTotal: fmt(vTotal),
+        volUnit: vUnit,
+        stepFactor: stepStr,
+        cumulativeFactor: cumStr,
+        concentration: fmt(conc),
+        concUnit: cUnit
+      });
+
+      html += `
+        <tr>
+          <td><strong>Tube ${i}</strong></td>
+          <td>${src}</td>
+          <td class="mono">${fmt(vTrans)}</td>
+          <td class="mono">${fmt(vDil)}</td>
+          <td class="mono">${fmt(vTotal)}</td>
+          <td class="mono">${stepStr}</td>
+          <td class="mono">${cumStr}</td>
+          <td class="mono"><strong>${fmt(conc)}</strong></td>
+        </tr>
+      `;
+    }
+
+    html += "</tbody></table>";
+    wrap.innerHTML = html;
+  }
+
+  const SERIAL_PRACTICE = [
+    { c0: 100, vTrans: 1,   vDil: 9,   tubes: 4, cunit: "mg/mL", vunit: "mL" },
+    { c0: 8,   vTrans: 5,   vDil: 5,   tubes: 4, cunit: "%",     vunit: "mL" },
+    { c0: 50,  vTrans: 2,   vDil: 8,   tubes: 4, cunit: "mM",    vunit: "mL" },
+    { c0: 200, vTrans: 100, vDil: 900, tubes: 4, cunit: "ug/mL", vunit: "uL" }
+  ];
+  let serialPracIdx = 0;
+
+  $("btn-serial-practice").addEventListener("click", () => {
+    const p = SERIAL_PRACTICE[serialPracIdx % SERIAL_PRACTICE.length];
+    serialPracIdx++;
+    $("ser-c0").value = String(p.c0);
+    $("ser-vtrans").value = String(p.vTrans);
+    $("ser-vdil").value = String(p.vDil);
+    $("ser-tubes").value = String(p.tubes);
+    $("ser-cunit").value = p.cunit;
+    $("ser-vunit").value = p.vunit;
+    $("ser-pred-t2").value = "";
+    $("ser-pred-t2").focus();
+    $("serial-pred-out").className = "result-box";
+    $("serial-pred-out").classList.remove("hidden");
+    $("serial-pred-out").innerHTML = `<strong>Practice Ready:</strong> Start with <span class="mono">${p.c0} ${p.cunit.replace("u","µ")}</span>, transfer <span class="mono">${p.vTrans} ${p.vunit.replace("u","µ")}</span> into <span class="mono">${p.vDil} ${p.vunit.replace("u","µ")}</span> water/buffer per tube. Type your answer for <strong>Tube 2 concentration</strong> above and click <strong>Build Table / Check Answer</strong>.`;
+    $("serial-summary").innerHTML = "Enter your Tube 2 answer and click Build Table to see the full recipe.";
+    $("serial-table-wrap").innerHTML = "";
+  });
+
+  $("btn-serial-calc").addEventListener("click", () => runSerialCalc(true));
+
+  function buildSerialExport(delim) {
+    if (lastSerialRows.length === 0) runSerialCalc(false);
+    const cols = ["Tube", "Taken_From", "Sample_Added", "Water_Buffer", "Total_Volume", "Volume_Unit", "Step_Dilution", "Total_Dilution", "Concentration", "Conc_Unit"];
+    const lines = [cols.join(delim)];
+    lastSerialRows.forEach((r) => {
+      const vals = [r.tube, r.source, r.addedSample, r.addedDiluent, r.mixedTotal, r.volUnit, r.stepFactor, r.cumulativeFactor, r.concentration, r.concUnit];
+      lines.push(delim === "," ? vals.map(csvEscape).join(",") : vals.join("\t"));
+    });
+    return lines.join("\n");
+  }
+
+  $("btn-serial-copy").addEventListener("click", () => {
+    const tsv = buildSerialExport("\t");
+    if (lastSerialRows.length > 0) copyTextWithFeedback(tsv, "serial-copy-msg");
+  });
+
+  $("btn-serial-csv").addEventListener("click", () => {
+    const csv = buildSerialExport(",");
+    if (lastSerialRows.length > 0) downloadFile(csv, "benchtiter_serial_dilution.csv", "text/csv;charset=utf-8;");
+  });
+
+  // ==========================================================
+  // TAB 2: MICROPIPETTES (ISOLATED)
+  // ==========================================================
+  const MICROPIPETTES = {
+    P10:   { name: "P10 Micropipette",   minUL: 0.5, maxUL: 10,   dialWeights: [10, 1, 0.1],    redIdx: [2], placeText: "Top = 10s µL | Middle = 1s µL | Bottom (RED) = 0.1 µL" },
+    P20:   { name: "P20 Micropipette",   minUL: 2,   maxUL: 20,   dialWeights: [10, 1, 0.1],    redIdx: [2], placeText: "Top = 10s µL | Middle = 1s µL | Bottom (RED) = 0.1 µL" },
+    P200:  { name: "P200 Micropipette",  minUL: 20,  maxUL: 200,  dialWeights: [100, 10, 1],    redIdx: [],  placeText: "Top = 100s µL | Middle = 10s µL | Bottom = 1s µL (all black)" },
+    P1000: { name: "P1000 Micropipette", minUL: 100, maxUL: 1000, dialWeights: [1000, 100, 10], redIdx: [0], placeText: "Top (RED) = 1,000s µL (mL) | Middle = 100s µL | Bottom = 10s µL" }
+  };
+
+  let dialRevealedSig = null;
+
+  function initDialSelects() {
+    ["dial-d1", "dial-d2", "dial-d3"].forEach((id) => {
+      const sel = $(id);
+      sel.innerHTML = "";
+      for (let i = 0; i <= 9; i++) {
+        sel.add(new Option(String(i), String(i)));
+      }
+    });
+  }
+
+  function getMpTargetUL() {
+    const raw = $("mp-vol").value.trim();
+    const val = parseFloat(raw);
+    if (raw === "" || !Number.isFinite(val) || val <= 0) return NaN;
+    return $("mp-unit").value === "mL" ? val * 1000 : val;
+  }
+
+  function updateDialUI(instKey) {
+    const inst = MICROPIPETTES[instKey];
+    $("dial-model-label").textContent = instKey;
+    $("dial-place-info").innerHTML = `<strong>Dial Guide (${instKey}):</strong> ${inst.placeText}`;
+    ["slot-d1", "slot-d2", "slot-d3"].forEach((slotId, idx) => {
+      $(slotId).classList.toggle("red-digit", inst.redIdx.includes(idx));
+    });
+  }
+
+  function readDialUL(instKey) {
+    const inst = MICROPIPETTES[instKey];
+    const d1 = parseInt($("dial-d1").value, 10);
+    const d2 = parseInt($("dial-d2").value, 10);
+    const d3 = parseInt($("dial-d3").value, 10);
+    const w = inst.dialWeights;
+    return Number((d1 * w[0] + d2 * w[1] + d3 * w[2]).toFixed(2));
+  }
+
+  function runMpCheck() {
+    const targetUL = getMpTargetUL();
+    const instKey = $("mp-select").value;
+    const inst = MICROPIPETTES[instKey];
+    const out = $("mp-out");
+    updateDialUI(instKey);
+
+    if (!Number.isFinite(targetUL)) {
+      out.className = "result-box err";
+      out.innerHTML = "Enter a positive volume.";
+      return;
+    }
+
+    const validAll = Object.entries(MICROPIPETTES)
+      .filter(([, cfg]) => targetUL >= cfg.minUL && targetUL <= cfg.maxUL)
+      .map(([k, cfg]) => `${k} (${cfg.minUL}–${cfg.maxUL} µL)`);
+
+    const inRange = targetUL >= inst.minUL && targetUL <= inst.maxUL;
+    const targetDisp = targetUL >= 1000
+      ? `${fmt(targetUL)} µL (${fmt(targetUL / 1000)} mL)`
+      : `${fmt(targetUL)} µL`;
+
+    if (inRange) {
+      let note = "";
+      if (validAll.length > 1) {
+        note = `<div style="margin-top:0.35rem;"><strong>Other Micropipettes That Fit:</strong> ${validAll.join(" &bull; ")}. <em>Tip:</em> When two micropipettes both fit, the smaller-capacity model is usually more accurate.</div>`;
+      }
+      out.className = "result-box ok";
+      out.innerHTML = `<strong>Good Match!</strong> <span class="mono">${targetDisp}</span> fits inside the <strong>${inst.name}</strong> range.${note}`;
+    } else {
+      const reason = targetUL < inst.minUL
+        ? `below this pipette's minimum (${inst.minUL} µL), so accuracy drops sharply.`
+        : `above this pipette's maximum (${inst.maxUL} µL) — never twist a micropipette dial past its top limit.`;
+      const alt = validAll.length > 0
+        ? `Micropipette(s) that fit ${targetDisp}: <strong>${validAll.join(", ")}</strong>.`
+        : `Volumes above 1,000 µL (1 mL) are better measured with a <strong>3 mL Transfer Pipette or Graduated Cylinder (Tab 1B)</strong>.`;
+      out.className = "result-box err";
+      out.innerHTML = `<strong>Out of Range:</strong> <span class="mono">${targetDisp}</span> is ${reason}<div style="margin-top:0.35rem;">${alt}</div>`;
+    }
+
+    $("dial-out").className = "result-box";
+    $("dial-out").innerHTML = "Set the 3 digits on the left to match your target volume, then click <strong>Check My Dial Setting</strong>.";
+  }
+
+  function runDialCheck(allowUpdate = true) {
+    const instKey = $("mp-select").value;
+    const inst = MICROPIPETTES[instKey];
+    const targetUL = getMpTargetUL();
+    const dialUL = readDialUL(instKey);
+    const dStr = `${$("dial-d1").value}-${$("dial-d2").value}-${$("dial-d3").value}`;
+    const out = $("dial-out");
+
+    if (!Number.isFinite(targetUL)) {
+      out.className = "result-box err";
+      out.innerHTML = "Enter a valid target volume above first.";
+      return;
+    }
+
+    const sig = `${instKey}|${targetUL}`;
+
+    if (dialUL < inst.minUL || dialUL > inst.maxUL) {
+      if (allowUpdate) updateGauge("2", sig, false);
+      out.className = "result-box err";
+      out.innerHTML = `Dial <span class="mono">[${dStr}]</span> reads <strong>${fmt(dialUL)} µL</strong>, which is outside ${instKey}'s safe range (${inst.minUL}–${inst.maxUL} µL).`;
+      return;
+    }
+
+    const tol = inst.dialWeights[2] * 0.51;
+    if (Math.abs(dialUL - targetUL) <= tol) {
+      out.className = "result-box ok";
+      if (allowUpdate && dialRevealedSig !== sig) {
+        updateGauge("2", sig, true);
+      }
+      out.innerHTML = `<strong>Dial Verified!</strong> On a ${instKey}, <span class="mono">[${dStr}]</span> measures <strong>${fmt(dialUL)} µL</strong> (${fmt(dialUL / 1000)} mL).`;
+    } else {
+      if (allowUpdate) updateGauge("2", sig, false);
+      let hint = "";
+      if (Math.abs(dialUL / targetUL - 10) < 0.05 || Math.abs(targetUL / dialUL - 10) < 0.05) {
+        hint = " Check the red digit position — you are off by <strong>10&times;</strong>.";
+      }
+      out.className = "result-box warn";
+      out.innerHTML = `<strong>Not quite:</strong> On a ${instKey}, <span class="mono">[${dStr}]</span> reads <strong>${fmt(dialUL)} µL</strong> (target is ${fmt(targetUL)} µL).${hint}`;
+    }
+  }
+
+  function fillTargetDial() {
+    const instKey = $("mp-select").value;
+    const inst = MICROPIPETTES[instKey];
+    const targetUL = getMpTargetUL();
+    if (!Number.isFinite(targetUL) || targetUL < inst.minUL || targetUL > inst.maxUL) {
+      $("dial-out").className = "result-box err";
+      $("dial-out").innerHTML = `Target volume is outside ${instKey}'s range (${inst.minUL}–${inst.maxUL} µL); switch micropipette models first.`;
+      return;
+    }
+    const step = inst.dialWeights[2];
+    const units = Math.round(targetUL / step);
+    $("dial-d1").value = String(Math.min(9, Math.floor(units / 100)));
+    $("dial-d2").value = String(Math.floor((units % 100) / 10));
+    $("dial-d3").value = String(units % 10);
+    dialRevealedSig = `${instKey}|${targetUL}`;
+    runDialCheck(false);
+  }
+
+  const DIAL_PRACTICE = [
+    { vol: 7.5,  unit: "uL", inst: "P10" },
+    { vol: 14.5, unit: "uL", inst: "P20" },
+    { vol: 85,   unit: "uL", inst: "P200" },
+    { vol: 0.75, unit: "mL", inst: "P1000" },
+    { vol: 175,  unit: "uL", inst: "P200" },
+    { vol: 420,  unit: "uL", inst: "P1000" },
+    { vol: 3.5,  unit: "uL", inst: "P20" },
+    { vol: 0.25, unit: "mL", inst: "P1000" }
+  ];
+  let dialPracIdx = 0;
+
+  $("btn-mp-practice").addEventListener("click", () => {
+    const p = DIAL_PRACTICE[dialPracIdx % DIAL_PRACTICE.length];
+    dialPracIdx++;
+    dialRevealedSig = null;
+    $("mp-vol").value = String(p.vol);
+    $("mp-unit").value = p.unit;
+    $("mp-select").value = p.inst;
+    $("dial-d1").value = "0";
+    $("dial-d2").value = "0";
+    $("dial-d3").value = "0";
+    runMpCheck();
+  });
+
+  $("btn-mp-check").addEventListener("click", runMpCheck);
+  $("mp-select").addEventListener("change", runMpCheck);
+  $("btn-dial-check").addEventListener("click", () => runDialCheck(true));
+  $("btn-dial-fill").addEventListener("click", fillTargetDial);
+
+  // ==========================================================
+  // TAB 3: WATER-MASS CHECK + MULTI-VESSEL COMPARISON TABLE
+  // ==========================================================
+  let massComparisonRows = [];
+  let lastMassEvaluation = null;
+
+  $("mass-vessel").addEventListener("change", () => {
+    const isCustom = $("mass-vessel").value === "CUSTOM";
+    $("mass-custom-wrap").classList.toggle("hidden", !isCustom);
+    if (isCustom) $("mass-vessel-custom").focus();
+  });
+
+  function getSelectedVesselName() {
+    if ($("mass-vessel").value === "CUSTOM") {
+      const c = $("mass-vessel-custom").value.trim();
+      return c || "Custom Tool";
+    }
+    return $("mass-vessel").value;
+  }
+
+  function runMassCalc(allowUpdate = true) {
+    const out = $("mass-out");
+    const vRaw = $("mass-vol").value.trim();
+    const dRaw = $("mass-density").value.trim();
+    const tRaw = $("mass-tol").value.trim();
+    const vol = parseFloat(vRaw);
+    const density = parseFloat(dRaw);
+    const tolPct = parseFloat(tRaw);
+
+    lastMassEvaluation = null;
+
+    if (vRaw === "" || !Number.isFinite(vol) || vol <= 0 || dRaw === "" || !Number.isFinite(density) || density <= 0) {
+      out.className = "result-box err";
+      out.innerHTML = "Enter a positive target volume and water density.";
+      return null;
+    }
+    if (tRaw === "" || !Number.isFinite(tolPct) || tolPct <= 0) {
+      out.className = "result-box err";
+      out.innerHTML = "Enter a positive allowed error percentage (for example, 5).";
+      return null;
+    }
+
+    const vUnitRaw = $("mass-vunit").value;
+    const vUnitDisp = vUnitRaw.replace("u", "µ");
+    const volML = vUnitRaw === "uL" ? vol / 1000 : vol;
+    const mUnit = $("mass-munit").value;
+    const predG = volML * density;
+    const predInUnit = mUnit === "mg" ? predG * 1000 : predG;
+
+    const tokens = $("mass-reps").value.split(/[\s,;]+/).filter((t) => t.trim() !== "");
+    const vals = [];
+    for (const tok of tokens) {
+      const n = Number(tok);
+      if (!Number.isFinite(n)) {
+        out.className = "result-box err";
+        out.innerHTML = `Could not read <span class="mono">"${escapeHtml(tok)}"</span> as a number. Separate your scale readings with commas or spaces.`;
+        return null;
+      }
+      vals.push(n);
+    }
+
+    const n = vals.length;
+    if (n === 0) {
+      out.className = "result-box err";
+      out.innerHTML = "Enter at least one scale reading.";
+      return null;
+    }
+
+    const mean = vals.reduce((a, b) => a + b, 0) / n;
+    const pctErr = ((mean - predInUnit) / predInUnit) * 100;
+
+    let sdText = "Need 2+ trials";
+    let cvText = "Need 2+ trials";
+    let sd = null;
+    let cv = null;
+    let actualCode = null;
+
+    if (n >= 2) {
+      const ss = vals.reduce((acc, x) => acc + Math.pow(x - mean, 2), 0);
+      sd = Math.sqrt(ss / (n - 1));
+      cv = mean !== 0 ? (sd / Math.abs(mean)) * 100 : null;
+      sdText = `${fmt(sd, 4)} ${mUnit}`;
+      cvText = cv !== null ? `${fmt(cv, 2)}%` : "Undefined (mean = 0)";
+    }
+
+    let diagTitle = "";
+    let diagShort = "";
+    let diagBody = "";
+    let boxClass = "result-box";
+    const tolDisp = fmt(tolPct, 2);
+
+    if (n < 2) {
+      boxClass = "result-box warn";
+      diagTitle = "Single Trial Only (n = 1)";
+      diagShort = "Single trial";
+      diagBody = `You can compare this reading to the expected water mass (${pctErr >= 0 ? "+" : ""}${fmt(pctErr, 2)}% vs. ±${tolDisp}%), but checking consistency (SD and %CV) takes at least 2–3 repeated trials.`;
+    } else {
+      const accurate = Math.abs(pctErr) <= tolPct;
+      const precise = cv !== null && cv <= tolPct;
+      if (accurate && precise) {
+        actualCode = "HH";
+        boxClass = "result-box ok";
+        diagTitle = "On Target & Consistent (High Accuracy, High Precision)";
+        diagShort = "Accurate & Consistent";
+        diagBody = `Your average is within ±${tolDisp}% of expected water mass and your trials stay tightly grouped (CV ≤ ${tolDisp}%).`;
+      } else if (!accurate && precise) {
+        actualCode = "LH";
+        boxClass = "result-box warn";
+        diagTitle = "Off Target, but Consistent (Low Accuracy, High Precision)";
+        diagShort = "Consistent, Off Target";
+        diagBody = `Your trials are repeatable (CV ≤ ${tolDisp}%), but the average is off by more than ±${tolDisp}%. Check how you read the line/meniscus, whether the scale was zeroed (tared), or whether the container markings are only rough estimates.`;
+      } else if (accurate && !precise) {
+        actualCode = "HL";
+        boxClass = "result-box warn";
+        diagTitle = "On Average, but Scattered (High Accuracy, Low Precision)";
+        diagShort = "Accurate Avg, Scattered";
+        diagBody = `The average landed within ±${tolDisp}%, but individual trials vary widely (CV > ${tolDisp}%). Try using the exact same technique and eye-level meniscus check on every pour.`;
+      } else {
+        actualCode = "LL";
+        boxClass = "result-box err";
+        diagTitle = "Off Target & Scattered (Low Accuracy, Low Precision)";
+        diagShort = "Off Target & Scattered";
+        diagBody = `Both the average error (> ±${tolDisp}%) and trial-to-trial spread (CV > ${tolDisp}%) are high. Re-zero the scale, verify the markings on your tool, and repeat slowly.`;
+      }
+    }
+
+    let predBanner = "";
+    const userPred = $("mass-pred").value;
+    if (userPred && actualCode) {
+      const sig = `${vol}|${vUnitRaw}|${mUnit}|${tolPct}|${vals.join(",")}`;
+      if (userPred === actualCode) {
+        if (allowUpdate) updateGauge("3", sig, true);
+        predBanner = `<div style="margin-bottom:0.5rem;padding:0.45rem 0.65rem;border-radius:5px;background:rgba(255,255,255,0.75);border:1px solid var(--ok-border);color:var(--ok-text);"><strong>Prediction Correct!</strong> Your match was <em>${diagShort}</em>.</div>`;
+      } else {
+        if (allowUpdate) updateGauge("3", sig, false);
+        predBanner = `<div style="margin-bottom:0.5rem;padding:0.45rem 0.65rem;border-radius:5px;background:rgba(255,255,255,0.75);border:1px solid var(--err-border);color:var(--err-text);"><strong>Prediction Mismatch:</strong> Compare Accuracy (% Error vs. ±${tolDisp}%) and Precision (%CV vs. ${tolDisp}%). Actual result: <em>${diagShort}</em>.</div>`;
+      }
+    }
+
+    const zeroNotice = vals.includes(0)
+      ? `<div style="margin-top:0.4rem;font-size:0.84rem;"><strong>Note:</strong> Zero reading(s) were kept in the trial count and average.</div>`
+      : "";
+
+    out.className = boxClass;
+    out.innerHTML = `
+      ${predBanner}
+      <div><strong>Result: ${diagTitle}</strong> — ${diagBody}</div>
+      <div class="stat-grid">
+        <div class="stat-tile">
+          <div class="stat-label">Expected Mass</div>
+          <div class="stat-val">${fmt(predInUnit, 4)} ${mUnit}</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Measured Mean (n = ${n})</div>
+          <div class="stat-val">${fmt(mean, 4)} ${mUnit}</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Accuracy (% Error)</div>
+          <div class="stat-val">${pctErr >= 0 ? "+" : ""}${fmt(pctErr, 2)}%</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Consistency (SD)</div>
+          <div class="stat-val">${sdText}</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Consistency (%CV)</div>
+          <div class="stat-val">${cvText}</div>
+        </div>
+      </div>
+      <div class="step-line">
+        Expected Mass = ${fmt(volML, 4)} mL &times; ${fmt(density, 4)} g/mL = ${fmt(predInUnit, 4)} ${mUnit} &nbsp;|&nbsp; Allowed Error = &plusmn;${tolDisp}%
+      </div>
+      ${zeroNotice}
+    `;
+
+    lastMassEvaluation = {
+      vessel: getSelectedVesselName(),
+      targetVol: `${fmt(vol)} ${vUnitDisp}`,
+      expectedMass: `${fmt(predInUnit, 4)} ${mUnit}`,
+      rawTrials: vals.join("; "),
+      n: n,
+      mean: `${fmt(mean, 4)} ${mUnit}`,
+      pctErr: `${pctErr >= 0 ? "+" : ""}${fmt(pctErr, 2)}%`,
+      sd: sd !== null ? `${fmt(sd, 4)} ${mUnit}` : "—",
+      cv: cv !== null ? `${fmt(cv, 2)}%` : "—",
+      summary: diagShort
+    };
+    return lastMassEvaluation;
+  }
+
+  function renderMassCompareTable() {
+    const wrap = $("mass-compare-wrap");
+    if (massComparisonRows.length === 0) {
+      wrap.innerHTML = `<div style="padding:0.75rem;border:1px dashed var(--border);border-radius:6px;color:var(--muted);font-size:0.88rem;">No tools saved yet. Test a tool above and click <strong>Add to Comparison Table</strong> to compare glassware side-by-side.</div>`;
+      return;
+    }
+
+    let html = `
+      <table>
+        <thead>
+          <tr>
+            <th>Lab Tool</th>
+            <th>Target Vol.</th>
+            <th>Expected Mass</th>
+            <th>Trials (n)</th>
+            <th>Measured Mean</th>
+            <th>Accuracy (% Error)</th>
+            <th>SD</th>
+            <th>%CV</th>
+            <th>Summary</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+    `;
+
+    massComparisonRows.forEach((r, idx) => {
+      html += `
+        <tr>
+          <td><strong>${escapeHtml(r.vessel)}</strong></td>
+          <td class="mono">${escapeHtml(r.targetVol)}</td>
+          <td class="mono">${escapeHtml(r.expectedMass)}</td>
+          <td class="mono">${r.n}</td>
+          <td class="mono">${escapeHtml(r.mean)}</td>
+          <td class="mono">${escapeHtml(r.pctErr)}</td>
+          <td class="mono">${escapeHtml(r.sd)}</td>
+          <td class="mono">${escapeHtml(r.cv)}</td>
+          <td>${escapeHtml(r.summary)}</td>
+          <td><button type="button" class="btn-del-row" data-del-mass="${idx}" title="Remove row">&times;</button></td>
+        </tr>
+      `;
+    });
+
+    html += "</tbody></table>";
+    wrap.innerHTML = html;
+
+    wrap.querySelectorAll("[data-del-mass]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const i = parseInt(btn.getAttribute("data-del-mass"), 10);
+        massComparisonRows.splice(i, 1);
+        renderMassCompareTable();
+      });
+    });
+  }
+
+  $("btn-mass-calc").addEventListener("click", () => runMassCalc(true));
+
+  $("btn-mass-save").addEventListener("click", () => {
+    const ev = runMassCalc(true);
+    if (!ev) return;
+    massComparisonRows.push(ev);
+    renderMassCompareTable();
+  });
+
+  $("btn-mass-clear").addEventListener("click", () => {
+    massComparisonRows = [];
+    renderMassCompareTable();
+  });
+
+  $("btn-mass-demo").addEventListener("click", () => {
+    massComparisonRows = [
+      { vessel: "3 mL Transfer Pipette",    targetVol: "3 mL",  expectedMass: "3 g",  rawTrials: "2.89; 2.95; 2.91; 2.94", n: 4, mean: "2.9225 g", pctErr: "-2.58%", sd: "0.0275 g", cv: "0.94%", summary: "Accurate & Consistent" },
+      { vessel: "10 mL Graduated Cylinder", targetVol: "10 mL", expectedMass: "10 g", rawTrials: "9.94; 10.04; 9.98; 10.02", n: 4, mean: "9.995 g", pctErr: "-0.05%", sd: "0.0443 g", cv: "0.44%", summary: "Accurate & Consistent" },
+      { vessel: "100 mL Beaker",            targetVol: "50 mL", expectedMass: "50 g", rawTrials: "44.2; 45.1; 43.9; 44.8", n: 4, mean: "44.5 g",   pctErr: "-11%",   sd: "0.5477 g", cv: "1.23%", summary: "Consistent, Off Target" },
+      { vessel: "100 mL Erlenmeyer Flask",  targetVol: "50 mL", expectedMass: "50 g", rawTrials: "42.5; 47.8; 44.1; 49.0", n: 4, mean: "45.85 g",  pctErr: "-8.3%",  sd: "3.0512 g", cv: "6.65%", summary: "Off Target & Scattered" }
+    ];
+    renderMassCompareTable();
+  });
+
+  function buildMassExport(delim) {
+    const grp = $("mass-group-label").value.trim();
+    const hasGrp = grp !== "";
+    const headers = hasGrp
+      ? ["Group", "Lab_Tool", "Target_Volume", "Expected_Mass", "Trials_n", "Measured_Mean", "Accuracy_Pct_Error", "SD", "CV_Pct", "Summary", "Raw_Trials"]
+      : ["Lab_Tool", "Target_Volume", "Expected_Mass", "Trials_n", "Measured_Mean", "Accuracy_Pct_Error", "SD", "CV_Pct", "Summary", "Raw_Trials"];
+    const lines = [headers.join(delim)];
+    massComparisonRows.forEach((r) => {
+      const vals = hasGrp
+        ? [grp, r.vessel, r.targetVol, r.expectedMass, r.n, r.mean, r.pctErr, r.sd, r.cv, r.summary, r.rawTrials]
+        : [r.vessel, r.targetVol, r.expectedMass, r.n, r.mean, r.pctErr, r.sd, r.cv, r.summary, r.rawTrials];
+      lines.push(delim === "," ? vals.map(csvEscape).join(",") : vals.join("\t"));
+    });
+    return lines.join("\n");
+  }
+
+  $("btn-mass-copy").addEventListener("click", () => {
+    if (massComparisonRows.length === 0) {
+      $("mass-copy-msg").textContent = "Add a row first";
+      setTimeout(() => { $("mass-copy-msg").textContent = ""; }, 2000);
+      return;
+    }
+    copyTextWithFeedback(buildMassExport("\t"), "mass-copy-msg");
+  });
+
+  $("btn-mass-csv").addEventListener("click", () => {
+    if (massComparisonRows.length === 0) {
+      $("mass-copy-msg").textContent = "Add a row first";
+      setTimeout(() => { $("mass-copy-msg").textContent = ""; }, 2000);
+      return;
+    }
+    downloadFile(buildMassExport(","), "benchtiter_water_mass_comparison.csv", "text/csv;charset=utf-8;");
+  });
+
+  const MASS_PRACTICE = [
+    { vessel: "100 mL Beaker",            vol: 50,  vunit: "mL", munit: "g",  reps: "44.1, 44.5, 44.3, 44.6" },
+    { vessel: "10 mL Graduated Cylinder", vol: 10,  vunit: "mL", munit: "g",  reps: "9.95, 10.06, 9.92, 10.03" },
+    { vessel: "3 mL Transfer Pipette",    vol: 3,   vunit: "mL", munit: "g",  reps: "2.55, 3.38, 2.68, 3.42" },
+    { vessel: "100 mL Erlenmeyer Flask",  vol: 50,  vunit: "mL", munit: "g",  reps: "41.2, 47.9, 43.0, 48.5" },
+    { vessel: "Micropipette",             vol: 200, vunit: "uL", munit: "mg", reps: "173, 175, 174, 175" }
+  ];
+  let massPracIdx = 0;
+
+  $("btn-mass-practice").addEventListener("click", () => {
+    const p = MASS_PRACTICE[massPracIdx % MASS_PRACTICE.length];
+    massPracIdx++;
+    $("mass-vessel").value = p.vessel;
+    $("mass-custom-wrap").classList.add("hidden");
+    $("mass-vol").value = String(p.vol);
+    $("mass-vunit").value = p.vunit;
+    $("mass-munit").value = p.munit;
+    $("mass-density").value = "1.000";
+    $("mass-tol").value = "5";
+    $("mass-reps").value = p.reps;
+    $("mass-pred").value = "";
+    $("mass-pred").focus();
+    $("mass-out").className = "result-box";
+    $("mass-out").innerHTML = `<strong>Practice Ready:</strong> Tool is <strong>${p.vessel}</strong>, target is <span class="mono">${p.vol} ${p.vunit.replace("u","µ")}</span>, scale readings are <span class="mono">${p.reps} ${p.munit}</span>. Pick your prediction above and click <strong>Check Measurements</strong>.`;
+  });
+
+  // ==========================================================
+  // TAB 5: LAB DATA TABLE & PLOTTER (BAR + DOT & LINE + DOT)
+  // ==========================================================
+  const PLOT_PRESETS = {
+    osmosis: {
+      headers: ["Salt_%", "Mass_Change_%"],
+      rows: [
+        ["0", "5.1"], ["0", "4.6"], ["0", "5.4"],
+        ["1", "1.2"], ["1", "0.8"], ["1", "1.5"],
+        ["3", "-5.8"], ["3", "-6.4"], ["3", "-5.5"],
+        ["5", "-11.2"], ["5", "-12.1"], ["5", "-10.6"]
+      ],
+      type: "line",
+      xIdx: 0,
+      yIdx: 1
+    },
+    enzyme: {
+      headers: ["H2O2_%", "Foam_Height_mm"],
+      rows: [
+        ["0", "0"], ["0", "0"], ["0", "0"],
+        ["0.75", "18"], ["0.75", "21"], ["0.75", "19"],
+        ["1.5", "34"], ["1.5", "37"], ["1.5", "32"],
+        ["3.0", "43"], ["3.0", "46"], ["3.0", "44"]
+      ],
+      type: "line",
+      xIdx: 0,
+      yIdx: 1
+    },
+    labware: {
+      headers: ["Lab_Tool", "Measured_Mass_g"],
+      rows: [
+        ["10 mL Cylinder", "9.94"], ["10 mL Cylinder", "10.05"], ["10 mL Cylinder", "9.98"],
+        ["3 mL Pipette (x3)", "8.85"], ["3 mL Pipette (x3)", "9.12"], ["3 mL Pipette (x3)", "8.96"],
+        ["100 mL Beaker", "8.60"], ["100 mL Beaker", "9.35"], ["100 mL Beaker", "8.20"]
+      ],
+      type: "bar",
+      xIdx: 0,
+      yIdx: 1
+    },
+    blank: {
+      headers: ["Group_or_X", "Measurement_Y"],
+      rows: [["", ""], ["", ""], ["", ""], ["", ""], ["", ""], ["", ""]],
+      type: "bar",
+      xIdx: 0,
+      yIdx: 1
+    }
+  };
+
+  let plotHeaders = [];
+  let plotRows = [];
+  let plotType = "bar";
+  let lastSummaryGroups = [];
+
+  function loadPlotPreset(key) {
+    const p = PLOT_PRESETS[key];
+    if (!p) return;
+    plotHeaders = p.headers.slice();
+    plotRows = p.rows.map((r) => r.slice());
+    plotType = p.type;
+    $("plot-type-bar").classList.toggle("active", plotType === "bar");
+    $("plot-type-line").classList.toggle("active", plotType === "line");
+    $("plot-title").value = "";
+    $("plot-ylabel").value = "";
+    renderPlotTable();
+    populateAxisSelects(p.xIdx, p.yIdx);
+    renderPlot();
+  }
+
+  function populateAxisSelects(keepX, keepY) {
+    const xSel = $("plot-x-col");
+    const ySel = $("plot-y-col");
+    const prevX = keepX !== undefined ? keepX : parseInt(xSel.value, 10);
+    const prevY = keepY !== undefined ? keepY : parseInt(ySel.value, 10);
+
+    xSel.innerHTML = "";
+    ySel.innerHTML = "";
+    plotHeaders.forEach((h, idx) => {
+      const label = h.trim() || `Column ${idx + 1}`;
+      xSel.add(new Option(label, String(idx)));
+      ySel.add(new Option(label, String(idx)));
+    });
+
+    const maxIdx = Math.max(0, plotHeaders.length - 1);
+    xSel.value = String(Number.isFinite(prevX) && prevX <= maxIdx ? prevX : 0);
+    ySel.value = String(Number.isFinite(prevY) && prevY <= maxIdx ? prevY : Math.min(1, maxIdx));
+  }
+
+  function renderPlotTable(badCells = new Set()) {
+    const wrap = $("plot-table-wrap");
+    let html = `<table><thead><tr><th style="width:42px;">#</th>`;
+    plotHeaders.forEach((h, cIdx) => {
+      const delColBtn = plotHeaders.length > 2
+        ? `<button type="button" class="btn-del-row" data-del-col="${cIdx}" title="Delete column" style="margin-left:4px;">&times;</button>`
+        : "";
+      html += `<th><div style="display:flex;align-items:center;"><input type="text" class="plot-table-head-input" data-head-col="${cIdx}" value="${escapeHtml(h)}" aria-label="Column ${cIdx + 1} name" />${delColBtn}</div></th>`;
+    });
+    html += `<th style="width:38px;"></th></tr></thead><tbody>`;
+
+    plotRows.forEach((row, rIdx) => {
+      html += `<tr><td class="mono" style="color:var(--muted);">${rIdx + 1}</td>`;
+      plotHeaders.forEach((_, cIdx) => {
+        const val = row[cIdx] ?? "";
+        const badCls = badCells.has(`${rIdx}:${cIdx}`) ? " plot-cell-bad" : "";
+        html += `<td><input type="text" class="plot-table-cell-input${badCls}" data-r="${rIdx}" data-c="${cIdx}" value="${escapeHtml(val)}" /></td>`;
+      });
+      html += `<td><button type="button" class="btn-del-row" data-del-row="${rIdx}" title="Delete row">&times;</button></td></tr>`;
+    });
+
+    html += "</tbody></table>";
+    wrap.innerHTML = html;
+
+    wrap.querySelectorAll("[data-head-col]").forEach((inp) => {
+      inp.addEventListener("input", () => {
+        const c = parseInt(inp.getAttribute("data-head-col"), 10);
+        plotHeaders[c] = inp.value;
+        populateAxisSelects();
+      });
+      inp.addEventListener("change", () => renderPlot());
+    });
+
+    wrap.querySelectorAll("[data-r]").forEach((inp) => {
+      inp.addEventListener("input", () => {
+        const r = parseInt(inp.getAttribute("data-r"), 10);
+        const c = parseInt(inp.getAttribute("data-c"), 10);
+        plotRows[r][c] = inp.value;
+      });
+      inp.addEventListener("change", () => renderPlot());
+    });
+
+    wrap.querySelectorAll("[data-del-row]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const r = parseInt(btn.getAttribute("data-del-row"), 10);
+        if (plotRows.length > 1) {
+          plotRows.splice(r, 1);
+        } else {
+          plotRows[0] = plotHeaders.map(() => "");
+        }
+        renderPlotTable();
+        renderPlot();
+      });
+    });
+
+    wrap.querySelectorAll("[data-del-col]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const c = parseInt(btn.getAttribute("data-del-col"), 10);
+        if (plotHeaders.length <= 2) return;
+        plotHeaders.splice(c, 1);
+        plotRows.forEach((row) => row.splice(c, 1));
+        renderPlotTable();
+        populateAxisSelects();
+        renderPlot();
+      });
+    });
+  }
+
+  function showPlotMsg(type, htmlText) {
+    const box = $("plot-msg");
+    if (!htmlText) {
+      box.classList.add("hidden");
+      box.innerHTML = "";
+      return;
+    }
+    box.className = `result-box ${type}`;
+    box.innerHTML = htmlText;
+    box.classList.remove("hidden");
+  }
+
+  function renderPlot() {
+    const svg = $("plot-svg");
+    const sumWrap = $("plot-summary-wrap");
+    const qcNote = $("plot-qc-note");
+    qcNote.classList.add("hidden");
+
+    const xIdx = parseInt($("plot-x-col").value, 10) || 0;
+    const yIdx = parseInt($("plot-y-col").value, 10) || 0;
+    const xColName = (plotHeaders[xIdx] || "X").trim() || "X";
+    const yColName = (plotHeaders[yIdx] || "Y").trim() || "Y";
+    const showSD = $("plot-show-sd").checked;
+    const showZero = $("plot-show-zero").checked;
+
+    const badCells = new Set();
+    const badYNotes = [];
+    const validPoints = [];
+
+    plotRows.forEach((row, rIdx) => {
+      const rawX = (row[xIdx] ?? "").trim();
+      const rawY = (row[yIdx] ?? "").trim();
+      if (rawX === "" && rawY === "") return;
+      if (rawX === "" || rawY === "") return;
+
+      const yNum = Number(rawY);
+      if (!Number.isFinite(yNum)) {
+        badCells.add(`${rIdx}:${yIdx}`);
+        badYNotes.push(`Row ${rIdx + 1}: "${escapeHtml(rawY)}"`);
+        return;
+      }
+      validPoints.push({ rawX, yNum, rIdx });
+    });
+
+    // Mark bad cells visually without rebuilding focus-losing inputs unnecessarily
+    $("plot-table-wrap").querySelectorAll("[data-r]").forEach((inp) => {
+      const key = `${inp.getAttribute("data-r")}:${inp.getAttribute("data-c")}`;
+      inp.classList.toggle("plot-cell-bad", badCells.has(key));
+    });
+
+    if (validPoints.length === 0) {
+      svg.innerHTML = `<rect width="780" height="430" fill="#ffffff"/><text x="390" y="215" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#59636e">Enter data in the table above to draw your plot.</text>`;
+      sumWrap.innerHTML = "";
+      lastSummaryGroups = [];
+      if (badYNotes.length > 0) {
+        showPlotMsg("err", `<strong>Check Y-column numbers:</strong> Could not plot non-numeric entries (${badYNotes.join(", ")}). Type numbers only in the vertical axis column.`);
+      } else {
+        showPlotMsg("", "");
+      }
+      return;
+    }
+
+    // Determine if all X values are numeric
+    const allXNumeric = validPoints.every((pt) => Number.isFinite(Number(pt.rawX)));
+
+    if (plotType === "line" && !allXNumeric) {
+      showPlotMsg("warn", `<strong>Line Plot Needs Numbers on X:</strong> Column <strong>${escapeHtml(xColName)}</strong> contains text categories. Switch to <strong>Bar + Dots</strong>, or choose a column with numbers for the Horizontal Axis (X).`);
+      svg.innerHTML = `<rect width="780" height="430" fill="#ffffff"/><text x="390" y="205" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#6a4c00">Line plots require numeric values on the horizontal (X) axis.</text><text x="390" y="232" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#59636e">Switch to "Bar + Dots" above or choose a numeric X column.</text>`;
+      sumWrap.innerHTML = "";
+      lastSummaryGroups = [];
+      return;
+    }
+
+    if (badYNotes.length > 0) {
+      showPlotMsg("warn", `<strong>Skipped Non-Numeric Cells in ${escapeHtml(yColName)}:</strong> ${badYNotes.join(", ")}. Enter numbers only (no unit letters inside data cells).`);
+    } else {
+      showPlotMsg("", "");
+    }
+
+    // Group points by X
+    const groupMap = new Map();
+    validPoints.forEach((pt) => {
+      const key = allXNumeric ? String(Number(pt.rawX)) : pt.rawX;
+      if (!groupMap.has(key)) {
+        groupMap.set(key, {
+          key: key,
+          label: allXNumeric ? fmt(Number(pt.rawX), 4) : pt.rawX,
+          xNum: allXNumeric ? Number(pt.rawX) : null,
+          vals: []
+        });
+      }
+      groupMap.get(key).vals.push(pt.yNum);
+    });
+
+    const groups = Array.from(groupMap.values());
+    if (allXNumeric) {
+      groups.sort((a, b) => a.xNum - b.xNum);
+    }
+
+    // Compute stats per group
+    const highSpreadGroups = [];
+    groups.forEach((g) => {
+      const n = g.vals.length;
+      const mean = g.vals.reduce((a, b) => a + b, 0) / n;
+      let sd = null;
+      let cv = null;
+      if (n >= 2) {
+        const ss = g.vals.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0);
+        sd = Math.sqrt(ss / (n - 1));
+        if (mean !== 0) {
+          cv = (sd / Math.abs(mean)) * 100;
+          if (cv > 35) highSpreadGroups.push(`${g.label} (CV ${fmt(cv, 1)}%)`);
+        }
+      }
+      g.n = n;
+      g.mean = mean;
+      g.sd = sd;
+      g.cv = cv;
+      g.min = Math.min(...g.vals);
+      g.max = Math.max(...g.vals);
+    });
+    lastSummaryGroups = groups;
+
+    // Render summary table
+    let sumHtml = `
+      <table>
+        <thead>
+          <tr>
+            <th>${escapeHtml(xColName)}</th>
+            <th>Trials (n)</th>
+            <th>Mean (${escapeHtml(yColName)})</th>
+            <th>SD</th>
+            <th>Min</th>
+            <th>Max</th>
+          </tr>
+        </thead>
+        <tbody>
+    `;
+    groups.forEach((g) => {
+      sumHtml += `
+        <tr>
+          <td><strong>${escapeHtml(g.label)}</strong></td>
+          <td class="mono">${g.n}</td>
+          <td class="mono">${fmt(g.mean, 4)}</td>
+          <td class="mono">${g.sd !== null ? fmt(g.sd, 4) : "— (n < 2)"}</td>
+          <td class="mono">${fmt(g.min, 4)}</td>
+          <td class="mono">${fmt(g.max, 4)}</td>
+        </tr>
+      `;
+    });
+    sumHtml += "</tbody></table>";
+    sumWrap.innerHTML = sumHtml;
+
+    if (highSpreadGroups.length > 0) {
+      qcNote.className = "result-box warn";
+      qcNote.innerHTML = `<strong>Bench Data Check:</strong> Wide spread noticed in <strong>${highSpreadGroups.join(", ")}</strong>. Double-check your entries for typos or mixed units before cleaning up your bench (all your values are kept intact).`;
+      qcNote.classList.remove("hidden");
+    }
+
+    // ---------- SVG Drawing ----------
+    const W = 780, H = 430;
+    const padL = 78, padR = 34, padT = 50, padB = 74;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+
+    let yMin = Infinity, yMax = -Infinity;
+    groups.forEach((g) => {
+      g.vals.forEach((v) => {
+        if (v < yMin) yMin = v;
+        if (v > yMax) yMax = v;
+      });
+      if (showSD && g.sd !== null) {
+        if (g.mean - g.sd < yMin) yMin = g.mean - g.sd;
+        if (g.mean + g.sd > yMax) yMax = g.mean + g.sd;
+      }
+    });
+
+    if (plotType === "bar" || showZero) {
+      if (yMin > 0) yMin = 0;
+      if (yMax < 0) yMax = 0;
+    }
+
+    if (yMin === yMax) {
+      const delta = yMin === 0 ? 1 : Math.abs(yMin) * 0.25;
+      yMin -= delta;
+      yMax += delta;
+    } else {
+      const span = yMax - yMin;
+      if (yMax > 0) yMax += span * 0.1;
+      if (yMin < 0) yMin -= span * 0.1;
+    }
+
+    const yToPx = (y) => padT + plotH - ((y - yMin) / (yMax - yMin)) * plotH;
+    const zeroY = yToPx(0);
+
+    // Compute nice Y ticks (5 intervals)
+    const tickCount = 5;
+    const yTicks = [];
+    for (let i = 0; i <= tickCount; i++) {
+      yTicks.push(yMin + ((yMax - yMin) * i) / tickCount);
+    }
+
+    const customTitle = $("plot-title").value.trim();
+    const customYLabel = $("plot-ylabel").value.trim();
+    const titleText = customTitle || `${yColName} vs. ${xColName}`;
+    const yLabelText = customYLabel || yColName;
+
+    let parts = [];
+    parts.push(`<rect x="0" y="0" width="${W}" height="${H}" fill="#ffffff"/>`);
+
+    // Title
+    parts.push(`<text x="${W / 2}" y="28" text-anchor="middle" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="16" font-weight="700" fill="#1f2328">${escapeHtml(titleText)}</text>`);
+
+    // Horizontal grid lines & Y-axis tick labels
+    yTicks.forEach((tv) => {
+      const py = yToPx(tv);
+      parts.push(`<line x1="${padL}" y1="${py.toFixed(1)}" x2="${W - padR}" y2="${py.toFixed(1)}" stroke="#e5e7eb" stroke-width="1"/>`);
+      parts.push(`<text x="${padL - 10}" y="${(py + 4).toFixed(1)}" text-anchor="end" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="#59636e">${escapeHtml(fmt(tv, 2))}</text>`);
+    });
+
+    // Axes box
+    parts.push(`<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="#374151" stroke-width="1.6"/>`);
+    parts.push(`<line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#374151" stroke-width="1.6"/>`);
+
+    // Emphasized Y = 0 line when in bounds
+    if (showZero && yMin <= 0 && yMax >= 0) {
+      const dash = (yMin < 0 && yMax > 0) ? ' stroke-dasharray="5,4"' : "";
+      parts.push(`<line x1="${padL}" y1="${zeroY.toFixed(1)}" x2="${W - padR}" y2="${zeroY.toFixed(1)}" stroke="#1f2328" stroke-width="1.5"${dash}/>`);
+    }
+
+    // X positioning
+    let xToPx;
+    if (plotType === "line") {
+      const xVals = groups.map((g) => g.xNum);
+      let xMin = Math.min(...xVals);
+      let xMax = Math.max(...xVals);
+      if (xMin === xMax) {
+        xMin -= 1;
+        xMax += 1;
+      } else {
+        const xSpan = xMax - xMin;
+        xMin -= xSpan * 0.08;
+        xMax += xSpan * 0.08;
+      }
+      xToPx = (g) => padL + ((g.xNum - xMin) / (xMax - xMin)) * plotW;
+
+      // Connecting line across means
+      if (groups.length >= 2) {
+        const polyPts = groups.map((g) => `${xToPx(g).toFixed(1)},${yToPx(g.mean).toFixed(1)}`).join(" ");
+        parts.push(`<polyline points="${polyPts}" fill="none" stroke="#0f5c78" stroke-width="2.6" stroke-linejoin="round"/>`);
+      }
+
+      groups.forEach((g) => {
+        const cx = xToPx(g);
+        const cy = yToPx(g.mean);
+
+        // X tick & label
+        parts.push(`<line x1="${cx.toFixed(1)}" y1="${padT + plotH}" x2="${cx.toFixed(1)}" y2="${padT + plotH + 6}" stroke="#374151" stroke-width="1.4"/>`);
+        parts.push(`<text x="${cx.toFixed(1)}" y="${padT + plotH + 22}" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="#1f2328">${escapeHtml(g.label)}</text>`);
+
+        // Error bars
+        if (showSD && g.sd !== null) {
+          const yTop = yToPx(g.mean + g.sd);
+          const yBot = yToPx(g.mean - g.sd);
+          parts.push(`<line x1="${cx.toFixed(1)}" y1="${yTop.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${yBot.toFixed(1)}" stroke="#1f2328" stroke-width="1.6"/>`);
+          parts.push(`<line x1="${(cx - 6).toFixed(1)}" y1="${yTop.toFixed(1)}" x2="${(cx + 6).toFixed(1)}" y2="${yTop.toFixed(1)}" stroke="#1f2328" stroke-width="1.6"/>`);
+          parts.push(`<line x1="${(cx - 6).toFixed(1)}" y1="${yBot.toFixed(1)}" x2="${(cx + 6).toFixed(1)}" y2="${yBot.toFixed(1)}" stroke="#1f2328" stroke-width="1.6"/>`);
+        }
+
+        // Individual replicate dots (slight deterministic horizontal spread)
+        g.vals.forEach((v, j) => {
+          const offset = g.vals.length > 1 ? ((j / (g.vals.length - 1)) - 0.5) * 14 : 0;
+          parts.push(`<circle cx="${(cx + offset).toFixed(1)}" cy="${yToPx(v).toFixed(1)}" r="4.2" fill="#d97706" fill-opacity="0.82" stroke="#ffffff" stroke-width="1"/>`);
+        });
+
+        // Mean marker
+        parts.push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5.5" fill="#0f5c78" stroke="#ffffff" stroke-width="1.6"/>`);
+      });
+    } else {
+      // Bar + Dots
+      const slotW = plotW / groups.length;
+      const barW = Math.min(72, slotW * 0.56);
+
+      groups.forEach((g, idx) => {
+        const cx = padL + slotW * (idx + 0.5);
+        const yMean = yToPx(g.mean);
+        const yBase = yToPx(0);
+        const rectY = Math.min(yMean, yBase);
+        const rectH = Math.max(1.5, Math.abs(yBase - yMean));
+
+        // Bar
+        const barFill = g.mean >= 0 ? "#38a3c7" : "#f59e0b";
+        const barStroke = g.mean >= 0 ? "#0f5c78" : "#b45309";
+        parts.push(`<rect x="${(cx - barW / 2).toFixed(1)}" y="${rectY.toFixed(1)}" width="${barW.toFixed(1)}" height="${rectH.toFixed(1)}" fill="${barFill}" fill-opacity="0.42" stroke="${barStroke}" stroke-width="1.6" rx="2"/>`);
+
+        // Error bar (±1 SD)
+        if (showSD && g.sd !== null) {
+          const yTop = yToPx(g.mean + g.sd);
+          const yBot = yToPx(g.mean - g.sd);
+          parts.push(`<line x1="${cx.toFixed(1)}" y1="${yTop.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${yBot.toFixed(1)}" stroke="#1f2328" stroke-width="1.7"/>`);
+          parts.push(`<line x1="${(cx - 7).toFixed(1)}" y1="${yTop.toFixed(1)}" x2="${(cx + 7).toFixed(1)}" y2="${yTop.toFixed(1)}" stroke="#1f2328" stroke-width="1.7"/>`);
+          parts.push(`<line x1="${(cx - 7).toFixed(1)}" y1="${yBot.toFixed(1)}" x2="${(cx + 7).toFixed(1)}" y2="${yBot.toFixed(1)}" stroke="#1f2328" stroke-width="1.7"/>`);
+        }
+
+        // Individual dots
+        const spread = Math.min(barW * 0.55, 28);
+        g.vals.forEach((v, j) => {
+          const offset = g.vals.length > 1 ? ((j / (g.vals.length - 1)) - 0.5) * spread : 0;
+          parts.push(`<circle cx="${(cx + offset).toFixed(1)}" cy="${yToPx(v).toFixed(1)}" r="4.5" fill="#1f2328" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.1"/>`);
+        });
+
+        // X label (shorten gently if very long)
+        const shortLbl = g.label.length > 18 ? g.label.slice(0, 16) + "…" : g.label;
+        parts.push(`<text x="${cx.toFixed(1)}" y="${padT + plotH + 22}" text-anchor="middle" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="11.5" fill="#1f2328">${escapeHtml(shortLbl)}</text>`);
+      });
+    }
+
+    // Axis Titles
+    parts.push(`<text x="${padL + plotW / 2}" y="${H - 22}" text-anchor="middle" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="700" fill="#1f2328">${escapeHtml(xColName)}</text>`);
+    parts.push(`<text x="20" y="${padT + plotH / 2}" text-anchor="middle" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="700" fill="#1f2328" transform="rotate(-90 20 ${padT + plotH / 2})">${escapeHtml(yLabelText)}</text>`);
+
+    // Subtle legend in bottom-right corner
+    const legendText = plotType === "line"
+      ? (showSD ? "Blue circle = Mean | Orange dots = Trials | Bars = ±1 SD" : "Blue circle = Mean | Orange dots = Trials")
+      : (showSD ? "Bar = Mean | Dots = Individual Trials | Error bars = ±1 SD" : "Bar = Mean | Dots = Individual Trials");
+    parts.push(`<text x="${W - padR}" y="${H - 6}" text-anchor="end" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="10.5" fill="#59636e">${escapeHtml(legendText)}</text>`);
+
+    svg.innerHTML = parts.join("");
+  }
+
+  $("plot-preset").addEventListener("change", () => {
+    const val = $("plot-preset").value;
+    if (val) {
+      loadPlotPreset(val);
+      $("plot-preset").value = "";
+    }
+  });
+
+  $("btn-plot-add-row").addEventListener("click", () => {
+    plotRows.push(plotHeaders.map(() => ""));
+    renderPlotTable();
+  });
+
+  $("btn-plot-add-col").addEventListener("click", () => {
+    const n = plotHeaders.length + 1;
+    plotHeaders.push(`Column_${n}`);
+    plotRows.forEach((r) => r.push(""));
+    renderPlotTable();
+    populateAxisSelects();
+  });
+
+  $("btn-plot-toggle-paste").addEventListener("click", () => {
+    $("plot-paste-box").classList.toggle("hidden");
+    if (!$("plot-paste-box").classList.contains("hidden")) {
+      $("plot-paste-area").focus();
+    }
+  });
+
+  $("btn-plot-cancel-paste").addEventListener("click", () => {
+    $("plot-paste-box").classList.add("hidden");
+  });
+
+  $("btn-plot-apply-paste").addEventListener("click", () => {
+    const raw = $("plot-paste-area").value.trim();
+    if (!raw) return;
+    const rawLines = raw.split(/\r?\n/).filter((l) => l.trim() !== "");
+    if (rawLines.length < 2) {
+      showPlotMsg("err", "Paste at least one header row and one data row.");
+      return;
+    }
+    const delim = rawLines[0].includes("\t") ? "\t" : ",";
+    const parsed = rawLines.map((l) => l.split(delim).map((cell) => cell.trim()));
+    const colCount = Math.max(2, ...parsed.map((r) => r.length));
+    plotHeaders = Array.from({ length: colCount }, (_, i) => parsed[0][i] || `Column_${i + 1}`);
+    plotRows = parsed.slice(1).map((r) => Array.from({ length: colCount }, (_, i) => r[i] ?? ""));
+    $("plot-paste-area").value = "";
+    $("plot-paste-box").classList.add("hidden");
+    renderPlotTable();
+    populateAxisSelects(0, 1);
+    renderPlot();
+  });
+
+  $("plot-type-bar").addEventListener("click", () => {
+    plotType = "bar";
+    $("plot-type-bar").classList.add("active");
+    $("plot-type-line").classList.remove("active");
+    renderPlot();
+  });
+
+  $("plot-type-line").addEventListener("click", () => {
+    plotType = "line";
+    $("plot-type-line").classList.add("active");
+    $("plot-type-bar").classList.remove("active");
+    renderPlot();
+  });
+
+  ["plot-x-col", "plot-y-col", "plot-show-sd", "plot-show-zero"].forEach((id) => {
+    $(id).addEventListener("change", renderPlot);
+  });
+  ["plot-title", "plot-ylabel"].forEach((id) => {
+    $(id).addEventListener("input", renderPlot);
+  });
+  $("btn-plot-render").addEventListener("click", renderPlot);
+
+  function buildPlotDataExport(delim) {
+    const grp = $("plot-group-label").value.trim();
+    const hasGrp = grp !== "";
+    const headers = hasGrp ? ["Group", ...plotHeaders] : plotHeaders.slice();
+    const lines = [delim === "," ? headers.map(csvEscape).join(",") : headers.join("\t")];
+    plotRows.forEach((row) => {
+      if (row.every((c) => (c ?? "").trim() === "")) return;
+      const vals = hasGrp ? [grp, ...row] : row;
+      lines.push(delim === "," ? vals.map(csvEscape).join(",") : vals.join("\t"));
+    });
+    return lines.join("\n");
+  }
+
+  $("btn-plot-copy").addEventListener("click", () => {
+    copyTextWithFeedback(buildPlotDataExport("\t"), "plot-copy-msg");
+  });
+
+  $("btn-plot-csv").addEventListener("click", () => {
+    downloadFile(buildPlotDataExport(","), "benchtiter_data_table.csv", "text/csv;charset=utf-8;");
+  });
+
+  $("btn-summary-copy").addEventListener("click", () => {
+    if (lastSummaryGroups.length === 0) return;
+    const xName = (plotHeaders[parseInt($("plot-x-col").value, 10) || 0] || "X").trim();
+    const yName = (plotHeaders[parseInt($("plot-y-col").value, 10) || 0] || "Y").trim();
+    const lines = [[xName, "Trials_n", `Mean_${yName}`, "SD", "Min", "Max"].join("\t")];
+    lastSummaryGroups.forEach((g) => {
+      lines.push([g.label, g.n, fmt(g.mean, 4), g.sd !== null ? fmt(g.sd, 4) : "", fmt(g.min, 4), fmt(g.max, 4)].join("\t"));
+    });
+    copyTextWithFeedback(lines.join("\n"), "summary-copy-msg");
+  });
+
+  $("btn-plot-png").addEventListener("click", () => {
+    const svg = $("plot-svg");
+    const serializer = new XMLSerializer();
+    const svgStr = serializer.serializeToString(svg);
+    const svgBlob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(svgBlob);
+    const img = new Image();
+    img.onload = function () {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1560;
+      canvas.height = 860;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(url);
+      const a = document.createElement("a");
+      a.href = canvas.toDataURL("image/png");
+      a.download = "benchtiter_plot.png";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    };
+    img.src = url;
+  });
+
+  // ---------- Initial Render ----------
+  initDialSelects();
+  populateUnitSelects("vol");
+  runBasicWareCheck(false);
+  runSingleCalc(false);
+  runMpCheck();
+  runMassCalc(false);
+  renderMassCompareTable();
+  loadPlotPreset("osmosis");
+  renderGauges();
+  syncMuteButtons();
+})();
+</script>
+</body>
+</html>
