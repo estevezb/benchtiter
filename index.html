@@ -21,12 +21,14 @@ No permission is granted to copy, modify, redistribute, or use commercially with
       --accent: #e6f3f7;
 
       /* Distinct Panel / Tab Themes */
-      --p1a: #0f5c78;
-      --p1a-soft: #e6f4f8;
-      --p1b: #3b5bdb;
-      --p1b-soft: #edf2ff;
-      --p1c: #b45309;
-      --p1c-soft: #fef3c7;
+      --p1a: #0d7377;
+      --p1a-soft: #e6f6f6;
+      --p1b: #0f5c78;
+      --p1b-soft: #e6f4f8;
+      --p1c: #3b5bdb;
+      --p1c-soft: #edf2ff;
+      --p1d: #b45309;
+      --p1d-soft: #fef3c7;
       --p2: #6d28d9;
       --p2-soft: #f3e8ff;
       --p3: #1b7f4c;
@@ -189,7 +191,7 @@ No permission is granted to copy, modify, redistribute, or use commercially with
 
     .gauge-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
       gap: 0.65rem;
     }
 
@@ -213,6 +215,7 @@ No permission is granted to copy, modify, redistribute, or use commercially with
     .gauge-card.p1a { border-left-color: var(--p1a); }
     .gauge-card.p1b { border-left-color: var(--p1b); }
     .gauge-card.p1c { border-left-color: var(--p1c); }
+    .gauge-card.p1d { border-left-color: var(--p1d); }
     .gauge-card.p2  { border-left-color: var(--p2); }
     .gauge-card.p3  { border-left-color: var(--p3); }
 
@@ -309,6 +312,7 @@ No permission is granted to copy, modify, redistribute, or use commercially with
     details.panel-1a { border-left-color: var(--p1a); }
     details.panel-1b { border-left-color: var(--p1b); }
     details.panel-1c { border-left-color: var(--p1c); }
+    details.panel-1d { border-left-color: var(--p1d); }
     article.page-2   { border-left-color: var(--p2); }
     article.page-3   { border-left-color: var(--p3); }
     article.page-5   { border-left-color: var(--p5); }
@@ -335,6 +339,7 @@ No permission is granted to copy, modify, redistribute, or use commercially with
     details.panel-1a > summary.panel-summary { background: var(--p1a-soft); }
     details.panel-1b > summary.panel-summary { background: var(--p1b-soft); }
     details.panel-1c > summary.panel-summary { background: var(--p1c-soft); }
+    details.panel-1d > summary.panel-summary { background: var(--p1d-soft); }
     article.page-2 > .page-card-header { background: var(--p2-soft); border-bottom: 1px solid var(--border); }
     article.page-3 > .page-card-header { background: var(--p3-soft); border-bottom: 1px solid var(--border); }
     article.page-5 > .page-card-header { background: var(--p5-soft); border-bottom: 1px solid var(--border); }
@@ -365,6 +370,7 @@ No permission is granted to copy, modify, redistribute, or use commercially with
     .panel-1a .panel-badge { background: var(--p1a); }
     .panel-1b .panel-badge { background: var(--p1b); }
     .panel-1c .panel-badge { background: var(--p1c); }
+    .panel-1d .panel-badge { background: var(--p1d); }
     .page-2 .panel-badge   { background: var(--p2); }
     .page-3 .panel-badge   { background: var(--p3); }
     .page-5 .panel-badge   { background: var(--p5); }
@@ -459,6 +465,7 @@ No permission is granted to copy, modify, redistribute, or use commercially with
     .panel-1a .card-desc { border-left-color: var(--p1a); }
     .panel-1b .card-desc { border-left-color: var(--p1b); }
     .panel-1c .card-desc { border-left-color: var(--p1c); }
+    .panel-1d .card-desc { border-left-color: var(--p1d); }
     .page-2 .card-desc   { border-left-color: var(--p2); }
     .page-3 .card-desc   { border-left-color: var(--p3); }
     .page-5 .card-desc   { border-left-color: var(--p5); }
@@ -909,6 +916,270 @@ No permission is granted to copy, modify, redistribute, or use commercially with
     footer a { color: var(--primary); }
 
     .hidden { display: none !important; }
+
+    /* ---------- Panel 1A: Metric Scale & Orders of Magnitude ---------- */
+    .scale-dir-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.45rem;
+      padding: 0 0.25rem;
+    }
+
+    .scale-rail {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      gap: 0.35rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .scale-slot {
+      flex: 1 1 135px;
+      min-width: 126px;
+      display: flex;
+      flex-direction: column;
+      border: 2px dashed #b6c2cf;
+      border-radius: 8px;
+      background: #fbfcfd;
+      padding: 0.55rem 0.5rem 0.6rem;
+      text-align: center;
+      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .scale-slot.slot-clickable {
+      cursor: pointer;
+    }
+
+    .scale-slot.slot-clickable:hover {
+      border-color: var(--p1a);
+      background: #f0fafa;
+    }
+
+    .scale-slot.slot-filled {
+      border-style: solid;
+      border-color: #8ab4be;
+      background: #ffffff;
+    }
+
+    .scale-slot.slot-selected {
+      border-style: solid;
+      border-color: var(--p1a);
+      background: #e6f6f6;
+      box-shadow: 0 0 0 3px rgba(13, 115, 119, 0.2);
+    }
+
+    .scale-slot.slot-anchor {
+      border-style: solid;
+      border-color: #475569;
+      background: #f1f5f9;
+      cursor: default;
+    }
+
+    .scale-slot.slot-correct {
+      border-style: solid;
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+    }
+
+    .scale-slot.slot-wrong {
+      border-style: solid;
+      border-color: var(--err-border);
+      background: var(--err-bg);
+    }
+
+    .slot-exp {
+      font-family: var(--font-mono);
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .slot-exp sup {
+      font-size: 0.72em;
+      line-height: 0;
+    }
+
+    .slot-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .slot-placeholder {
+      font-size: 0.79rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .slot-tag {
+      display: inline-block;
+      margin-top: 0.3rem;
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 0.1rem 0.4rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .slot-anchor .slot-tag {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .slot-correct .slot-tag {
+      background: #ffffff;
+      color: var(--ok-text);
+      border: 1px solid var(--ok-border);
+    }
+
+    .slot-wrong .slot-tag {
+      background: #ffffff;
+      color: var(--err-text);
+      border: 1px solid var(--err-border);
+    }
+
+    .scale-arrow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      padding: 0 0.1rem;
+      color: var(--muted);
+      font-weight: 700;
+      user-select: none;
+    }
+
+    .arrow-step {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--ok-text);
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      border-radius: 4px;
+      padding: 0.06rem 0.28rem;
+      margin-bottom: 0.15rem;
+      white-space: nowrap;
+    }
+
+    .arrow-glyph {
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+
+    .tile-bank-wrap {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      padding: 0.75rem 0.9rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .tile-bank-label {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 0.55rem;
+    }
+
+    .tile-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      min-height: 38px;
+      align-items: center;
+    }
+
+    button.unit-tile {
+      font-family: var(--font-sans);
+      font-size: 0.91rem;
+      font-weight: 700;
+      padding: 0.48rem 0.88rem;
+      border-radius: 8px;
+      border: 2px solid var(--p1a);
+      background: #ffffff;
+      color: var(--p1a);
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease, transform 0.1s ease, box-shadow 0.14s ease;
+    }
+
+    button.unit-tile:hover {
+      background: var(--p1a-soft);
+      transform: translateY(-1px);
+    }
+
+    button.unit-tile.selected {
+      background: var(--p1a);
+      color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(13, 115, 119, 0.25);
+    }
+
+    .tile-bank-empty {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .ladder-reveal {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 0.55rem;
+      padding: 0.55rem 0.7rem;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .ladder-item {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0.28rem 0.55rem;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .ladder-item.is-base {
+      background: #eef2f6;
+      border-color: #475569;
+    }
+
+    .ladder-item small {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .ladder-jump {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--ok-text);
+      white-space: nowrap;
+    }
+
   </style>
 </head>
 <body>
@@ -936,7 +1207,7 @@ No permission is granted to copy, modify, redistribute, or use commercially with
   <!-- ==================== TAB 1: UNITS, BASIC LABWARE & DILUTIONS ==================== -->
   <section id="tool1" class="tab-panel active">
 
-    <!-- QUALITATIVE READINESS GAUGE STRIP (3 GAUGES) -->
+    <!-- QUALITATIVE READINESS GAUGE STRIP (4 GAUGES) -->
     <section class="gauge-strip" aria-label="Practice Readiness Gauges">
       <div class="gauge-top">
         <span class="gauge-heading">Practice Readiness</span>
@@ -949,7 +1220,7 @@ No permission is granted to copy, modify, redistribute, or use commercially with
       <div class="gauge-grid">
         <div class="gauge-card p1a" id="gcard-1A">
           <div class="gauge-meta">
-            <span class="gauge-label">1A. Metric Units</span>
+            <span class="gauge-label">1A. Unit Scale</span>
             <span class="gauge-state" id="gstate-1A">Starting</span>
           </div>
           <svg class="dial-svg" viewBox="0 0 80 44" aria-hidden="true">
@@ -965,7 +1236,7 @@ No permission is granted to copy, modify, redistribute, or use commercially with
 
         <div class="gauge-card p1b" id="gcard-1B">
           <div class="gauge-meta">
-            <span class="gauge-label">1B. Basic Labware</span>
+            <span class="gauge-label">1B. Metric Units</span>
             <span class="gauge-state" id="gstate-1B">Starting</span>
           </div>
           <svg class="dial-svg" viewBox="0 0 80 44" aria-hidden="true">
@@ -981,7 +1252,7 @@ No permission is granted to copy, modify, redistribute, or use commercially with
 
         <div class="gauge-card p1c" id="gcard-1C">
           <div class="gauge-meta">
-            <span class="gauge-label">1C. Dilutions</span>
+            <span class="gauge-label">1C. Basic Labware</span>
             <span class="gauge-state" id="gstate-1C">Starting</span>
           </div>
           <svg class="dial-svg" viewBox="0 0 80 44" aria-hidden="true">
@@ -994,31 +1265,48 @@ No permission is granted to copy, modify, redistribute, or use commercially with
             <circle cx="40" cy="36" r="3.6" fill="#1f2328"/>
           </svg>
         </div>
+
+        <div class="gauge-card p1d" id="gcard-1D">
+          <div class="gauge-meta">
+            <span class="gauge-label">1D. Dilutions</span>
+            <span class="gauge-state" id="gstate-1D">Starting</span>
+          </div>
+          <svg class="dial-svg" viewBox="0 0 80 44" aria-hidden="true">
+            <path d="M 10 36 A 30 30 0 0 1 25 10.02" fill="none" stroke="#e5e7eb" stroke-width="6"/>
+            <path d="M 25 10.02 A 30 30 0 0 1 55 10.02" fill="none" stroke="#fde68a" stroke-width="6"/>
+            <path d="M 55 10.02 A 30 30 0 0 1 70 36" fill="none" stroke="#4ade80" stroke-width="6"/>
+            <g class="dial-needle" id="needle-1D" style="transform: rotate(-75deg);">
+              <line x1="40" y1="36" x2="40" y2="11" stroke="#1f2328" stroke-width="2.4" stroke-linecap="round"/>
+            </g>
+            <circle cx="40" cy="36" r="3.6" fill="#1f2328"/>
+          </svg>
+        </div>
       </div>
     </section>
 
-    <!-- PANEL SELECTOR DROPDOWN BAR (1B–1C hidden by default) -->
+    <!-- PANEL SELECTOR DROPDOWN BAR -->
     <div class="panel-toolbar">
       <div class="panel-toolbar-left">
         <label for="panel-jump">Open Panel:</label>
         <select id="panel-jump">
-          <option value="sec-units" selected>1A. Metric Unit Conversion Trainer (Open)</option>
-          <option value="sec-basic-ware">1B. Basic Labware Selector (Dropdown)</option>
-          <option value="sec-dil">1C. Dilution Calculator &amp; Serial Dilution Table (Dropdown)</option>
+          <option value="sec-scale" selected>1A. Metric Scale &amp; Orders of Magnitude</option>
+          <option value="sec-units">1B. Metric Unit Conversion Trainer</option>
+          <option value="sec-basic-ware">1C. Basic Labware Selector</option>
+          <option value="sec-dil">1D. Dilution Calculator &amp; Serial Dilution Table</option>
         </select>
       </div>
       <div class="ctrl-group">
-        <button type="button" class="btn-xs" id="btn-expand-all">Expand All (1A–1C)</button>
-        <button type="button" class="btn-xs" id="btn-collapse-sub">Hide 1B–1C</button>
+        <button type="button" class="btn-xs" id="btn-expand-all">Expand All (1A–1D)</button>
+        <button type="button" class="btn-xs" id="btn-collapse-sub">Hide 1B–1D</button>
       </div>
     </div>
 
-    <!-- ==================== 1A: METRIC UNIT CONVERTER ==================== -->
-    <details class="panel-card panel-1a" id="sec-units" open>
+    <!-- ==================== 1A: METRIC SCALE & ORDERS OF MAGNITUDE ==================== -->
+    <details class="panel-card panel-1a" id="sec-scale" open>
       <summary class="panel-summary">
         <div class="summary-left">
           <span class="panel-badge">1A</span>
-          <h2 class="panel-title">Metric Unit Conversion Trainer</h2>
+          <h2 class="panel-title">Metric Scale &amp; Orders of Magnitude</h2>
           <a class="thumb-link" href="https://commons.wikimedia.org/wiki/File:Metric_Prifixes.png" target="_blank" rel="noopener noreferrer" title="Wikimedia Commons: Metric_Prifixes.png" onclick="event.stopPropagation();">
             <img class="panel-thumb" data-fallback="1A" src="https://commons.wikimedia.org/wiki/Special:FilePath/Metric_Prifixes.png?width=160" alt="Metric prefixes scale" />
           </a>
@@ -1030,7 +1318,56 @@ No permission is granted to copy, modify, redistribute, or use commercially with
       </summary>
 
       <div class="panel-body">
-        <p class="card-desc"><span class="inst-tag">INSTRUCTIONS:</span> Convert between metric units of volume or mass. Type your answer first, then click <strong>Check / Show Steps</strong> to see the math.</p>
+        <p class="card-desc"><span class="inst-tag">INSTRUCTIONS:</span> Order the metric units from <strong>smallest (left)</strong> to <strong>largest (right)</strong> around the fixed base unit. Click a unit tile below, then click the matching power-of-10 slot above (click a placed tile to return it). Click <strong>Check My Order</strong> when all 4 slots are filled.</p>
+
+        <div class="seg-toggle" role="group" aria-label="Unit Category">
+          <button type="button" id="scale-cat-vol" class="active">Volume (Liters)</button>
+          <button type="button" id="scale-cat-mass">Mass (Grams)</button>
+          <button type="button" id="scale-cat-len">Length / Size (Meters)</button>
+          <button type="button" id="scale-cat-rand">Randomize</button>
+        </div>
+
+        <div class="scale-dir-bar">
+          <span>&larr; Smallest</span>
+          <span id="scale-active-label">Category: Volume (Liters)</span>
+          <span>Largest &rarr;</span>
+        </div>
+
+        <div class="scale-rail" id="scale-rail" aria-label="Metric order of magnitude slots"></div>
+
+        <div class="tile-bank-wrap">
+          <div class="tile-bank-label">Available Unit Tiles (click a tile, then click a slot above):</div>
+          <div class="tile-bank" id="scale-bank"></div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn" id="btn-scale-check">Check My Order</button>
+          <button type="button" class="btn btn-secondary" id="btn-scale-clear">Clear Slots</button>
+          <button type="button" class="btn btn-secondary" id="btn-scale-new">New Practice Set</button>
+        </div>
+
+        <div id="scale-out" class="result-box"></div>
+      </div>
+    </details>
+
+    <!-- ==================== 1B: METRIC UNIT CONVERTER ==================== -->
+    <details class="panel-card panel-1b" id="sec-units">
+      <summary class="panel-summary">
+        <div class="summary-left">
+          <span class="panel-badge">1B</span>
+          <h2 class="panel-title">Metric Unit Conversion Trainer</h2>
+          <span class="thumb-link" title="Metric unit conversion icon">
+            <img class="panel-thumb" id="img-units" alt="Metric unit conversion icon" />
+          </span>
+        </div>
+        <div class="summary-right">
+          <span class="status-dot" id="dot-1B" aria-hidden="true"></span>
+          <span class="chevron" aria-hidden="true">&#9656;</span>
+        </div>
+      </summary>
+
+      <div class="panel-body">
+        <p class="card-desc"><span class="inst-tag">INSTRUCTIONS:</span> Convert between metric units of volume or mass. Type your answer first, then click <strong>Check My Answer</strong>. If you miss, use the hint and try again.</p>
 
         <div class="seg-toggle" role="group" aria-label="Measurement Type">
           <button type="button" id="dim-vol" class="active">Volume (L / mL / &micro;L)</button>
@@ -1051,13 +1388,13 @@ No permission is granted to copy, modify, redistribute, or use commercially with
             <select id="unit-to"></select>
           </label>
           <label class="field">
-            <span class="field-label">Your Answer (Optional)</span>
-            <input type="number" id="unit-pred" step="any" placeholder="Type your answer" />
+            <span class="field-label">Your Answer</span>
+            <input type="number" id="unit-pred" step="any" placeholder="Type your answer first" />
           </label>
         </div>
 
         <div class="btn-row">
-          <button type="button" class="btn" id="btn-unit-calc">Check / Show Steps</button>
+          <button type="button" class="btn" id="btn-unit-calc">Check My Answer</button>
           <button type="button" class="btn btn-secondary" id="btn-unit-practice">New Practice Problem</button>
           <button type="button" class="btn btn-secondary" id="btn-unit-swap">Swap Units</button>
         </div>
@@ -1066,18 +1403,18 @@ No permission is granted to copy, modify, redistribute, or use commercially with
       </div>
     </details>
 
-    <!-- ==================== 1B: BASIC LABWARE SELECTOR (NO MICROPIPETTES) ==================== -->
-    <details class="panel-card panel-1b" id="sec-basic-ware">
+    <!-- ==================== 1C: BASIC LABWARE SELECTOR (NO MICROPIPETTES) ==================== -->
+    <details class="panel-card panel-1c" id="sec-basic-ware">
       <summary class="panel-summary">
         <div class="summary-left">
-          <span class="panel-badge">1B</span>
+          <span class="panel-badge">1C</span>
           <h2 class="panel-title">Basic Labware Selector</h2>
           <span class="thumb-link" title="Transfer pipette and graduated cylinders">
             <img class="panel-thumb" id="img-basic-ware" alt="Graduated cylinder and transfer pipette icon" />
           </span>
         </div>
         <div class="summary-right">
-          <span class="status-dot" id="dot-1B" aria-hidden="true"></span>
+          <span class="status-dot" id="dot-1C" aria-hidden="true"></span>
           <span class="chevron" aria-hidden="true">&#9656;</span>
         </div>
       </summary>
@@ -1100,9 +1437,10 @@ No permission is granted to copy, modify, redistribute, or use commercially with
           <label class="field">
             <span class="field-label">Chosen Lab Tool</span>
             <select id="bw-select">
+              <option value="" selected>— Choose a lab tool —</option>
               <option value="TPIP3">3 mL Disposable Plastic Transfer Pipette (0.5 – 3 mL)</option>
               <option value="CYL10">10 mL Graduated Cylinder (1 – 10 mL)</option>
-              <option value="CYL25" selected>25 mL Graduated Cylinder (2.5 – 25 mL)</option>
+              <option value="CYL25">25 mL Graduated Cylinder (2.5 – 25 mL)</option>
               <option value="CYL50">50 mL Graduated Cylinder (5 – 50 mL)</option>
               <option value="CYL100">100 mL Graduated Cylinder (10 – 100 mL)</option>
               <option value="BEAK100">100 mL Beaker (approx. markings)</option>
@@ -1120,24 +1458,24 @@ No permission is granted to copy, modify, redistribute, or use commercially with
       </div>
     </details>
 
-    <!-- ==================== 1C: C1V1 = C2V2 & SERIAL DILUTIONS ==================== -->
-    <details class="panel-card panel-1c" id="sec-dil">
+    <!-- ==================== 1D: C1V1 = C2V2 & SERIAL DILUTIONS ==================== -->
+    <details class="panel-card panel-1d" id="sec-dil">
       <summary class="panel-summary">
         <div class="summary-left">
-          <span class="panel-badge">1C</span>
+          <span class="panel-badge">1D</span>
           <h2 class="panel-title">C<sub>1</sub>V<sub>1</sub> = C<sub>2</sub>V<sub>2</sub> &amp; Serial Dilution Builder</h2>
           <a class="thumb-link" href="https://commons.wikimedia.org/wiki/File:Diluting_a_solution_in_a_graduated_cylinder.png" target="_blank" rel="noopener noreferrer" title="Wikimedia Commons: Diluting_a_solution_in_a_graduated_cylinder.png" onclick="event.stopPropagation();">
-            <img class="panel-thumb" data-fallback="1C" src="https://commons.wikimedia.org/wiki/Special:FilePath/Diluting_a_solution_in_a_graduated_cylinder.png?width=160" alt="Diluting a solution in a graduated cylinder" />
+            <img class="panel-thumb" data-fallback="1D" src="https://commons.wikimedia.org/wiki/Special:FilePath/Diluting_a_solution_in_a_graduated_cylinder.png?width=160" alt="Diluting a solution in a graduated cylinder" />
           </a>
         </div>
         <div class="summary-right">
-          <span class="status-dot" id="dot-1C" aria-hidden="true"></span>
+          <span class="status-dot" id="dot-1D" aria-hidden="true"></span>
           <span class="chevron" aria-hidden="true">&#9656;</span>
         </div>
       </summary>
 
       <div class="panel-body">
-        <p class="card-desc"><span class="inst-tag">INSTRUCTIONS:</span> Choose <strong>Single Dilution</strong> or <strong>Serial Dilution Table</strong>, enter your starting concentration and volumes, and optionally type your answer before clicking calculate.</p>
+        <p class="card-desc"><span class="inst-tag">INSTRUCTIONS:</span> Choose <strong>Single Dilution</strong> or <strong>Serial Dilution Table</strong>, enter your starting concentration and volumes, calculate your answer first, and click to check your work.</p>
 
         <div class="seg-toggle" role="group" aria-label="Dilution Mode">
           <button type="button" id="dil-mode-single" class="active">Single Dilution (C<sub>1</sub>V<sub>1</sub> = C<sub>2</sub>V<sub>2</sub>)</button>
@@ -1182,13 +1520,13 @@ No permission is granted to copy, modify, redistribute, or use commercially with
               </select>
             </label>
             <label class="field">
-              <span class="field-label">Your Answer: Stock Volume V<sub>1</sub> (Optional)</span>
-              <input type="number" id="s-pred-v1" step="any" placeholder="Type your answer" />
+              <span class="field-label">Your Answer: Stock Volume V<sub>1</sub></span>
+              <input type="number" id="s-pred-v1" step="any" placeholder="Type your calculated V1" />
             </label>
           </div>
 
           <div class="btn-row">
-            <button type="button" class="btn" id="btn-single-calc">Calculate / Check V<sub>1</sub></button>
+            <button type="button" class="btn" id="btn-single-calc">Check My V<sub>1</sub></button>
             <button type="button" class="btn btn-secondary" id="btn-single-practice">New Practice Problem</button>
           </div>
           <div id="single-out" class="result-box"></div>
@@ -1234,13 +1572,13 @@ No permission is granted to copy, modify, redistribute, or use commercially with
               <input type="number" id="ser-tubes" min="2" max="8" step="1" value="4" />
             </label>
             <label class="field">
-              <span class="field-label">Your Answer: Tube 2 Conc. (Optional)</span>
-              <input type="number" id="ser-pred-t2" step="any" placeholder="Type your answer" />
+              <span class="field-label">Your Answer: Tube 2 Conc.</span>
+              <input type="number" id="ser-pred-t2" step="any" placeholder="Type Tube 2 conc." />
             </label>
           </div>
 
           <div class="btn-row">
-            <button type="button" class="btn" id="btn-serial-calc">Build Table / Check Answer</button>
+            <button type="button" class="btn" id="btn-serial-calc">Check Tube 2 &amp; Build Table</button>
             <button type="button" class="btn btn-secondary" id="btn-serial-practice">New Practice Problem</button>
             <button type="button" class="btn btn-secondary" id="btn-serial-copy">Copy Table</button>
             <button type="button" class="btn btn-secondary" id="btn-serial-csv">Export CSV</button>
@@ -1248,7 +1586,7 @@ No permission is granted to copy, modify, redistribute, or use commercially with
           </div>
 
           <div id="serial-pred-out" class="result-box hidden"></div>
-          <div id="serial-summary" class="callout-trap"></div>
+          <div id="serial-summary" class="callout-trap hidden"></div>
           <div class="table-scroll" id="serial-table-wrap"></div>
         </div>
       </div>
@@ -1318,9 +1656,10 @@ No permission is granted to copy, modify, redistribute, or use commercially with
           <label class="field">
             <span class="field-label">Micropipette Model</span>
             <select id="mp-select">
+              <option value="" selected>— Choose a micropipette —</option>
               <option value="P10">P10 Micropipette (0.5 – 10 &micro;L)</option>
               <option value="P20">P20 Micropipette (2 – 20 &micro;L)</option>
-              <option value="P200" selected>P200 Micropipette (20 – 200 &micro;L)</option>
+              <option value="P200">P200 Micropipette (20 – 200 &micro;L)</option>
               <option value="P1000">P1000 Micropipette (100 – 1,000 &micro;L)</option>
             </select>
           </label>
@@ -1333,7 +1672,7 @@ No permission is granted to copy, modify, redistribute, or use commercially with
 
         <div id="mp-out" class="result-box"></div>
 
-        <div id="dial-section" class="dial-wrap">
+        <div id="dial-section" class="dial-wrap hidden">
           <div>
             <div style="font-size:0.84rem;font-weight:700;margin-bottom:0.35rem;">3-Digit Dial Window (<span id="dial-model-label">P200</span>)</div>
             <div class="dial-window" aria-label="Micropipette 3-digit dial">
@@ -1352,7 +1691,7 @@ No permission is granted to copy, modify, redistribute, or use commercially with
             <div id="dial-place-info" class="dial-legend"></div>
             <div class="btn-row" style="margin-top:0.65rem;">
               <button type="button" class="btn" id="btn-dial-check">Check My Dial Setting</button>
-              <button type="button" class="btn btn-secondary" id="btn-dial-fill">Show Correct Dial</button>
+              <button type="button" class="btn btn-secondary hidden" id="btn-dial-fill">Show Correct Dial</button>
             </div>
             <div id="dial-out" class="result-box" style="margin-top:0.65rem;"></div>
           </div>
@@ -1407,7 +1746,7 @@ No permission is granted to copy, modify, redistribute, or use commercially with
       </div>
 
       <div class="panel-body">
-        <p class="card-desc"><span class="inst-tag">INSTRUCTIONS:</span> Use a digital scale to check how closely your lab tools measure water (1 mL of water weighs about 1 gram). Pick the tool you tested, type your target volume and scale readings, then save each tool to the comparison table below.</p>
+        <p class="card-desc"><span class="inst-tag">INSTRUCTIONS:</span> Use a digital scale to check how closely your lab tools measure water (1 mL of water weighs about 1 gram). Pick the tool you tested, type your target volume and scale readings, predict whether the data are accurate and consistent, and click <strong>Check Measurements</strong>.</p>
 
         <div class="grid-4">
           <label class="field">
@@ -1458,7 +1797,7 @@ No permission is granted to copy, modify, redistribute, or use commercially with
             <input type="number" id="mass-tol" step="0.5" min="0.5" max="50" value="5" />
           </label>
           <label class="field">
-            <span class="field-label">Your Prediction (Optional)</span>
+            <span class="field-label">Your Prediction</span>
             <select id="mass-pred">
               <option value="">— Predict accuracy &amp; consistency —</option>
               <option value="HH">On Target &amp; Consistent (High Accuracy, High Precision)</option>
@@ -1720,15 +2059,17 @@ No permission is granted to copy, modify, redistribute, or use commercially with
 
   // ---------- Inline & Fallback SVG Icons ----------
   const FALLBACK_SVGS = {
-    "1A": "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48"><rect width="64" height="48" rx="6" fill="#e6f3f7"/><path d="M8 34h48M14 34v-8M24 34v-12M34 34v-8M44 34v-12M54 34v-8" stroke="#0f5c78" stroke-width="3" stroke-linecap="round"/><text x="32" y="16" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0f5c78">mL / µL</text></svg>'),
-    "1B": "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48"><rect width="64" height="48" rx="6" fill="#edf2ff"/><rect x="13" y="8" width="12" height="31" rx="2" fill="#ffffff" stroke="#3b5bdb" stroke-width="2.2"/><rect x="14" y="21" width="10" height="17" fill="#93c5fd"/><line x1="16" y1="15" x2="22" y2="15" stroke="#3b5bdb" stroke-width="1.5"/><line x1="16" y1="21" x2="23" y2="21" stroke="#3b5bdb" stroke-width="1.5"/><line x1="16" y1="27" x2="22" y2="27" stroke="#3b5bdb" stroke-width="1.5"/><line x1="10" y1="40" x2="28" y2="40" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="45" cy="12" rx="6" ry="7" fill="#60a5fa" stroke="#1d4ed8" stroke-width="1.8"/><path d="M42 18h6l-1.5 22h-3z" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/></svg>'),
-    "1C": "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48"><rect width="64" height="48" rx="6" fill="#fef3c7"/><rect x="10" y="10" width="10" height="30" rx="3" fill="#b45309" opacity="0.9"/><rect x="27" y="10" width="10" height="30" rx="3" fill="#b45309" opacity="0.5"/><rect x="44" y="10" width="10" height="30" rx="3" fill="#b45309" opacity="0.22"/><rect x="10" y="10" width="10" height="30" rx="3" fill="none" stroke="#78350f" stroke-width="1.8"/><rect x="27" y="10" width="10" height="30" rx="3" fill="none" stroke="#78350f" stroke-width="1.8"/><rect x="44" y="10" width="10" height="30" rx="3" fill="none" stroke="#78350f" stroke-width="1.8"/></svg>'),
+    "1A": "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48"><rect width="64" height="48" rx="6" fill="#e6f6f6"/><rect x="8" y="31" width="8" height="9" rx="1.5" fill="#0d7377" opacity="0.38"/><rect x="19" y="26" width="8" height="14" rx="1.5" fill="#0d7377" opacity="0.58"/><rect x="30" y="20" width="8" height="20" rx="1.5" fill="#0d7377" opacity="0.78"/><rect x="41" y="14" width="8" height="26" rx="1.5" fill="#0d7377"/><rect x="52" y="8" width="6" height="32" rx="1.5" fill="#0a4f52"/><text x="20" y="15" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="bold" fill="#0d7377">×1000</text></svg>'),
+    "1B": "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48"><rect width="64" height="48" rx="6" fill="#e6f3f7"/><path d="M8 34h48M14 34v-8M24 34v-12M34 34v-8M44 34v-12M54 34v-8" stroke="#0f5c78" stroke-width="3" stroke-linecap="round"/><text x="32" y="16" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0f5c78">mL / µL</text></svg>'),
+    "1C": "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48"><rect width="64" height="48" rx="6" fill="#edf2ff"/><rect x="13" y="8" width="12" height="31" rx="2" fill="#ffffff" stroke="#3b5bdb" stroke-width="2.2"/><rect x="14" y="21" width="10" height="17" fill="#93c5fd"/><line x1="16" y1="15" x2="22" y2="15" stroke="#3b5bdb" stroke-width="1.5"/><line x1="16" y1="21" x2="23" y2="21" stroke="#3b5bdb" stroke-width="1.5"/><line x1="16" y1="27" x2="22" y2="27" stroke="#3b5bdb" stroke-width="1.5"/><line x1="10" y1="40" x2="28" y2="40" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="45" cy="12" rx="6" ry="7" fill="#60a5fa" stroke="#1d4ed8" stroke-width="1.8"/><path d="M42 18h6l-1.5 22h-3z" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/></svg>'),
+    "1D": "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48"><rect width="64" height="48" rx="6" fill="#fef3c7"/><rect x="10" y="10" width="10" height="30" rx="3" fill="#b45309" opacity="0.9"/><rect x="27" y="10" width="10" height="30" rx="3" fill="#b45309" opacity="0.5"/><rect x="44" y="10" width="10" height="30" rx="3" fill="#b45309" opacity="0.22"/><rect x="10" y="10" width="10" height="30" rx="3" fill="none" stroke="#78350f" stroke-width="1.8"/><rect x="27" y="10" width="10" height="30" rx="3" fill="none" stroke="#78350f" stroke-width="1.8"/><rect x="44" y="10" width="10" height="30" rx="3" fill="none" stroke="#78350f" stroke-width="1.8"/></svg>'),
     "2":  "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48"><rect width="64" height="48" rx="6" fill="#f3e8ff"/><path d="M28 6h8v18l-2 10-2 8-2-8-2-10z" fill="#6d28d9"/><rect x="25" y="4" width="14" height="4" rx="2" fill="#4c1d95"/><rect x="30" y="10" width="4" height="9" fill="#ffffff"/></svg>'),
     "3":  "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48"><rect width="64" height="48" rx="6" fill="#e6f7ee"/><circle cx="32" cy="24" r="17" fill="none" stroke="#1b7f4c" stroke-width="2.5"/><circle cx="32" cy="24" r="10" fill="none" stroke="#1b7f4c" stroke-width="2"/><circle cx="32" cy="24" r="3" fill="#1b7f4c"/><circle cx="35" cy="22" r="2" fill="#c92a2a"/><circle cx="30" cy="26" r="2" fill="#c92a2a"/><circle cx="33" cy="26" r="2" fill="#c92a2a"/></svg>'),
     "5":  "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48"><rect width="64" height="48" rx="6" fill="#e0f2fe"/><line x1="10" y1="38" x2="54" y2="38" stroke="#0369a1" stroke-width="2"/><line x1="10" y1="8" x2="10" y2="38" stroke="#0369a1" stroke-width="2"/><rect x="16" y="25" width="8" height="13" fill="#38bdf8"/><rect x="29" y="18" width="8" height="20" fill="#0284c7"/><rect x="42" y="12" width="8" height="26" fill="#0369a1"/><polyline points="20,22 33,15 46,10" fill="none" stroke="#b45309" stroke-width="2.2"/><circle cx="20" cy="22" r="2.5" fill="#b45309"/><circle cx="33" cy="15" r="2.5" fill="#b45309"/><circle cx="46" cy="10" r="2.5" fill="#b45309"/></svg>')
   };
 
-  $("img-basic-ware").src = FALLBACK_SVGS["1B"];
+  $("img-units").src = FALLBACK_SVGS["1B"];
+  $("img-basic-ware").src = FALLBACK_SVGS["1C"];
   $("img-plotter").src = FALLBACK_SVGS["5"];
 
   document.querySelectorAll("img.panel-thumb[data-fallback]").forEach((img) => {
@@ -1838,6 +2179,7 @@ No permission is granted to copy, modify, redistribute, or use commercially with
     "1A": { consecutive: 0, lastSig: null },
     "1B": { consecutive: 0, lastSig: null },
     "1C": { consecutive: 0, lastSig: null },
+    "1D": { consecutive: 0, lastSig: null },
     "2":  { consecutive: 0, lastSig: null },
     "3":  { consecutive: 0, lastSig: null }
   };
@@ -1869,7 +2211,7 @@ No permission is granted to copy, modify, redistribute, or use commercially with
   }
 
   $("btn-reset-g1").addEventListener("click", () => {
-    ["1A", "1B", "1C"].forEach((k) => { gaugeState[k] = { consecutive: 0, lastSig: null }; });
+    ["1A", "1B", "1C", "1D"].forEach((k) => { gaugeState[k] = { consecutive: 0, lastSig: null }; });
     renderGauges();
   });
   $("btn-reset-g2").addEventListener("click", () => {
@@ -1894,8 +2236,8 @@ No permission is granted to copy, modify, redistribute, or use commercially with
     });
   });
 
-  // ---------- Dropdown Panel Selector (Tab 1: 1A–1C) ----------
-  const TAB1_PANELS = ["sec-units", "sec-basic-ware", "sec-dil"];
+  // ---------- Dropdown Panel Selector (Tab 1: 1A–1D) ----------
+  const TAB1_PANELS = ["sec-scale", "sec-units", "sec-basic-ware", "sec-dil"];
 
   $("panel-jump").addEventListener("change", () => {
     const targetId = $("panel-jump").value;
@@ -1903,18 +2245,392 @@ No permission is granted to copy, modify, redistribute, or use commercially with
     $(targetId).scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
+  // Keep dropdown synced if user clicks a panel header directly
+  TAB1_PANELS.forEach((id) => {
+    $(id).addEventListener("toggle", () => {
+      if ($(id).open) {
+        $("panel-jump").value = id;
+      }
+    });
+  });
+
   $("btn-expand-all").addEventListener("click", () => {
     TAB1_PANELS.forEach((id) => { $(id).open = true; });
   });
 
   $("btn-collapse-sub").addEventListener("click", () => {
-    $("sec-units").open = true;
-    ["sec-basic-ware", "sec-dil"].forEach((id) => { $(id).open = false; });
-    $("panel-jump").value = "sec-units";
+    $("sec-scale").open = true;
+    ["sec-units", "sec-basic-ware", "sec-dil"].forEach((id) => { $(id).open = false; });
+    $("panel-jump").value = "sec-scale";
   });
 
+  // ---------- Shared 2-Try Attempt Tracker ----------
+  const MAX_TRIES_BEFORE_REVEAL = 2;
+
+  function makeTracker() {
+    return { sig: null, wrongCount: 0, lastWrongVal: null, unlocked: false };
+  }
+
+  function syncTracker(tracker, sig) {
+    if (tracker.sig !== sig) {
+      tracker.sig = sig;
+      tracker.wrongCount = 0;
+      tracker.lastWrongVal = null;
+      tracker.unlocked = false;
+    }
+  }
+
+  function recordWrongAttempt(tracker, attemptKey) {
+    if (tracker.lastWrongVal === attemptKey && tracker.wrongCount > 0 && !tracker.unlocked) {
+      return { repeated: true, reveal: false, count: tracker.wrongCount };
+    }
+    tracker.lastWrongVal = attemptKey;
+    tracker.wrongCount += 1;
+    const reveal = tracker.wrongCount >= MAX_TRIES_BEFORE_REVEAL;
+    if (reveal) tracker.unlocked = true;
+    return { repeated: false, reveal, count: tracker.wrongCount };
+  }
+
   // ==========================================================
-  // 1A: METRIC UNIT CONVERSION TRAINER
+  // 1A: METRIC SCALE & ORDERS OF MAGNITUDE (CLICK-TO-PLACE, 2-TRY)
+  // ==========================================================
+  const SCALE_CATEGORIES = {
+    vol: {
+      label: "Volume (Liters)",
+      baseLabel: "liter (L)",
+      units: [
+        { key: "n", label: "nanoliter (nL)",  name: "nano",  expHtml: "10<sup>&minus;9</sup>" },
+        { key: "u", label: "microliter (µL)", name: "micro", expHtml: "10<sup>&minus;6</sup>" },
+        { key: "m", label: "milliliter (mL)", name: "milli", expHtml: "10<sup>&minus;3</sup>" },
+        { key: "b", label: "liter (L)",       name: "base",  expHtml: "1 (Base)", fixed: true },
+        { key: "k", label: "kiloliter (kL)",  name: "kilo",  expHtml: "10<sup>3</sup>" }
+      ]
+    },
+    mass: {
+      label: "Mass (Grams)",
+      baseLabel: "gram (g)",
+      units: [
+        { key: "n", label: "nanogram (ng)",   name: "nano",  expHtml: "10<sup>&minus;9</sup>" },
+        { key: "u", label: "microgram (µg)",  name: "micro", expHtml: "10<sup>&minus;6</sup>" },
+        { key: "m", label: "milligram (mg)",  name: "milli", expHtml: "10<sup>&minus;3</sup>" },
+        { key: "b", label: "gram (g)",        name: "base",  expHtml: "1 (Base)", fixed: true },
+        { key: "k", label: "kilogram (kg)",   name: "kilo",  expHtml: "10<sup>3</sup>" }
+      ]
+    },
+    len: {
+      label: "Length / Size (Meters)",
+      baseLabel: "meter (m)",
+      units: [
+        { key: "n", label: "nanometer (nm)",  name: "nano",  expHtml: "10<sup>&minus;9</sup>" },
+        { key: "u", label: "micrometer (µm)", name: "micro", expHtml: "10<sup>&minus;6</sup>" },
+        { key: "m", label: "millimeter (mm)", name: "milli", expHtml: "10<sup>&minus;3</sup>" },
+        { key: "b", label: "meter (m)",       name: "base",  expHtml: "1 (Base)", fixed: true },
+        { key: "k", label: "kilometer (km)",  name: "kilo",  expHtml: "10<sup>3</sup>" }
+      ]
+    }
+  };
+
+  const SCALE_CAT_KEYS = ["vol", "mass", "len"];
+  const SCALE_MOVABLE_SLOTS = [0, 1, 2, 4]; // Slot 3 is the fixed 1 (Base) anchor
+
+  let scaleMode = "vol";        // "vol" | "mass" | "len" | "rand"
+  let scaleActiveCat = "vol";   // resolved category for current round
+  let scaleRoundCounter = 0;
+  let scaleBankOrder = [];      // shuffled keys ["n","u","m","k"]
+  let scalePlacements = { 0: null, 1: null, 2: null, 3: "b", 4: null };
+  let scaleSelectedTile = null; // unit key selected from bank
+  let scaleSelectedSlot = null; // slot index selected first
+  let scaleSlotStatus = {};     // { slotIdx: "correct" | "wrong" }
+  let scaleShowStepArrows = false;
+  const scaleTracker = makeTracker();
+
+  function shuffleMovableKeys() {
+    const keys = ["n", "u", "m", "k"];
+    for (let attempt = 0; attempt < 8; attempt++) {
+      for (let i = keys.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = keys[i];
+        keys[i] = keys[j];
+        keys[j] = tmp;
+      }
+      if (keys.join(",") !== "n,u,m,k") break;
+    }
+    return keys;
+  }
+
+  function getScaleUnit(catKey, unitKey) {
+    return SCALE_CATEGORIES[catKey].units.find((u) => u.key === unitKey);
+  }
+
+  function startScaleRound(keepCategory = false) {
+    if (scaleMode === "rand") {
+      const others = SCALE_CAT_KEYS.filter((k) => k !== scaleActiveCat);
+      scaleActiveCat = others[Math.floor(Math.random() * others.length)];
+    } else if (!keepCategory) {
+      scaleActiveCat = scaleMode;
+    }
+    scaleRoundCounter += 1;
+    scaleBankOrder = shuffleMovableKeys();
+    scalePlacements = { 0: null, 1: null, 2: null, 3: "b", 4: null };
+    scaleSelectedTile = null;
+    scaleSelectedSlot = null;
+    scaleSlotStatus = {};
+    scaleShowStepArrows = false;
+    scaleTracker.sig = null;
+    syncTracker(scaleTracker, `${scaleActiveCat}|round${scaleRoundCounter}`);
+
+    const cat = SCALE_CATEGORIES[scaleActiveCat];
+    $("scale-active-label").textContent = `Category: ${cat.label}`;
+    $("scale-out").className = "result-box";
+    $("scale-out").innerHTML = `<strong>Ready:</strong> Place the 4 <strong>${cat.label}</strong> tiles into their matching power-of-10 slots around <strong>${cat.baseLabel}</strong>, then click <strong>Check My Order</strong>.`;
+    renderScaleBoard();
+  }
+
+  function buildLadderRevealHtml(catKey) {
+    const units = SCALE_CATEGORIES[catKey].units;
+    let html = `<div class="ladder-reveal">`;
+    units.forEach((u, idx) => {
+      html += `<span class="ladder-item${u.fixed ? " is-base" : ""}"><span>${escapeHtml(u.label)}</span><small>${u.expHtml}</small></span>`;
+      if (idx < units.length - 1) {
+        html += `<span class="ladder-jump">&times;1,000 &rarr;</span>`;
+      }
+    });
+    html += `</div>`;
+    return html;
+  }
+
+  function renderScaleBoard() {
+    const cat = SCALE_CATEGORIES[scaleActiveCat];
+    const rail = $("scale-rail");
+    const bank = $("scale-bank");
+
+    let railHtml = "";
+    cat.units.forEach((slotCfg, idx) => {
+      const isAnchor = !!slotCfg.fixed;
+      const placedKey = scalePlacements[idx];
+      const placedUnit = placedKey ? getScaleUnit(scaleActiveCat, placedKey) : null;
+      const status = scaleSlotStatus[idx];
+
+      let cls = "scale-slot";
+      if (isAnchor) {
+        cls += " slot-anchor";
+      } else {
+        cls += " slot-clickable";
+        if (placedUnit) cls += " slot-filled";
+        if (scaleSelectedSlot === idx) cls += " slot-selected";
+        if (status === "correct") cls += " slot-correct";
+        else if (status === "wrong") cls += " slot-wrong";
+      }
+
+      let bodyHtml = "";
+      let tagHtml = "";
+      if (isAnchor) {
+        bodyHtml = `<span>${escapeHtml(slotCfg.label)}</span>`;
+        tagHtml = `<span class="slot-tag">Fixed Base</span>`;
+      } else if (placedUnit) {
+        bodyHtml = `<span>${escapeHtml(placedUnit.label)}</span>`;
+        if (status === "correct") {
+          tagHtml = `<span class="slot-tag">&#10003; Right Spot</span>`;
+        } else if (status === "wrong") {
+          tagHtml = `<span class="slot-tag">&#10007; Move Me</span>`;
+        }
+      } else {
+        bodyHtml = `<span class="slot-placeholder">${scaleSelectedTile ? "Click to drop here" : "Click to place"}</span>`;
+      }
+
+      railHtml += `
+        <div class="${cls}" data-scale-slot="${idx}" role="${isAnchor ? "region" : "button"}" tabindex="${isAnchor ? "-1" : "0"}" aria-label="Slot ${slotCfg.key === "b" ? "Base" : idx + 1}">
+          <div class="slot-exp">${slotCfg.expHtml}</div>
+          <div class="slot-body">${bodyHtml}</div>
+          ${tagHtml}
+        </div>
+      `;
+
+      if (idx < cat.units.length - 1) {
+        railHtml += `
+          <div class="scale-arrow" aria-hidden="true">
+            ${scaleShowStepArrows ? '<span class="arrow-step">&times;1,000</span>' : ""}
+            <span class="arrow-glyph">&rarr;</span>
+          </div>
+        `;
+      }
+    });
+    rail.innerHTML = railHtml;
+
+    const placedSet = new Set(SCALE_MOVABLE_SLOTS.map((i) => scalePlacements[i]).filter(Boolean));
+    const remaining = scaleBankOrder.filter((k) => !placedSet.has(k));
+
+    if (remaining.length === 0) {
+      bank.innerHTML = `<span class="tile-bank-empty">All 4 unit tiles placed — click <strong>Check My Order</strong> below, or click any placed tile above to move it back.</span>`;
+    } else {
+      bank.innerHTML = remaining.map((k) => {
+        const u = getScaleUnit(scaleActiveCat, k);
+        const selCls = scaleSelectedTile === k ? " selected" : "";
+        return `<button type="button" class="unit-tile${selCls}" data-scale-tile="${k}" aria-pressed="${scaleSelectedTile === k}">${escapeHtml(u.label)}</button>`;
+      }).join("");
+    }
+
+    rail.querySelectorAll("[data-scale-slot]").forEach((el) => {
+      const idx = parseInt(el.getAttribute("data-scale-slot"), 10);
+      if (idx === 3) return;
+      const activate = () => handleScaleSlotClick(idx);
+      el.addEventListener("click", activate);
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          activate();
+        }
+      });
+    });
+
+    bank.querySelectorAll("[data-scale-tile]").forEach((btn) => {
+      const k = btn.getAttribute("data-scale-tile");
+      btn.addEventListener("click", () => handleScaleTileClick(k));
+    });
+  }
+
+  function handleScaleTileClick(unitKey) {
+    if (scaleSelectedSlot !== null) {
+      scalePlacements[scaleSelectedSlot] = unitKey;
+      delete scaleSlotStatus[scaleSelectedSlot];
+      scaleSelectedSlot = null;
+      scaleSelectedTile = null;
+      renderScaleBoard();
+      return;
+    }
+    scaleSelectedTile = (scaleSelectedTile === unitKey) ? null : unitKey;
+    renderScaleBoard();
+  }
+
+  function handleScaleSlotClick(slotIdx) {
+    if (scaleSelectedTile !== null) {
+      scalePlacements[slotIdx] = scaleSelectedTile;
+      delete scaleSlotStatus[slotIdx];
+      scaleSelectedTile = null;
+      scaleSelectedSlot = null;
+      renderScaleBoard();
+      return;
+    }
+    if (scalePlacements[slotIdx] !== null) {
+      scalePlacements[slotIdx] = null;
+      delete scaleSlotStatus[slotIdx];
+      scaleSelectedSlot = null;
+      renderScaleBoard();
+      return;
+    }
+    scaleSelectedSlot = (scaleSelectedSlot === slotIdx) ? null : slotIdx;
+    renderScaleBoard();
+  }
+
+  function runScaleCheck() {
+    const out = $("scale-out");
+    const cat = SCALE_CATEGORIES[scaleActiveCat];
+    const missingCount = SCALE_MOVABLE_SLOTS.filter((i) => !scalePlacements[i]).length;
+
+    if (missingCount > 0) {
+      out.className = "result-box warn";
+      out.innerHTML = `<strong>Place all 4 tiles first:</strong> You still have <strong>${missingCount}</strong> empty slot${missingCount > 1 ? "s" : ""}. Click a tile in the bank, then click an empty slot above.`;
+      return;
+    }
+
+    const expectedBySlot = { 0: "n", 1: "u", 2: "m", 4: "k" };
+    let correctCount = 0;
+    scaleSlotStatus = {};
+    SCALE_MOVABLE_SLOTS.forEach((i) => {
+      if (scalePlacements[i] === expectedBySlot[i]) {
+        scaleSlotStatus[i] = "correct";
+        correctCount += 1;
+      } else {
+        scaleSlotStatus[i] = "wrong";
+      }
+    });
+
+    const sig = `${scaleActiveCat}|round${scaleRoundCounter}`;
+    syncTracker(scaleTracker, sig);
+
+    if (correctCount === 4) {
+      const wasRevealed = scaleTracker.unlocked && scaleTracker.wrongCount >= MAX_TRIES_BEFORE_REVEAL;
+      scaleTracker.unlocked = true;
+      scaleShowStepArrows = true;
+      if (!wasRevealed) {
+        updateGauge("1A", sig, true);
+      }
+      renderScaleBoard();
+      out.className = "result-box ok";
+      out.innerHTML = `
+        <div><strong>Correct!</strong> Every step to the right multiplies the unit size by <strong>1,000&times;</strong>:</div>
+        ${buildLadderRevealHtml(scaleActiveCat)}
+      `;
+      return;
+    }
+
+    // Wrong order — keep student's tiles in place, highlight right vs. wrong slots
+    updateGauge("1A", sig, false);
+    const attemptKey = SCALE_MOVABLE_SLOTS.map((i) => scalePlacements[i]).join("-");
+    const attempt = recordWrongAttempt(scaleTracker, attemptKey);
+
+    let hint = "";
+    if (scalePlacements[4] !== "k") {
+      hint = `Check the right side of <strong>${cat.baseLabel}</strong>: which prefix means <strong>1,000&times; larger</strong> (10<sup>3</sup>) than the base unit?`;
+    } else if (scalePlacements[1] === "m" && scalePlacements[2] === "u") {
+      hint = `Watch out for <strong>milli</strong> vs. <strong>micro</strong>: <strong>milli</strong> (10<sup>&minus;3</sup>) is one 1,000&times; step below the base unit, while <strong>micro</strong> (10<sup>&minus;6</sup>) is 1,000&times; smaller than milli.`;
+    } else if (scalePlacements[0] !== "n") {
+      hint = `Look at the far-left slot (<strong>10<sup>&minus;9</sup></strong>): <strong>nano</strong> is the smallest prefix here (one billionth of the base unit).`;
+    } else {
+      hint = `Remember that each step moving right increases size by <strong>1,000&times;</strong>: 10<sup>&minus;9</sup> &rarr; 10<sup>&minus;6</sup> &rarr; 10<sup>&minus;3</sup> &rarr; 1 (Base) &rarr; 10<sup>3</sup>.`;
+    }
+
+    if (attempt.repeated) {
+      renderScaleBoard();
+      out.className = "result-box warn";
+      out.innerHTML = `<strong>Move at least one tile first:</strong> You checked that same arrangement already. Click any tile marked <em>Move Me</em> above to return it to the bank and try a new spot.<div style="margin-top:0.35rem;"><strong>Hint:</strong> ${hint}</div>`;
+      return;
+    }
+
+    if (!attempt.reveal) {
+      scaleShowStepArrows = false;
+      renderScaleBoard();
+      out.className = "result-box warn";
+      out.innerHTML = `
+        <div><strong>Not quite (Try ${attempt.count} of ${MAX_TRIES_BEFORE_REVEAL}):</strong> You have <strong>${correctCount} of 4</strong> in the right spot. Click any tile marked <em>Move Me</em> to return it, adjust your order, and check again.</div>
+        <div style="margin-top:0.35rem;"><strong>Hint:</strong> ${hint}</div>
+      `;
+    } else {
+      scaleShowStepArrows = true;
+      renderScaleBoard();
+      out.className = "result-box warn";
+      out.innerHTML = `
+        <div><strong>Full Ordered Ladder (after ${MAX_TRIES_BEFORE_REVEAL} tries):</strong> Compare your highlighted slots above against the complete <strong>&times;1,000</strong> order below:</div>
+        ${buildLadderRevealHtml(scaleActiveCat)}
+      `;
+    }
+  }
+
+  function setScaleCategoryMode(mode) {
+    scaleMode = mode;
+    $("scale-cat-vol").classList.toggle("active", mode === "vol");
+    $("scale-cat-mass").classList.toggle("active", mode === "mass");
+    $("scale-cat-len").classList.toggle("active", mode === "len");
+    $("scale-cat-rand").classList.toggle("active", mode === "rand");
+    startScaleRound(false);
+  }
+
+  $("scale-cat-vol").addEventListener("click", () => setScaleCategoryMode("vol"));
+  $("scale-cat-mass").addEventListener("click", () => setScaleCategoryMode("mass"));
+  $("scale-cat-len").addEventListener("click", () => setScaleCategoryMode("len"));
+  $("scale-cat-rand").addEventListener("click", () => setScaleCategoryMode("rand"));
+  $("btn-scale-check").addEventListener("click", runScaleCheck);
+  $("btn-scale-clear").addEventListener("click", () => {
+    scalePlacements = { 0: null, 1: null, 2: null, 3: "b", 4: null };
+    scaleSelectedTile = null;
+    scaleSelectedSlot = null;
+    scaleSlotStatus = {};
+    renderScaleBoard();
+  });
+  $("btn-scale-new").addEventListener("click", () => startScaleRound(false));
+
+  // ==========================================================
+  // 1B: METRIC UNIT CONVERSION TRAINER (2-TRY SCAFFOLDING)
   // ==========================================================
   const UNIT_SETS = {
     vol: [
@@ -1930,6 +2646,16 @@ No permission is granted to copy, modify, redistribute, or use commercially with
   };
 
   let currentDim = "vol";
+  const unitTracker = makeTracker();
+
+  function showUnitPrompt() {
+    const rawStr = $("unit-val").value.trim();
+    const fromDisp = $("unit-from").value.replace("u", "µ");
+    const toDisp = $("unit-to").value.replace("u", "µ");
+    const valDisp = rawStr || "your amount";
+    $("unit-out").className = "result-box";
+    $("unit-out").innerHTML = `<strong>Ready:</strong> Convert <span class="mono">${escapeHtml(valDisp)} ${fromDisp}</span> to <strong>${toDisp}</strong>. Type your answer above, then click <strong>Check My Answer</strong>.`;
+  }
 
   function populateUnitSelects(dim) {
     currentDim = dim;
@@ -1945,10 +2671,11 @@ No permission is granted to copy, modify, redistribute, or use commercially with
     fromSel.value = dim === "vol" ? "mL" : "mg";
     toSel.value = dim === "vol" ? "L" : "g";
     $("unit-pred").value = "";
-    runUnitCalc(false);
+    unitTracker.sig = null;
+    showUnitPrompt();
   }
 
-  function runUnitCalc(allowUpdate = true) {
+  function runUnitCalc() {
     const rawStr = $("unit-val").value.trim();
     const val = parseFloat(rawStr);
     const out = $("unit-out");
@@ -1965,6 +2692,23 @@ No permission is granted to copy, modify, redistribute, or use commercially with
     const exact = val * ratio;
     const fromDisp = fromObj.key.replace("u", "µ");
     const toDisp = toObj.key.replace("u", "µ");
+    const sig = `${currentDim}|${val}|${fromObj.key}|${toObj.key}`;
+    syncTracker(unitTracker, sig);
+
+    const predStr = $("unit-pred").value.trim();
+    if (predStr === "") {
+      out.className = "result-box warn";
+      out.innerHTML = `<strong>Give it a try first!</strong> Type your estimate for <span class="mono">${fmt(val)} ${fromDisp} &rarr; ${toDisp}</span> in <strong>Your Answer</strong> above, then click <strong>Check My Answer</strong>.`;
+      $("unit-pred").focus();
+      return;
+    }
+
+    const pred = parseFloat(predStr);
+    if (!Number.isFinite(pred)) {
+      out.className = "result-box err";
+      out.innerHTML = "Enter a valid number in <strong>Your Answer</strong>.";
+      return;
+    }
 
     let stepLine = "";
     if (ratio === 1) {
@@ -1976,51 +2720,64 @@ No permission is granted to copy, modify, redistribute, or use commercially with
       stepLine = `${fmt(val)} ${fromDisp} &divide; ${fmt(inv, 0)} = ${fmt(exact)} ${toDisp} &nbsp;(1 ${toDisp} = ${fmt(inv, 0)} ${fromDisp})`;
     }
 
-    let checkHtml = "";
-    let boxClass = "result-box";
-    const predStr = $("unit-pred").value.trim();
+    const tol = Math.max(Math.abs(exact) * 1e-3, 1e-9);
+    const isCorrect = Math.abs(pred - exact) <= tol;
 
-    if (predStr !== "") {
-      const pred = parseFloat(predStr);
-      if (!Number.isFinite(pred)) {
-        boxClass = "result-box err";
-        checkHtml = "<div><strong>Check Your Answer:</strong> Enter a number in the answer box.</div>";
-      } else {
-        const tol = Math.max(Math.abs(exact) * 1e-3, 1e-9);
-        const isCorrect = Math.abs(pred - exact) <= tol;
-        const sig = `${currentDim}|${val}|${fromObj.key}|${toObj.key}`;
-
-        if (isCorrect) {
-          boxClass = "result-box ok";
-          if (allowUpdate) updateGauge("1A", sig, true);
-          checkHtml = `<div><strong>Correct!</strong> <span class="mono">${fmt(pred)} ${toDisp}</span> matches the converted value.</div>`;
-        } else {
-          boxClass = "result-box warn";
-          if (allowUpdate) updateGauge("1A", sig, false);
-          let hint = "Check whether the new unit is larger (divide) or smaller (multiply).";
-          if (exact !== 0 && pred !== 0) {
-            const multErr = pred / exact;
-            if (Math.abs(multErr - 1000) < 1 || Math.abs(multErr - 0.001) < 1e-4) {
-              hint = "Off by <strong>1,000&times;</strong>: check whether you should multiply or divide by 1,000.";
-            } else if (Math.abs(multErr - 10) < 0.05 || Math.abs(multErr - 0.1) < 0.005) {
-              hint = "Off by <strong>10&times;</strong>: count the decimal places one more time.";
-            } else if (Math.abs(multErr - 1e6) < 10 || Math.abs(multErr - 1e-6) < 1e-7) {
-              hint = "Multiply/divide direction looks flipped between these two units.";
-            }
-          }
-          checkHtml = `<div><strong>Not quite:</strong> You entered <span class="mono">${fmt(pred)} ${toDisp}</span>, expected <span class="mono">${fmt(exact)} ${toDisp}</span>. ${hint}</div>`;
-        }
-      }
+    if (isCorrect) {
+      unitTracker.unlocked = true;
+      updateGauge("1B", sig, true);
+      out.className = "result-box ok";
+      out.innerHTML = `
+        <div><strong>Correct!</strong> <span class="mono">${fmt(pred)} ${toDisp}</span> matches the converted value.</div>
+        <div class="step-line">${stepLine}</div>
+      `;
+      return;
     }
 
-    out.className = boxClass;
-    out.innerHTML = `
-      ${checkHtml}
-      <div style="margin-top:${checkHtml ? "0.45rem" : "0"};">
-        <strong>Converted Value:</strong> <span class="mono">${fmt(val)} ${fromDisp} = ${fmt(exact)} ${toDisp}</span>
-      </div>
-      <div class="step-line">${stepLine}</div>
-    `;
+    // Wrong answer — push in right direction first, reveal only after 2 distinct wrong tries
+    updateGauge("1B", sig, false);
+    const attempt = recordWrongAttempt(unitTracker, String(pred));
+
+    const toIsLarger = ratio < 1;
+    let hint = "";
+    if (ratio === 1) {
+      hint = `Both units are <strong>${fromDisp}</strong>, so the value does not change.`;
+    } else if (exact !== 0 && pred !== 0) {
+      const multErr = pred / exact;
+      if (Math.abs(multErr - 1000) < 1 || Math.abs(multErr - 0.001) < 1e-4) {
+        hint = `You are off by a factor of <strong>1,000</strong>. Since <strong>${toDisp}</strong> is a ${toIsLarger ? "larger" : "smaller"} unit than <strong>${fromDisp}</strong>, should the number get ${toIsLarger ? "smaller (divide)" : "bigger (multiply)"}?`;
+      } else if (Math.abs(multErr - 10) < 0.05 || Math.abs(multErr - 0.1) < 0.005) {
+        hint = `Very close — you are off by a factor of <strong>10</strong>. Recount how many places the decimal point should shift.`;
+      } else if (Math.abs(multErr - 1e6) < 10 || Math.abs(multErr - 1e-6) < 1e-7) {
+        hint = `Check the direction: going from <strong>${fromDisp}</strong> to <strong>${toDisp}</strong> moves to a ${toIsLarger ? "larger" : "smaller"} unit, so the number should get ${toIsLarger ? "smaller" : "larger"}.`;
+      } else {
+        const stepSize = ratio > 1 ? fmt(ratio, 0) : fmt(1 / ratio, 0);
+        hint = `Think about the size of the units: there are <strong>${stepSize} ${toIsLarger ? fromDisp : toDisp}</strong> in 1 <strong>${toIsLarger ? toDisp : fromDisp}</strong>. Should you multiply or divide?`;
+      }
+    } else {
+      hint = `Check whether <strong>${toDisp}</strong> is larger (divide) or smaller (multiply) than <strong>${fromDisp}</strong>.`;
+    }
+
+    if (attempt.repeated) {
+      out.className = "result-box warn";
+      out.innerHTML = `<strong>Try a different number:</strong> You already entered <span class="mono">${fmt(pred)} ${toDisp}</span>. Adjust your answer using this hint and check again.<div style="margin-top:0.35rem;"><strong>Hint:</strong> ${hint}</div>`;
+      return;
+    }
+
+    if (!attempt.reveal) {
+      out.className = "result-box warn";
+      out.innerHTML = `
+        <div><strong>Not quite (Try ${attempt.count} of ${MAX_TRIES_BEFORE_REVEAL}):</strong> <span class="mono">${fmt(pred)} ${toDisp}</span> is not right yet — adjust your answer and try again.</div>
+        <div style="margin-top:0.35rem;"><strong>Hint:</strong> ${hint}</div>
+      `;
+    } else {
+      out.className = "result-box warn";
+      out.innerHTML = `
+        <div><strong>Worked Solution (after ${MAX_TRIES_BEFORE_REVEAL} tries):</strong> You entered <span class="mono">${fmt(pred)} ${toDisp}</span>. Here is how the conversion works:</div>
+        <div style="margin-top:0.4rem;"><strong>Converted Value:</strong> <span class="mono">${fmt(val)} ${fromDisp} = ${fmt(exact)} ${toDisp}</span></div>
+        <div class="step-line">${stepLine}</div>
+      `;
+    }
   }
 
   const UNIT_PRACTICE = [
@@ -2046,9 +2803,9 @@ No permission is granted to copy, modify, redistribute, or use commercially with
     $("unit-from").value = p.from;
     $("unit-to").value = p.to;
     $("unit-pred").value = "";
+    unitTracker.sig = null;
+    showUnitPrompt();
     $("unit-pred").focus();
-    $("unit-out").className = "result-box";
-    $("unit-out").innerHTML = `<strong>Practice Ready:</strong> Convert <span class="mono">${p.val} ${p.from.replace("u","µ")}</span> to <strong>${p.to.replace("u","µ")}</strong>. Type your answer above and click <strong>Check / Show Steps</strong>.`;
   });
 
   $("dim-vol").addEventListener("click", () => {
@@ -2063,19 +2820,25 @@ No permission is granted to copy, modify, redistribute, or use commercially with
     populateUnitSelects("mass");
   });
 
-  $("btn-unit-calc").addEventListener("click", () => runUnitCalc(true));
-  $("unit-from").addEventListener("change", () => runUnitCalc(false));
-  $("unit-to").addEventListener("change", () => runUnitCalc(false));
+  $("btn-unit-calc").addEventListener("click", runUnitCalc);
+  ["unit-val", "unit-from", "unit-to"].forEach((id) => {
+    $(id).addEventListener("change", () => {
+      $("unit-pred").value = "";
+      unitTracker.sig = null;
+      showUnitPrompt();
+    });
+  });
   $("btn-unit-swap").addEventListener("click", () => {
     const tmp = $("unit-from").value;
     $("unit-from").value = $("unit-to").value;
     $("unit-to").value = tmp;
     $("unit-pred").value = "";
-    runUnitCalc(false);
+    unitTracker.sig = null;
+    showUnitPrompt();
   });
 
   // ==========================================================
-  // 1B: BASIC LABWARE SELECTOR (TRANSFER PIPETTE + CYLINDERS + BEAKER/FLASK)
+  // 1C: BASIC LABWARE SELECTOR (2-TRY SCAFFOLDING)
   // ==========================================================
   const BASIC_LABWARE = {
     TPIP3:    { name: "3 mL Disposable Plastic Transfer Pipette", minML: 0.5, maxML: 3,   accurate: true,  tip: "Great for quick 0.5–3 mL transfers; squeeze the bulb gently to avoid air bubbles." },
@@ -2087,7 +2850,16 @@ No permission is granted to copy, modify, redistribute, or use commercially with
     FLASK100: { name: "100 mL Erlenmeyer Flask",                  minML: 10,  maxML: 100, accurate: false, tip: "Erlenmeyer flasks are for swirling and mixing without spilling—their printed lines are only rough estimates." }
   };
 
-  function runBasicWareCheck(allowUpdate = true) {
+  const bwTracker = makeTracker();
+
+  function showBwPrompt() {
+    const raw = $("bw-vol").value.trim() || "your volume";
+    const unitDisp = $("bw-unit").value.replace("u", "µ");
+    $("bw-out").className = "result-box";
+    $("bw-out").innerHTML = `<strong>Ready:</strong> Choose a lab tool above to measure <span class="mono">${escapeHtml(raw)} ${unitDisp}</span>, then click <strong>Check My Tool</strong>.`;
+  }
+
+  function runBasicWareCheck() {
     const raw = $("bw-vol").value.trim();
     const val = parseFloat(raw);
     const out = $("bw-out");
@@ -2097,8 +2869,15 @@ No permission is granted to copy, modify, redistribute, or use commercially with
       return;
     }
 
-    const volML = $("bw-unit").value === "uL" ? val / 1000 : val;
     const key = $("bw-select").value;
+    if (!key) {
+      out.className = "result-box warn";
+      out.innerHTML = "<strong>Pick a tool first:</strong> Choose an option from <strong>Chosen Lab Tool</strong> above, then click <strong>Check My Tool</strong>.";
+      $("bw-select").focus();
+      return;
+    }
+
+    const volML = $("bw-unit").value === "uL" ? val / 1000 : val;
     const tool = BASIC_LABWARE[key];
     const dispVol = $("bw-unit").value === "uL"
       ? `${fmt(val)} µL (${fmt(volML)} mL)`
@@ -2109,43 +2888,62 @@ No permission is granted to copy, modify, redistribute, or use commercially with
       .map(([, cfg]) => `${cfg.name} (${cfg.minML}–${cfg.maxML} mL)`);
 
     const sig = `${volML}`;
+    syncTracker(bwTracker, sig);
 
     if (volML < 0.5) {
-      if (allowUpdate) updateGauge("1B", sig, false);
+      updateGauge("1C", sig, false);
       out.className = "result-box warn";
       out.innerHTML = `<strong>Too Small for Basic Labware:</strong> <span class="mono">${dispVol}</span> is smaller than 0.5 mL. A 3 mL transfer pipette or graduated cylinder cannot measure this accurately—use a <strong>Micropipette (Tab 2)</strong> if available, or scale up your recipe volume.`;
       return;
     }
 
-    if (!tool.accurate) {
-      if (allowUpdate) updateGauge("1B", sig, false);
-      const rec = validAccurate.length > 0
-        ? `For an accurate measurement of <strong>${dispVol}</strong>, choose: <strong>${validAccurate.join("</strong> or <strong>")}</strong>.`
-        : `For volumes above 100 mL, use a larger graduated cylinder or measure in two fills with a 100 mL graduated cylinder.`;
-      out.className = "result-box warn";
-      out.innerHTML = `<strong>Not Recommended for Measuring:</strong> ${tool.tip}<div style="margin-top:0.35rem;">${rec}</div>`;
-      return;
-    }
-
-    const inRange = volML >= tool.minML && volML <= tool.maxML;
+    const inRange = tool.accurate && volML >= tool.minML && volML <= tool.maxML;
     if (inRange) {
-      if (allowUpdate) updateGauge("1B", sig, true);
+      bwTracker.unlocked = true;
+      updateGauge("1C", sig, true);
       let overlap = "";
       if (validAccurate.length > 1) {
         overlap = `<div style="margin-top:0.35rem;"><strong>Other Good Options:</strong> ${validAccurate.join(" &bull; ")}. <em>Tip:</em> Picking the smallest cylinder that holds your full volume gives the finest scale markings.</div>`;
       }
       out.className = "result-box ok";
       out.innerHTML = `<strong>Good Tool Choice!</strong> <span class="mono">${dispVol}</span> fits well in a <strong>${tool.name}</strong>.<div style="margin-top:0.3rem;"><strong>Lab Tip:</strong> ${tool.tip}</div>${overlap}`;
+      return;
+    }
+
+    // Wrong tool — hint on Try 1, reveal valid tools after Try 2
+    updateGauge("1C", sig, false);
+    const attempt = recordWrongAttempt(bwTracker, key);
+
+    let hint = "";
+    if (!tool.accurate) {
+      hint = `${tool.tip} Try a tool built specifically for accurate volume measurements.`;
+    } else if (volML < tool.minML) {
+      hint = `<span class="mono">${dispVol}</span> is near the very bottom of the <strong>${tool.name}</strong> scale, where the lines are too coarse. Try a smaller-capacity tool.`;
     } else {
-      if (allowUpdate) updateGauge("1B", sig, false);
-      const reason = volML < tool.minML
-        ? `too small for the ${tool.name} (${tool.minML}–${tool.maxML} mL), so scale markings are too coarse to read reliably.`
-        : `larger than the ${tool.name}'s maximum capacity (${tool.maxML} mL).`;
+      hint = `<span class="mono">${dispVol}</span> is larger than the <strong>${tool.name}</strong> can hold in one fill. Pick a larger-capacity tool.`;
+    }
+
+    if (attempt.repeated) {
+      out.className = "result-box warn";
+      out.innerHTML = `<strong>Pick a different tool:</strong> You already checked <strong>${tool.name}</strong>.<div style="margin-top:0.3rem;"><strong>Hint:</strong> ${hint}</div>`;
+      return;
+    }
+
+    if (!attempt.reveal) {
+      out.className = "result-box warn";
+      out.innerHTML = `
+        <div><strong>Not the best fit (Try ${attempt.count} of ${MAX_TRIES_BEFORE_REVEAL}):</strong> Pick another tool and check again.</div>
+        <div style="margin-top:0.35rem;"><strong>Hint:</strong> ${hint}</div>
+      `;
+    } else {
       const rec = validAccurate.length > 0
-        ? `Better choice(s) for ${dispVol}: <strong>${validAccurate.join(", ")}</strong>.`
-        : `Volume exceeds 100 mL — use a larger graduated cylinder or split the measurement into two clean pours.`;
+        ? `Best choice(s) for <strong>${dispVol}</strong>: <strong>${validAccurate.join(", ")}</strong>.`
+        : `Volumes above 100 mL exceed the largest cylinder here—use a larger graduated cylinder or measure in two clean pours.`;
       out.className = "result-box err";
-      out.innerHTML = `<strong>Outside Best Range:</strong> <span class="mono">${dispVol}</span> is ${reason}<div style="margin-top:0.35rem;">${rec}</div>`;
+      out.innerHTML = `
+        <div><strong>Suggested Tool (after ${MAX_TRIES_BEFORE_REVEAL} tries):</strong> ${hint}</div>
+        <div style="margin-top:0.4rem;">${rec}</div>
+      `;
     }
   }
 
@@ -2166,16 +2964,51 @@ No permission is granted to copy, modify, redistribute, or use commercially with
     bwPracIdx++;
     $("bw-vol").value = String(p.vol);
     $("bw-unit").value = p.unit;
-    $("bw-out").className = "result-box";
-    $("bw-out").innerHTML = `<strong>Practice Ready:</strong> Pick the best lab tool above to measure <span class="mono">${p.vol} ${p.unit}</span>, then click <strong>Check My Tool</strong>.`;
+    $("bw-select").value = "";
+    bwTracker.sig = null;
+    showBwPrompt();
+    $("bw-select").focus();
   });
 
-  $("btn-bw-check").addEventListener("click", () => runBasicWareCheck(true));
-  $("bw-select").addEventListener("change", () => runBasicWareCheck(false));
+  $("btn-bw-check").addEventListener("click", runBasicWareCheck);
+  ["bw-vol", "bw-unit"].forEach((id) => {
+    $(id).addEventListener("change", () => {
+      bwTracker.sig = null;
+      showBwPrompt();
+    });
+  });
 
   // ==========================================================
-  // 1C: C1V1 = C2V2 & SERIAL DILUTION BUILDER
+  // 1D: C1V1 = C2V2 & SERIAL DILUTION BUILDER (2-TRY SCAFFOLDING)
   // ==========================================================
+  const singleTracker = makeTracker();
+  const serialTracker = makeTracker();
+
+  function showSinglePrompt() {
+    const c1 = $("s-c1").value.trim() || "C1";
+    const c2 = $("s-c2").value.trim() || "C2";
+    const v2 = $("s-v2").value.trim() || "V2";
+    const cUnit = $("s-cunit").value.replace("u", "µ");
+    const vUnit = $("s-vunit").value.replace("u", "µ");
+    $("single-out").className = "result-box";
+    $("single-out").innerHTML = `<strong>Ready:</strong> Calculate how much stock (<strong>V<sub>1</sub></strong>) you need to make <span class="mono">${escapeHtml(v2)} ${vUnit}</span> of <span class="mono">${escapeHtml(c2)} ${cUnit}</span> from <span class="mono">${escapeHtml(c1)} ${cUnit}</span> stock. Type your answer above and click <strong>Check My V<sub>1</sub></strong>.`;
+  }
+
+  function showSerialPrompt() {
+    const c0 = $("ser-c0").value.trim() || "C0";
+    const vTrans = $("ser-vtrans").value.trim() || "sample";
+    const vDil = $("ser-vdil").value.trim() || "water";
+    const cUnit = $("ser-cunit").value.replace("u", "µ");
+    const vUnit = $("ser-vunit").value.replace("u", "µ");
+    $("serial-pred-out").className = "result-box";
+    $("serial-pred-out").classList.remove("hidden");
+    $("serial-pred-out").innerHTML = `<strong>Ready:</strong> Starting from <span class="mono">${escapeHtml(c0)} ${cUnit}</span> and transferring <span class="mono">${escapeHtml(vTrans)} ${vUnit}</span> into <span class="mono">${escapeHtml(vDil)} ${vUnit}</span> water/buffer per tube, calculate <strong>Tube 2 concentration</strong> first. Type it above and click <strong>Check Tube 2 &amp; Build Table</strong>.`;
+    $("serial-summary").classList.add("hidden");
+    $("serial-summary").innerHTML = "";
+    $("serial-table-wrap").innerHTML = "";
+    lastSerialRows = [];
+  }
+
   $("dil-mode-single").addEventListener("click", () => {
     $("dil-mode-single").classList.add("active");
     $("dil-mode-serial").classList.remove("active");
@@ -2188,10 +3021,51 @@ No permission is granted to copy, modify, redistribute, or use commercially with
     $("dil-mode-single").classList.remove("active");
     $("pane-serial").classList.remove("hidden");
     $("pane-single").classList.add("hidden");
-    runSerialCalc(false);
+    if (!serialTracker.unlocked) showSerialPrompt();
   });
 
-  function runSingleCalc(allowUpdate = true) {
+  function renderSingleSolutionHtml(c1, c2, v1, vDil, v2, cUnit, vUnit, vUnitRaw, df) {
+    const v1UL = vUnitRaw === "mL" ? v1 * 1000 : v1;
+    let warnHtml = "";
+    let extraWarn = false;
+    if (c2 > 0 && v1UL < 0.5) {
+      extraWarn = true;
+      warnHtml = `<div style="margin-top:0.45rem;"><strong>Volume Too Small:</strong> ${fmt(v1UL)} µL is too tiny to measure in one step. Switch to <strong>Serial Dilution Table</strong> to dilute in steps.</div>`;
+    } else if (c2 > 0 && vUnitRaw === "mL" && v1 < 0.5) {
+      extraWarn = true;
+      warnHtml = `<div style="margin-top:0.45rem;"><strong>Small Volume Note:</strong> ${fmt(v1)} mL (${fmt(v1UL)} µL) is below 0.5 mL—too small for a 3 mL plastic transfer pipette or graduated cylinder. Either make a larger final volume (V<sub>2</sub>), use a <strong>Serial Dilution</strong>, or use a micropipette.</div>`;
+    }
+    return {
+      extraWarn,
+      html: `
+        <div class="stat-grid">
+          <div class="stat-tile">
+            <div class="stat-label">1. Stock to Add (V<sub>1</sub>)</div>
+            <div class="stat-val">${fmt(v1)} ${vUnit}</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">2. Water / Buffer to Add</div>
+            <div class="stat-val">${fmt(vDil)} ${vUnit}</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">3. Final Total Volume (V<sub>2</sub>)</div>
+            <div class="stat-val">${fmt(v2)} ${vUnit}</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">Dilution Factor</div>
+            <div class="stat-val">${c2 > 0 ? "1 / " + fmt(df, 2) : "Blank (0)"}</div>
+          </div>
+        </div>
+        <div class="step-line">
+          V<sub>1</sub> = (C<sub>2</sub> &times; V<sub>2</sub>) / C<sub>1</sub> = (${fmt(c2)} ${cUnit} &times; ${fmt(v2)} ${vUnit}) / (${fmt(c1)} ${cUnit}) = ${fmt(v1)} ${vUnit}<br/>
+          Water / Buffer Added = ${fmt(v2)} ${vUnit} &minus; ${fmt(v1)} ${vUnit} = ${fmt(vDil)} ${vUnit}
+        </div>
+        ${warnHtml}
+      `
+    };
+  }
+
+  function runSingleCalc() {
     const out = $("single-out");
     const c1 = parseFloat($("s-c1").value);
     const c2 = parseFloat($("s-c2").value);
@@ -2212,65 +3086,70 @@ No permission is granted to copy, modify, redistribute, or use commercially with
       return;
     }
 
+    const sig = `single|${c1}|${c2}|${v2}|${vUnit}`;
+    syncTracker(singleTracker, sig);
+
+    const predStr = $("s-pred-v1").value.trim();
+    if (predStr === "") {
+      out.className = "result-box warn";
+      out.innerHTML = `<strong>Give it a try first!</strong> Use <span class="mono">C<sub>1</sub>V<sub>1</sub> = C<sub>2</sub>V<sub>2</sub></span> to calculate your stock volume <strong>V<sub>1</sub></strong>, type it above, and click <strong>Check My V<sub>1</sub></strong>.`;
+      $("s-pred-v1").focus();
+      return;
+    }
+
+    const predV1 = parseFloat(predStr);
+    if (!Number.isFinite(predV1)) {
+      out.className = "result-box err";
+      out.innerHTML = "Enter a valid number for your predicted V<sub>1</sub>.";
+      return;
+    }
+
     const v1 = (c2 * v2) / c1;
     const vDil = v2 - v1;
-    const v1UL = vUnitRaw === "mL" ? v1 * 1000 : v1;
     const df = c2 > 0 ? c1 / c2 : Infinity;
+    const tol = Math.max(Math.abs(v1) * 0.015, 1e-4);
 
-    let predHtml = "";
-    let boxClass = "result-box ok";
-    const predStr = $("s-pred-v1").value.trim();
-
-    if (predStr !== "") {
-      const predV1 = parseFloat(predStr);
-      const sig = `single|${c1}|${c2}|${v2}|${vUnit}`;
-      const tol = Math.max(Math.abs(v1) * 0.015, 1e-4);
-      if (Number.isFinite(predV1) && Math.abs(predV1 - v1) <= tol) {
-        if (allowUpdate) updateGauge("1C", sig, true);
-        predHtml = `<div style="margin-bottom:0.55rem;"><strong>Correct!</strong> Stock volume V<sub>1</sub> is <span class="mono">${fmt(v1)} ${vUnit}</span>.</div>`;
-      } else {
-        boxClass = "result-box warn";
-        if (allowUpdate) updateGauge("1C", sig, false);
-        predHtml = `<div style="margin-bottom:0.55rem;"><strong>Check Your Setup:</strong> You entered <span class="mono">${predStr} ${vUnit}</span>, expected <span class="mono">${fmt(v1)} ${vUnit}</span>.</div>`;
-      }
+    if (Math.abs(predV1 - v1) <= tol) {
+      singleTracker.unlocked = true;
+      updateGauge("1D", sig, true);
+      const sol = renderSingleSolutionHtml(c1, c2, v1, vDil, v2, cUnit, vUnit, vUnitRaw, df);
+      out.className = sol.extraWarn ? "result-box warn" : "result-box ok";
+      out.innerHTML = `<div style="margin-bottom:0.5rem;"><strong>Correct!</strong> Stock volume V<sub>1</sub> is <span class="mono">${fmt(v1)} ${vUnit}</span>.</div>${sol.html}`;
+      return;
     }
 
-    let warnHtml = "";
-    if (c2 > 0 && v1UL < 0.5) {
-      boxClass = "result-box warn";
-      warnHtml = `<div style="margin-top:0.45rem;"><strong>Volume Too Small:</strong> ${fmt(v1UL)} µL is too tiny to measure in one step. Switch to <strong>Serial Dilution Table</strong> to dilute in steps.</div>`;
-    } else if (c2 > 0 && vUnitRaw === "mL" && v1 < 0.5) {
-      boxClass = "result-box warn";
-      warnHtml = `<div style="margin-top:0.45rem;"><strong>Small Volume Note:</strong> ${fmt(v1)} mL (${fmt(v1UL)} µL) is below 0.5 mL—too small for a 3 mL plastic transfer pipette or graduated cylinder. Either make a larger final volume (V<sub>2</sub>), use a <strong>Serial Dilution</strong>, or use a micropipette.</div>`;
+    // Wrong answer — push in right direction first, reveal after 2 wrong tries
+    updateGauge("1D", sig, false);
+    const attempt = recordWrongAttempt(singleTracker, String(predV1));
+
+    let hint = "";
+    if (vDil > 0 && Math.abs(predV1 - vDil) <= Math.max(vDil * 0.02, 1e-4) && Math.abs(vDil - v1) > 1e-4) {
+      hint = `It looks like you entered the <strong>water/buffer volume</strong> instead of the <strong>stock volume V<sub>1</sub></strong>. Solve directly for stock: <span class="mono">V<sub>1</sub> = (C<sub>2</sub> &times; V<sub>2</sub>) &divide; C<sub>1</sub></span>.`;
+    } else if (predV1 > v2) {
+      hint = `Your stock volume (<span class="mono">${fmt(predV1)} ${vUnit}</span>) is larger than the final total volume (<span class="mono">${fmt(v2)} ${vUnit}</span>). Make sure you divide by the higher starting concentration C<sub>1</sub>.`;
+    } else if (predV1 > v1) {
+      hint = `Your estimate is <strong>too high</strong>. Check your setup: <span class="mono">V<sub>1</sub> = (C<sub>2</sub> &times; V<sub>2</sub>) &divide; C<sub>1</sub></span>.`;
+    } else {
+      hint = `Your estimate is <strong>too low</strong>. Check your setup: <span class="mono">V<sub>1</sub> = (C<sub>2</sub> &times; V<sub>2</sub>) &divide; C<sub>1</sub></span>.`;
     }
 
-    out.className = boxClass;
-    out.innerHTML = `
-      ${predHtml}
-      <div class="stat-grid">
-        <div class="stat-tile">
-          <div class="stat-label">1. Stock to Add (V<sub>1</sub>)</div>
-          <div class="stat-val">${fmt(v1)} ${vUnit}</div>
-        </div>
-        <div class="stat-tile">
-          <div class="stat-label">2. Water / Buffer to Add</div>
-          <div class="stat-val">${fmt(vDil)} ${vUnit}</div>
-        </div>
-        <div class="stat-tile">
-          <div class="stat-label">3. Final Total Volume (V<sub>2</sub>)</div>
-          <div class="stat-val">${fmt(v2)} ${vUnit}</div>
-        </div>
-        <div class="stat-tile">
-          <div class="stat-label">Dilution Factor</div>
-          <div class="stat-val">${c2 > 0 ? "1 / " + fmt(df, 2) : "Blank (0)"}</div>
-        </div>
-      </div>
-      <div class="step-line">
-        V<sub>1</sub> = (C<sub>2</sub> &times; V<sub>2</sub>) / C<sub>1</sub> = (${fmt(c2)} ${cUnit} &times; ${fmt(v2)} ${vUnit}) / (${fmt(c1)} ${cUnit}) = ${fmt(v1)} ${vUnit}<br/>
-        Water / Buffer Added = ${fmt(v2)} ${vUnit} &minus; ${fmt(v1)} ${vUnit} = ${fmt(vDil)} ${vUnit}
-      </div>
-      ${warnHtml}
-    `;
+    if (attempt.repeated) {
+      out.className = "result-box warn";
+      out.innerHTML = `<strong>Try a different number:</strong> You already entered <span class="mono">${fmt(predV1)} ${vUnit}</span>.<div style="margin-top:0.35rem;"><strong>Hint:</strong> ${hint}</div>`;
+      return;
+    }
+
+    if (!attempt.reveal) {
+      out.className = "result-box warn";
+      out.innerHTML = `
+        <div><strong>Not quite (Try ${attempt.count} of ${MAX_TRIES_BEFORE_REVEAL}):</strong> <span class="mono">${fmt(predV1)} ${vUnit}</span> is not right yet — recalculate and try again.</div>
+        <div style="margin-top:0.35rem;"><strong>Hint:</strong> ${hint}</div>
+      `;
+    } else {
+      const sol = renderSingleSolutionHtml(c1, c2, v1, vDil, v2, cUnit, vUnit, vUnitRaw, df);
+      out.className = "result-box warn";
+      out.innerHTML = `<div style="margin-bottom:0.5rem;"><strong>Worked Solution (after ${MAX_TRIES_BEFORE_REVEAL} tries):</strong> You entered <span class="mono">${fmt(predV1)} ${vUnit}</span>. Here is the full recipe and math:</div>${sol.html}`;
+    }
   }
 
   const SINGLE_PRACTICE = [
@@ -2291,63 +3170,35 @@ No permission is granted to copy, modify, redistribute, or use commercially with
     $("s-cunit").value = p.cunit;
     $("s-vunit").value = p.vunit;
     $("s-pred-v1").value = "";
+    singleTracker.sig = null;
+    showSinglePrompt();
     $("s-pred-v1").focus();
-    $("single-out").className = "result-box";
-    $("single-out").innerHTML = `<strong>Practice Ready:</strong> Dilute <span class="mono">${p.c1} ${p.cunit.replace("u","µ")}</span> down to <span class="mono">${p.c2} ${p.cunit.replace("u","µ")}</span> in a total volume of <span class="mono">${p.v2} ${p.vunit.replace("u","µ")}</span>. Type your answer for V<sub>1</sub> above and click <strong>Calculate / Check V<sub>1</sub></strong>.`;
   });
 
-  $("btn-single-calc").addEventListener("click", () => runSingleCalc(true));
+  $("btn-single-calc").addEventListener("click", runSingleCalc);
+  ["s-c1", "s-c2", "s-v2", "s-cunit", "s-vunit"].forEach((id) => {
+    $(id).addEventListener("change", () => {
+      $("s-pred-v1").value = "";
+      singleTracker.sig = null;
+      showSinglePrompt();
+    });
+  });
 
   let lastSerialRows = [];
 
-  function runSerialCalc(allowUpdate = true) {
-    const c0 = parseFloat($("ser-c0").value);
-    const vTrans = parseFloat($("ser-vtrans").value);
-    const vDil = parseFloat($("ser-vdil").value);
-    const tubes = parseInt($("ser-tubes").value, 10);
-    const cUnit = $("ser-cunit").value.replace("u", "µ");
-    const vUnit = $("ser-vunit").value.replace("u", "µ");
+  function buildSerialTableUI(c0, vTrans, vDil, tubes, cUnit, vUnit) {
     const sumBox = $("serial-summary");
     const wrap = $("serial-table-wrap");
-    const predBox = $("serial-pred-out");
-
-    if (!Number.isFinite(c0) || c0 <= 0 || !Number.isFinite(vTrans) || vTrans <= 0 || !Number.isFinite(vDil) || vDil <= 0 || !Number.isFinite(tubes) || tubes < 2 || tubes > 8) {
-      sumBox.innerHTML = "Enter positive values for starting concentration, sample volume, water/buffer volume, and 2–8 tubes.";
-      wrap.innerHTML = "";
-      predBox.classList.add("hidden");
-      lastSerialRows = [];
-      return;
-    }
-
     const vTotal = vTrans + vDil;
     const stepFold = vTotal / vTrans;
     const ratioDil = vDil / vTrans;
-    const tube2Conc = c0 / Math.pow(stepFold, 2);
-
-    const predStr = $("ser-pred-t2").value.trim();
-    if (predStr !== "") {
-      predBox.classList.remove("hidden");
-      const predT2 = parseFloat(predStr);
-      const sig = `serial|${c0}|${vTrans}|${vDil}`;
-      const tol = Math.max(Math.abs(tube2Conc) * 0.015, 1e-6);
-      if (Number.isFinite(predT2) && Math.abs(predT2 - tube2Conc) <= tol) {
-        if (allowUpdate) updateGauge("1C", sig, true);
-        predBox.className = "result-box ok";
-        predBox.innerHTML = `<strong>Correct!</strong> Tube 2 concentration is <span class="mono">${fmt(tube2Conc)} ${cUnit}</span>.`;
-      } else {
-        if (allowUpdate) updateGauge("1C", sig, false);
-        predBox.className = "result-box warn";
-        predBox.innerHTML = `<strong>Check the Step Factor:</strong> You entered <span class="mono">${predStr} ${cUnit}</span> for Tube 2, expected <span class="mono">${fmt(tube2Conc)} ${cUnit}</span> (each step dilutes by 1/${fmt(stepFold, 2)}, so Tube 2 = C<sub>0</sub> &divide; ${fmt(stepFold * stepFold, 2)}).`;
-      }
-    } else {
-      predBox.classList.add("hidden");
-    }
 
     let trapNote = `<strong>Mix Check:</strong> Adding <strong>${fmt(vTrans)} ${vUnit}</strong> sample + <strong>${fmt(vDil)} ${vUnit}</strong> water/buffer gives <strong>${fmt(vTotal)} ${vUnit}</strong> total volume &rarr; a <strong>1:${fmt(ratioDil, 2)}</strong> sample-to-water ratio and a <strong>1/${fmt(stepFold, 2)}</strong> dilution each step.`;
     if (Math.abs(vDil / vTrans - 10) < 1e-6) {
       trapNote += `<br/><strong>Watch Out (1/11 Dilution):</strong> Mixing 1 part sample + 10 parts water makes <strong>11</strong> total parts (a <strong>1/11</strong> dilution), <em>not</em> 1/10. For a true <strong>1/10</strong> dilution, use 1 part sample + <strong>9 parts</strong> water.`;
     }
     sumBox.innerHTML = trapNote;
+    sumBox.classList.remove("hidden");
 
     lastSerialRows = [];
     let html = `
@@ -2405,6 +3256,96 @@ No permission is granted to copy, modify, redistribute, or use commercially with
     wrap.innerHTML = html;
   }
 
+  function runSerialCalc() {
+    const c0 = parseFloat($("ser-c0").value);
+    const vTrans = parseFloat($("ser-vtrans").value);
+    const vDil = parseFloat($("ser-vdil").value);
+    const tubes = parseInt($("ser-tubes").value, 10);
+    const cUnit = $("ser-cunit").value.replace("u", "µ");
+    const vUnit = $("ser-vunit").value.replace("u", "µ");
+    const predBox = $("serial-pred-out");
+
+    predBox.classList.remove("hidden");
+
+    if (!Number.isFinite(c0) || c0 <= 0 || !Number.isFinite(vTrans) || vTrans <= 0 || !Number.isFinite(vDil) || vDil <= 0 || !Number.isFinite(tubes) || tubes < 2 || tubes > 8) {
+      predBox.className = "result-box err";
+      predBox.innerHTML = "Enter positive values for starting concentration, sample volume, water/buffer volume, and 2–8 tubes.";
+      $("serial-summary").classList.add("hidden");
+      $("serial-table-wrap").innerHTML = "";
+      lastSerialRows = [];
+      return;
+    }
+
+    const sig = `serial|${c0}|${vTrans}|${vDil}|${tubes}`;
+    syncTracker(serialTracker, sig);
+
+    const predStr = $("ser-pred-t2").value.trim();
+    if (predStr === "") {
+      predBox.className = "result-box warn";
+      predBox.innerHTML = `<strong>Give it a try first!</strong> Calculate the concentration in <strong>Tube 2</strong> (after two serial steps), type it above, and click <strong>Check Tube 2 &amp; Build Table</strong>.`;
+      $("ser-pred-t2").focus();
+      return;
+    }
+
+    const predT2 = parseFloat(predStr);
+    if (!Number.isFinite(predT2)) {
+      predBox.className = "result-box err";
+      predBox.innerHTML = "Enter a valid number for Tube 2 concentration.";
+      return;
+    }
+
+    const vTotal = vTrans + vDil;
+    const stepFold = vTotal / vTrans;
+    const tube1Conc = c0 / stepFold;
+    const tube2Conc = c0 / Math.pow(stepFold, 2);
+    const tol = Math.max(Math.abs(tube2Conc) * 0.015, 1e-6);
+
+    if (Math.abs(predT2 - tube2Conc) <= tol) {
+      serialTracker.unlocked = true;
+      updateGauge("1D", sig, true);
+      predBox.className = "result-box ok";
+      predBox.innerHTML = `<strong>Correct!</strong> Tube 2 concentration is <span class="mono">${fmt(tube2Conc)} ${cUnit}</span>. Full serial dilution table unlocked below.`;
+      buildSerialTableUI(c0, vTrans, vDil, tubes, cUnit, vUnit);
+      return;
+    }
+
+    // Wrong answer — hint on Try 1, reveal table after Try 2
+    updateGauge("1D", sig, false);
+    const attempt = recordWrongAttempt(serialTracker, String(predT2));
+
+    let hint = "";
+    if (Math.abs(predT2 - tube1Conc) <= Math.max(tube1Conc * 0.02, 1e-6)) {
+      hint = `That looks like <strong>Tube 1's</strong> concentration! Tube 2 is diluted a <em>second</em> time by the same step factor.`;
+    } else if (Math.abs(vDil / vTrans - 10) < 1e-6 && Math.abs(predT2 - (c0 / 100)) <= Math.max((c0 / 100) * 0.03, 1e-6)) {
+      hint = `Watch the total volume! Mixing 1 part sample + 10 parts water makes <strong>11 total parts</strong> per tube, not 10.`;
+    } else if (predT2 > tube2Conc) {
+      hint = `Your value is <strong>too high</strong>. First find one step's dilution = sample &divide; (sample + water/buffer), then apply that dilution <strong>twice</strong> to get Tube 2.`;
+    } else {
+      hint = `Your value is <strong>too low</strong>. Remember each step divides by <strong>(sample + water/buffer) &divide; sample</strong>, applied twice for Tube 2.`;
+    }
+
+    if (attempt.repeated) {
+      predBox.className = "result-box warn";
+      predBox.innerHTML = `<strong>Try a different number:</strong> You already entered <span class="mono">${fmt(predT2)} ${cUnit}</span>.<div style="margin-top:0.35rem;"><strong>Hint:</strong> ${hint}</div>`;
+      return;
+    }
+
+    if (!attempt.reveal) {
+      predBox.className = "result-box warn";
+      predBox.innerHTML = `
+        <div><strong>Not quite (Try ${attempt.count} of ${MAX_TRIES_BEFORE_REVEAL}):</strong> <span class="mono">${fmt(predT2)} ${cUnit}</span> is not right for Tube 2 — adjust your answer and try again.</div>
+        <div style="margin-top:0.35rem;"><strong>Hint:</strong> ${hint}</div>
+      `;
+      $("serial-summary").classList.add("hidden");
+      $("serial-table-wrap").innerHTML = "";
+      lastSerialRows = [];
+    } else {
+      predBox.className = "result-box warn";
+      predBox.innerHTML = `<strong>Worked Solution (after ${MAX_TRIES_BEFORE_REVEAL} tries):</strong> Each step divides by <span class="mono">${fmt(stepFold, 2)}</span>, so Tube 2 = <span class="mono">${fmt(c0)} &divide; ${fmt(stepFold * stepFold, 2)} = ${fmt(tube2Conc)} ${cUnit}</span>. Full table unlocked below.`;
+      buildSerialTableUI(c0, vTrans, vDil, tubes, cUnit, vUnit);
+    }
+  }
+
   const SERIAL_PRACTICE = [
     { c0: 100, vTrans: 1,   vDil: 9,   tubes: 4, cunit: "mg/mL", vunit: "mL" },
     { c0: 8,   vTrans: 5,   vDil: 5,   tubes: 4, cunit: "%",     vunit: "mL" },
@@ -2423,18 +3364,21 @@ No permission is granted to copy, modify, redistribute, or use commercially with
     $("ser-cunit").value = p.cunit;
     $("ser-vunit").value = p.vunit;
     $("ser-pred-t2").value = "";
+    serialTracker.sig = null;
+    showSerialPrompt();
     $("ser-pred-t2").focus();
-    $("serial-pred-out").className = "result-box";
-    $("serial-pred-out").classList.remove("hidden");
-    $("serial-pred-out").innerHTML = `<strong>Practice Ready:</strong> Start with <span class="mono">${p.c0} ${p.cunit.replace("u","µ")}</span>, transfer <span class="mono">${p.vTrans} ${p.vunit.replace("u","µ")}</span> into <span class="mono">${p.vDil} ${p.vunit.replace("u","µ")}</span> water/buffer per tube. Type your answer for <strong>Tube 2 concentration</strong> above and click <strong>Build Table / Check Answer</strong>.`;
-    $("serial-summary").innerHTML = "Enter your Tube 2 answer and click Build Table to see the full recipe.";
-    $("serial-table-wrap").innerHTML = "";
   });
 
-  $("btn-serial-calc").addEventListener("click", () => runSerialCalc(true));
+  $("btn-serial-calc").addEventListener("click", runSerialCalc);
+  ["ser-c0", "ser-cunit", "ser-vtrans", "ser-vdil", "ser-vunit", "ser-tubes"].forEach((id) => {
+    $(id).addEventListener("change", () => {
+      $("ser-pred-t2").value = "";
+      serialTracker.sig = null;
+      showSerialPrompt();
+    });
+  });
 
   function buildSerialExport(delim) {
-    if (lastSerialRows.length === 0) runSerialCalc(false);
     const cols = ["Tube", "Taken_From", "Sample_Added", "Water_Buffer", "Total_Volume", "Volume_Unit", "Step_Dilution", "Total_Dilution", "Concentration", "Conc_Unit"];
     const lines = [cols.join(delim)];
     lastSerialRows.forEach((r) => {
@@ -2445,17 +3389,25 @@ No permission is granted to copy, modify, redistribute, or use commercially with
   }
 
   $("btn-serial-copy").addEventListener("click", () => {
-    const tsv = buildSerialExport("\t");
-    if (lastSerialRows.length > 0) copyTextWithFeedback(tsv, "serial-copy-msg");
+    if (lastSerialRows.length === 0) {
+      $("serial-copy-msg").textContent = "Build the table first";
+      setTimeout(() => { $("serial-copy-msg").textContent = ""; }, 2200);
+      return;
+    }
+    copyTextWithFeedback(buildSerialExport("\t"), "serial-copy-msg");
   });
 
   $("btn-serial-csv").addEventListener("click", () => {
-    const csv = buildSerialExport(",");
-    if (lastSerialRows.length > 0) downloadFile(csv, "benchtiter_serial_dilution.csv", "text/csv;charset=utf-8;");
+    if (lastSerialRows.length === 0) {
+      $("serial-copy-msg").textContent = "Build the table first";
+      setTimeout(() => { $("serial-copy-msg").textContent = ""; }, 2200);
+      return;
+    }
+    downloadFile(buildSerialExport(","), "benchtiter_serial_dilution.csv", "text/csv;charset=utf-8;");
   });
 
   // ==========================================================
-  // TAB 2: MICROPIPETTES (ISOLATED)
+  // TAB 2: MICROPIPETTES (ISOLATED, 2-TRY SCAFFOLDING)
   // ==========================================================
   const MICROPIPETTES = {
     P10:   { name: "P10 Micropipette",   minUL: 0.5, maxUL: 10,   dialWeights: [10, 1, 0.1],    redIdx: [2], placeText: "Top = 10s µL | Middle = 1s µL | Bottom (RED) = 0.1 µL" },
@@ -2464,6 +3416,8 @@ No permission is granted to copy, modify, redistribute, or use commercially with
     P1000: { name: "P1000 Micropipette", minUL: 100, maxUL: 1000, dialWeights: [1000, 100, 10], redIdx: [0], placeText: "Top (RED) = 1,000s µL (mL) | Middle = 100s µL | Bottom = 10s µL" }
   };
 
+  const mpToolTracker = makeTracker();
+  const mpDialTracker = makeTracker();
   let dialRevealedSig = null;
 
   function initDialSelects() {
@@ -2484,12 +3438,28 @@ No permission is granted to copy, modify, redistribute, or use commercially with
   }
 
   function updateDialUI(instKey) {
+    const sec = $("dial-section");
+    if (!instKey || !MICROPIPETTES[instKey]) {
+      sec.classList.add("hidden");
+      return;
+    }
     const inst = MICROPIPETTES[instKey];
+    sec.classList.remove("hidden");
     $("dial-model-label").textContent = instKey;
     $("dial-place-info").innerHTML = `<strong>Dial Guide (${instKey}):</strong> ${inst.placeText}`;
     ["slot-d1", "slot-d2", "slot-d3"].forEach((slotId, idx) => {
       $(slotId).classList.toggle("red-digit", inst.redIdx.includes(idx));
     });
+  }
+
+  function showMpPrompt() {
+    const raw = $("mp-vol").value.trim() || "your volume";
+    const unitDisp = $("mp-unit").value.replace("u", "µ");
+    $("mp-out").className = "result-box";
+    $("mp-out").innerHTML = `<strong>Ready:</strong> Choose a micropipette model for <span class="mono">${escapeHtml(raw)} ${unitDisp}</span>, then click <strong>Check Micropipette</strong>.`;
+    $("dial-out").className = "result-box";
+    $("dial-out").innerHTML = "Set the 3 digits on the left to match your target volume, then click <strong>Check My Dial Setting</strong>.";
+    $("btn-dial-fill").classList.add("hidden");
   }
 
   function readDialUL(instKey) {
@@ -2504,15 +3474,25 @@ No permission is granted to copy, modify, redistribute, or use commercially with
   function runMpCheck() {
     const targetUL = getMpTargetUL();
     const instKey = $("mp-select").value;
-    const inst = MICROPIPETTES[instKey];
     const out = $("mp-out");
-    updateDialUI(instKey);
 
     if (!Number.isFinite(targetUL)) {
       out.className = "result-box err";
       out.innerHTML = "Enter a positive volume.";
       return;
     }
+    if (!instKey || !MICROPIPETTES[instKey]) {
+      out.className = "result-box warn";
+      out.innerHTML = "<strong>Pick a model first:</strong> Choose a micropipette from <strong>Micropipette Model</strong> above, then click <strong>Check Micropipette</strong>.";
+      $("mp-select").focus();
+      return;
+    }
+
+    const inst = MICROPIPETTES[instKey];
+    updateDialUI(instKey);
+
+    const sig = `${targetUL}`;
+    syncTracker(mpToolTracker, sig);
 
     const validAll = Object.entries(MICROPIPETTES)
       .filter(([, cfg]) => targetUL >= cfg.minUL && targetUL <= cfg.maxUL)
@@ -2524,29 +3504,45 @@ No permission is granted to copy, modify, redistribute, or use commercially with
       : `${fmt(targetUL)} µL`;
 
     if (inRange) {
+      mpToolTracker.unlocked = true;
       let note = "";
       if (validAll.length > 1) {
         note = `<div style="margin-top:0.35rem;"><strong>Other Micropipettes That Fit:</strong> ${validAll.join(" &bull; ")}. <em>Tip:</em> When two micropipettes both fit, the smaller-capacity model is usually more accurate.</div>`;
       }
       out.className = "result-box ok";
-      out.innerHTML = `<strong>Good Match!</strong> <span class="mono">${targetDisp}</span> fits inside the <strong>${inst.name}</strong> range.${note}`;
-    } else {
-      const reason = targetUL < inst.minUL
-        ? `below this pipette's minimum (${inst.minUL} µL), so accuracy drops sharply.`
-        : `above this pipette's maximum (${inst.maxUL} µL) — never twist a micropipette dial past its top limit.`;
-      const alt = validAll.length > 0
-        ? `Micropipette(s) that fit ${targetDisp}: <strong>${validAll.join(", ")}</strong>.`
-        : `Volumes above 1,000 µL (1 mL) are better measured with a <strong>3 mL Transfer Pipette or Graduated Cylinder (Tab 1B)</strong>.`;
-      out.className = "result-box err";
-      out.innerHTML = `<strong>Out of Range:</strong> <span class="mono">${targetDisp}</span> is ${reason}<div style="margin-top:0.35rem;">${alt}</div>`;
+      out.innerHTML = `<strong>Good Match!</strong> <span class="mono">${targetDisp}</span> fits inside the <strong>${inst.name}</strong> range. Now set the 3-digit dial below.${note}`;
+      return;
     }
 
-    $("dial-out").className = "result-box";
-    $("dial-out").innerHTML = "Set the 3 digits on the left to match your target volume, then click <strong>Check My Dial Setting</strong>.";
+    const attempt = recordWrongAttempt(mpToolTracker, instKey);
+    const hint = targetUL < inst.minUL
+      ? `<span class="mono">${targetDisp}</span> is below the ${instKey}'s minimum — try a smaller-capacity micropipette.`
+      : `<span class="mono">${targetDisp}</span> is above the ${instKey}'s maximum — never twist a dial past its top limit. Try a larger-capacity micropipette${targetUL > 1000 ? " or switch to Tab 1C for mL labware" : ""}.`;
+
+    if (attempt.repeated) {
+      out.className = "result-box warn";
+      out.innerHTML = `<strong>Try a different model:</strong> You already checked <strong>${instKey}</strong>.<div style="margin-top:0.3rem;"><strong>Hint:</strong> ${hint}</div>`;
+      return;
+    }
+
+    if (!attempt.reveal) {
+      out.className = "result-box warn";
+      out.innerHTML = `
+        <div><strong>Out of Range (Try ${attempt.count} of ${MAX_TRIES_BEFORE_REVEAL}):</strong> Pick another model and check again.</div>
+        <div style="margin-top:0.35rem;"><strong>Hint:</strong> ${hint}</div>
+      `;
+    } else {
+      const alt = validAll.length > 0
+        ? `Micropipette(s) that fit ${targetDisp}: <strong>${validAll.join(", ")}</strong>.`
+        : `Volumes above 1,000 µL (1 mL) are better measured with a <strong>3 mL Transfer Pipette or Graduated Cylinder (Tab 1C)</strong>.`;
+      out.className = "result-box err";
+      out.innerHTML = `<div><strong>Out of Range (after ${MAX_TRIES_BEFORE_REVEAL} tries):</strong> ${hint}</div><div style="margin-top:0.35rem;">${alt}</div>`;
+    }
   }
 
   function runDialCheck(allowUpdate = true) {
     const instKey = $("mp-select").value;
+    if (!instKey || !MICROPIPETTES[instKey]) return;
     const inst = MICROPIPETTES[instKey];
     const targetUL = getMpTargetUL();
     const dialUL = readDialUL(instKey);
@@ -2559,35 +3555,65 @@ No permission is granted to copy, modify, redistribute, or use commercially with
       return;
     }
 
-    const sig = `${instKey}|${targetUL}`;
-
-    if (dialUL < inst.minUL || dialUL > inst.maxUL) {
-      if (allowUpdate) updateGauge("2", sig, false);
+    if (targetUL < inst.minUL || targetUL > inst.maxUL) {
       out.className = "result-box err";
-      out.innerHTML = `Dial <span class="mono">[${dStr}]</span> reads <strong>${fmt(dialUL)} µL</strong>, which is outside ${instKey}'s safe range (${inst.minUL}–${inst.maxUL} µL).`;
+      out.innerHTML = `Target volume (${fmt(targetUL)} µL) does not fit on a ${instKey}. Pick a matching micropipette above first.`;
       return;
     }
 
+    const sig = `${instKey}|${targetUL}`;
+    syncTracker(mpDialTracker, sig);
+
     const tol = inst.dialWeights[2] * 0.51;
-    if (Math.abs(dialUL - targetUL) <= tol) {
+    if (Math.abs(dialUL - targetUL) <= tol && dialUL >= inst.minUL && dialUL <= inst.maxUL) {
+      mpDialTracker.unlocked = true;
       out.className = "result-box ok";
       if (allowUpdate && dialRevealedSig !== sig) {
         updateGauge("2", sig, true);
       }
       out.innerHTML = `<strong>Dial Verified!</strong> On a ${instKey}, <span class="mono">[${dStr}]</span> measures <strong>${fmt(dialUL)} µL</strong> (${fmt(dialUL / 1000)} mL).`;
+      return;
+    }
+
+    if (allowUpdate) updateGauge("2", sig, false);
+    const attempt = recordWrongAttempt(mpDialTracker, dStr);
+
+    let hint = "";
+    if (dialUL === 0) {
+      hint = "Dial is still at 0-0-0. Check the place value of each digit in the Dial Guide above.";
+    } else if (Math.abs(dialUL / targetUL - 10) < 0.05 || Math.abs(targetUL / dialUL - 10) < 0.05) {
+      hint = "You are off by <strong>10&times;</strong> — check the red digit's place value in the Dial Guide.";
+    } else if (dialUL < targetUL) {
+      hint = "Your dial setting is <strong>too low</strong> for the target volume. Check each digit's place value above.";
     } else {
-      if (allowUpdate) updateGauge("2", sig, false);
-      let hint = "";
-      if (Math.abs(dialUL / targetUL - 10) < 0.05 || Math.abs(targetUL / dialUL - 10) < 0.05) {
-        hint = " Check the red digit position — you are off by <strong>10&times;</strong>.";
-      }
+      hint = "Your dial setting is <strong>too high</strong> for the target volume. Check each digit's place value above.";
+    }
+
+    if (attempt.repeated) {
       out.className = "result-box warn";
-      out.innerHTML = `<strong>Not quite:</strong> On a ${instKey}, <span class="mono">[${dStr}]</span> reads <strong>${fmt(dialUL)} µL</strong> (target is ${fmt(targetUL)} µL).${hint}`;
+      out.innerHTML = `<strong>Adjust at least one digit:</strong> You already checked <span class="mono">[${dStr}]</span>.<div style="margin-top:0.3rem;"><strong>Hint:</strong> ${hint}</div>`;
+      return;
+    }
+
+    if (!attempt.reveal) {
+      out.className = "result-box warn";
+      out.innerHTML = `
+        <div><strong>Not quite (Try ${attempt.count} of ${MAX_TRIES_BEFORE_REVEAL}):</strong> <span class="mono">[${dStr}]</span> does not match your target yet.</div>
+        <div style="margin-top:0.35rem;"><strong>Hint:</strong> ${hint}</div>
+      `;
+    } else {
+      $("btn-dial-fill").classList.remove("hidden");
+      out.className = "result-box warn";
+      out.innerHTML = `
+        <div><strong>Hint (after ${MAX_TRIES_BEFORE_REVEAL} tries):</strong> On a ${instKey}, <span class="mono">[${dStr}]</span> currently reads <strong>${fmt(dialUL)} µL</strong> (target is <strong>${fmt(targetUL)} µL</strong>). ${hint}</div>
+        <div style="margin-top:0.35rem;">Adjust your digits again, or click <strong>Show Correct Dial</strong> to see the exact setting.</div>
+      `;
     }
   }
 
   function fillTargetDial() {
     const instKey = $("mp-select").value;
+    if (!instKey || !MICROPIPETTES[instKey]) return;
     const inst = MICROPIPETTES[instKey];
     const targetUL = getMpTargetUL();
     if (!Number.isFinite(targetUL) || targetUL < inst.minUL || targetUL > inst.maxUL) {
@@ -2605,14 +3631,14 @@ No permission is granted to copy, modify, redistribute, or use commercially with
   }
 
   const DIAL_PRACTICE = [
-    { vol: 7.5,  unit: "uL", inst: "P10" },
-    { vol: 14.5, unit: "uL", inst: "P20" },
-    { vol: 85,   unit: "uL", inst: "P200" },
-    { vol: 0.75, unit: "mL", inst: "P1000" },
-    { vol: 175,  unit: "uL", inst: "P200" },
-    { vol: 420,  unit: "uL", inst: "P1000" },
-    { vol: 3.5,  unit: "uL", inst: "P20" },
-    { vol: 0.25, unit: "mL", inst: "P1000" }
+    { vol: 7.5,  unit: "uL" },
+    { vol: 14.5, unit: "uL" },
+    { vol: 85,   unit: "uL" },
+    { vol: 0.75, unit: "mL" },
+    { vol: 175,  unit: "uL" },
+    { vol: 420,  unit: "uL" },
+    { vol: 3.5,  unit: "uL" },
+    { vol: 0.25, unit: "mL" }
   ];
   let dialPracIdx = 0;
 
@@ -2620,30 +3646,69 @@ No permission is granted to copy, modify, redistribute, or use commercially with
     const p = DIAL_PRACTICE[dialPracIdx % DIAL_PRACTICE.length];
     dialPracIdx++;
     dialRevealedSig = null;
+    mpToolTracker.sig = null;
+    mpDialTracker.sig = null;
     $("mp-vol").value = String(p.vol);
     $("mp-unit").value = p.unit;
-    $("mp-select").value = p.inst;
+    $("mp-select").value = "";
     $("dial-d1").value = "0";
     $("dial-d2").value = "0";
     $("dial-d3").value = "0";
-    runMpCheck();
+    updateDialUI("");
+    showMpPrompt();
+    $("mp-select").focus();
   });
 
   $("btn-mp-check").addEventListener("click", runMpCheck);
-  $("mp-select").addEventListener("change", runMpCheck);
+  $("mp-select").addEventListener("change", () => {
+    const k = $("mp-select").value;
+    mpDialTracker.sig = null;
+    dialRevealedSig = null;
+    $("dial-d1").value = "0";
+    $("dial-d2").value = "0";
+    $("dial-d3").value = "0";
+    $("btn-dial-fill").classList.add("hidden");
+    updateDialUI(k);
+    if (k) {
+      $("dial-out").className = "result-box";
+      $("dial-out").innerHTML = "Set the 3 digits on the left to match your target volume, then click <strong>Check My Dial Setting</strong>.";
+    }
+  });
+  ["mp-vol", "mp-unit"].forEach((id) => {
+    $(id).addEventListener("change", () => {
+      mpToolTracker.sig = null;
+      mpDialTracker.sig = null;
+      dialRevealedSig = null;
+      showMpPrompt();
+    });
+  });
   $("btn-dial-check").addEventListener("click", () => runDialCheck(true));
   $("btn-dial-fill").addEventListener("click", fillTargetDial);
 
   // ==========================================================
-  // TAB 3: WATER-MASS CHECK + MULTI-VESSEL COMPARISON TABLE
+  // TAB 3: WATER-MASS CHECK + MULTI-VESSEL COMPARISON (2-TRY SCAFFOLDING)
   // ==========================================================
   let massComparisonRows = [];
   let lastMassEvaluation = null;
+  const massTracker = makeTracker();
+
+  function showMassPrompt() {
+    lastMassEvaluation = null;
+    $("mass-out").className = "result-box";
+    $("mass-out").innerHTML = `<strong>Ready:</strong> Look at your target volume and scale readings above, select your prediction in <strong>Your Prediction</strong>, and click <strong>Check Measurements</strong>.`;
+  }
 
   $("mass-vessel").addEventListener("change", () => {
     const isCustom = $("mass-vessel").value === "CUSTOM";
     $("mass-custom-wrap").classList.toggle("hidden", !isCustom);
     if (isCustom) $("mass-vessel-custom").focus();
+  });
+
+  ["mass-vol", "mass-vunit", "mass-munit", "mass-density", "mass-tol", "mass-reps"].forEach((id) => {
+    $(id).addEventListener("change", () => {
+      massTracker.sig = null;
+      showMassPrompt();
+    });
   });
 
   function getSelectedVesselName() {
@@ -2654,7 +3719,7 @@ No permission is granted to copy, modify, redistribute, or use commercially with
     return $("mass-vessel").value;
   }
 
-  function runMassCalc(allowUpdate = true) {
+  function runMassCalc() {
     const out = $("mass-out");
     const vRaw = $("mass-vol").value.trim();
     const dRaw = $("mass-density").value.trim();
@@ -2702,6 +3767,9 @@ No permission is granted to copy, modify, redistribute, or use commercially with
       return null;
     }
 
+    const sig = `${vol}|${vUnitRaw}|${mUnit}|${tolPct}|${vals.join(",")}`;
+    syncTracker(massTracker, sig);
+
     const mean = vals.reduce((a, b) => a + b, 0) / n;
     const pctErr = ((mean - predInUnit) / predInUnit) * 100;
 
@@ -2710,6 +3778,8 @@ No permission is granted to copy, modify, redistribute, or use commercially with
     let sd = null;
     let cv = null;
     let actualCode = null;
+    let accurate = Math.abs(pctErr) <= tolPct;
+    let precise = false;
 
     if (n >= 2) {
       const ss = vals.reduce((acc, x) => acc + Math.pow(x - mean, 2), 0);
@@ -2717,6 +3787,58 @@ No permission is granted to copy, modify, redistribute, or use commercially with
       cv = mean !== 0 ? (sd / Math.abs(mean)) * 100 : null;
       sdText = `${fmt(sd, 4)} ${mUnit}`;
       cvText = cv !== null ? `${fmt(cv, 2)}%` : "Undefined (mean = 0)";
+      precise = cv !== null && cv <= tolPct;
+      if (accurate && precise) actualCode = "HH";
+      else if (!accurate && precise) actualCode = "LH";
+      else if (accurate && !precise) actualCode = "HL";
+      else actualCode = "LL";
+    }
+
+    const userPred = $("mass-pred").value;
+
+    // Require prediction before revealing calculations when n >= 2 (unless already unlocked)
+    if (n >= 2 && !massTracker.unlocked) {
+      if (!userPred) {
+        out.className = "result-box warn";
+        out.innerHTML = `<strong>Make a prediction first!</strong> Eyeball your scale readings against the target volume (1 mL water &approx; 1 g), choose an option in <strong>Your Prediction</strong> above, then click <strong>Check Measurements</strong>.`;
+        $("mass-pred").focus();
+        return null;
+      }
+
+      if (userPred !== actualCode) {
+        updateGauge("3", sig, false);
+        const attempt = recordWrongAttempt(massTracker, userPred);
+
+        const predAcc = userPred[0] === "H";
+        const predPrec = userPred[1] === "H";
+        let hint = "";
+        if (predAcc !== accurate && predPrec === precise) {
+          hint = `You got <strong>consistency (precision)</strong> right, but take another look at <strong>accuracy</strong>: compare your scale readings to the expected water mass (1 mL &approx; 1 g). Are they within &plusmn;${fmt(tolPct, 2)}% of target?`;
+        } else if (predAcc === accurate && predPrec !== precise) {
+          hint = `You got <strong>accuracy</strong> right, but look closely at <strong>consistency (precision)</strong>: how tightly clustered are your individual trial readings compared to each other?`;
+        } else {
+          hint = `Check two things separately: (1) <strong>Accuracy</strong> — are the readings centered near expected water mass (1 mL &approx; 1 g)? (2) <strong>Consistency</strong> — are the trials close to one another or widely spread out?`;
+        }
+
+        if (attempt.repeated) {
+          out.className = "result-box warn";
+          out.innerHTML = `<strong>Try a different prediction:</strong> You already tried that option.<div style="margin-top:0.35rem;"><strong>Hint:</strong> ${hint}</div>`;
+          return null;
+        }
+
+        if (!attempt.reveal) {
+          out.className = "result-box warn";
+          out.innerHTML = `
+            <div><strong>Not quite (Try ${attempt.count} of ${MAX_TRIES_BEFORE_REVEAL}):</strong> Re-check your readings and choose another prediction above.</div>
+            <div style="margin-top:0.35rem;"><strong>Hint:</strong> ${hint}</div>
+          `;
+          return null;
+        }
+        // Else: 2 wrong tries reached -> fall through to full worked display
+      } else {
+        massTracker.unlocked = true;
+        updateGauge("3", sig, true);
+      }
     }
 
     let diagTitle = "";
@@ -2730,46 +3852,34 @@ No permission is granted to copy, modify, redistribute, or use commercially with
       diagTitle = "Single Trial Only (n = 1)";
       diagShort = "Single trial";
       diagBody = `You can compare this reading to the expected water mass (${pctErr >= 0 ? "+" : ""}${fmt(pctErr, 2)}% vs. ±${tolDisp}%), but checking consistency (SD and %CV) takes at least 2–3 repeated trials.`;
+    } else if (actualCode === "HH") {
+      boxClass = "result-box ok";
+      diagTitle = "On Target & Consistent (High Accuracy, High Precision)";
+      diagShort = "Accurate & Consistent";
+      diagBody = `Your average is within ±${tolDisp}% of expected water mass and your trials stay tightly grouped (CV ≤ ${tolDisp}%).`;
+    } else if (actualCode === "LH") {
+      boxClass = "result-box warn";
+      diagTitle = "Off Target, but Consistent (Low Accuracy, High Precision)";
+      diagShort = "Consistent, Off Target";
+      diagBody = `Your trials are repeatable (CV ≤ ${tolDisp}%), but the average is off by more than ±${tolDisp}%. Check how you read the line/meniscus, whether the scale was zeroed (tared), or whether the container markings are only rough estimates.`;
+    } else if (actualCode === "HL") {
+      boxClass = "result-box warn";
+      diagTitle = "On Average, but Scattered (High Accuracy, Low Precision)";
+      diagShort = "Accurate Avg, Scattered";
+      diagBody = `The average landed within ±${tolDisp}%, but individual trials vary widely (CV > ${tolDisp}%). Try using the exact same technique and eye-level meniscus check on every pour.`;
     } else {
-      const accurate = Math.abs(pctErr) <= tolPct;
-      const precise = cv !== null && cv <= tolPct;
-      if (accurate && precise) {
-        actualCode = "HH";
-        boxClass = "result-box ok";
-        diagTitle = "On Target & Consistent (High Accuracy, High Precision)";
-        diagShort = "Accurate & Consistent";
-        diagBody = `Your average is within ±${tolDisp}% of expected water mass and your trials stay tightly grouped (CV ≤ ${tolDisp}%).`;
-      } else if (!accurate && precise) {
-        actualCode = "LH";
-        boxClass = "result-box warn";
-        diagTitle = "Off Target, but Consistent (Low Accuracy, High Precision)";
-        diagShort = "Consistent, Off Target";
-        diagBody = `Your trials are repeatable (CV ≤ ${tolDisp}%), but the average is off by more than ±${tolDisp}%. Check how you read the line/meniscus, whether the scale was zeroed (tared), or whether the container markings are only rough estimates.`;
-      } else if (accurate && !precise) {
-        actualCode = "HL";
-        boxClass = "result-box warn";
-        diagTitle = "On Average, but Scattered (High Accuracy, Low Precision)";
-        diagShort = "Accurate Avg, Scattered";
-        diagBody = `The average landed within ±${tolDisp}%, but individual trials vary widely (CV > ${tolDisp}%). Try using the exact same technique and eye-level meniscus check on every pour.`;
-      } else {
-        actualCode = "LL";
-        boxClass = "result-box err";
-        diagTitle = "Off Target & Scattered (Low Accuracy, Low Precision)";
-        diagShort = "Off Target & Scattered";
-        diagBody = `Both the average error (> ±${tolDisp}%) and trial-to-trial spread (CV > ${tolDisp}%) are high. Re-zero the scale, verify the markings on your tool, and repeat slowly.`;
-      }
+      boxClass = "result-box err";
+      diagTitle = "Off Target & Scattered (Low Accuracy, Low Precision)";
+      diagShort = "Off Target & Scattered";
+      diagBody = `Both the average error (> ±${tolDisp}%) and trial-to-trial spread (CV > ${tolDisp}%) are high. Re-zero the scale, verify the markings on your tool, and repeat slowly.`;
     }
 
     let predBanner = "";
-    const userPred = $("mass-pred").value;
     if (userPred && actualCode) {
-      const sig = `${vol}|${vUnitRaw}|${mUnit}|${tolPct}|${vals.join(",")}`;
       if (userPred === actualCode) {
-        if (allowUpdate) updateGauge("3", sig, true);
         predBanner = `<div style="margin-bottom:0.5rem;padding:0.45rem 0.65rem;border-radius:5px;background:rgba(255,255,255,0.75);border:1px solid var(--ok-border);color:var(--ok-text);"><strong>Prediction Correct!</strong> Your match was <em>${diagShort}</em>.</div>`;
       } else {
-        if (allowUpdate) updateGauge("3", sig, false);
-        predBanner = `<div style="margin-bottom:0.5rem;padding:0.45rem 0.65rem;border-radius:5px;background:rgba(255,255,255,0.75);border:1px solid var(--err-border);color:var(--err-text);"><strong>Prediction Mismatch:</strong> Compare Accuracy (% Error vs. ±${tolDisp}%) and Precision (%CV vs. ${tolDisp}%). Actual result: <em>${diagShort}</em>.</div>`;
+        predBanner = `<div style="margin-bottom:0.5rem;padding:0.45rem 0.65rem;border-radius:5px;background:rgba(255,255,255,0.75);border:1px solid var(--warn-border);color:var(--warn-text);"><strong>Worked Breakdown (after ${MAX_TRIES_BEFORE_REVEAL} tries):</strong> Compare Accuracy (% Error vs. ±${tolDisp}%) and Consistency (%CV vs. ${tolDisp}%). Actual result: <em>${diagShort}</em>.</div>`;
       }
     }
 
@@ -2879,10 +3989,10 @@ No permission is granted to copy, modify, redistribute, or use commercially with
     });
   }
 
-  $("btn-mass-calc").addEventListener("click", () => runMassCalc(true));
+  $("btn-mass-calc").addEventListener("click", runMassCalc);
 
   $("btn-mass-save").addEventListener("click", () => {
-    const ev = runMassCalc(true);
+    const ev = runMassCalc();
     if (!ev) return;
     massComparisonRows.push(ev);
     renderMassCompareTable();
@@ -2958,9 +4068,10 @@ No permission is granted to copy, modify, redistribute, or use commercially with
     $("mass-tol").value = "5";
     $("mass-reps").value = p.reps;
     $("mass-pred").value = "";
+    massTracker.sig = null;
     $("mass-pred").focus();
     $("mass-out").className = "result-box";
-    $("mass-out").innerHTML = `<strong>Practice Ready:</strong> Tool is <strong>${p.vessel}</strong>, target is <span class="mono">${p.vol} ${p.vunit.replace("u","µ")}</span>, scale readings are <span class="mono">${p.reps} ${p.munit}</span>. Pick your prediction above and click <strong>Check Measurements</strong>.`;
+    $("mass-out").innerHTML = `<strong>Practice Ready:</strong> Tool is <strong>${p.vessel}</strong>, target is <span class="mono">${p.vol} ${p.vunit.replace("u","µ")}</span>, scale readings are <span class="mono">${p.reps} ${p.munit}</span>. Choose your prediction above and click <strong>Check Measurements</strong>.`;
   });
 
   // ==========================================================
@@ -3580,13 +4691,16 @@ No permission is granted to copy, modify, redistribute, or use commercially with
     img.src = url;
   });
 
-  // ---------- Initial Render ----------
+  // ---------- Initial Render (Prompts Only — No Pre-Shown Answers) ----------
+  startScaleRound(false);
   initDialSelects();
   populateUnitSelects("vol");
-  runBasicWareCheck(false);
-  runSingleCalc(false);
-  runMpCheck();
-  runMassCalc(false);
+  showBwPrompt();
+  showSinglePrompt();
+  showSerialPrompt();
+  updateDialUI("");
+  showMpPrompt();
+  showMassPrompt();
   renderMassCompareTable();
   loadPlotPreset("osmosis");
   renderGauges();
