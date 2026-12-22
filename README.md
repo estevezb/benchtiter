@@ -1,4 +1,4 @@
-# BenchTiter — Biology Lab Companion
+# BenchTiter - Biology Lab Unit Conversion and Dilution Tools
 
 **BenchTiter** is a browser-based quantitative companion for introductory biology laboratories. It helps students practice unit conversions, choose appropriate labware, calculate dilutions, check water-mass accuracy and precision, and plot replicate lab data.
 
