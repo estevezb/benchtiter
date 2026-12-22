@@ -1,4 +1,4 @@
-# BenchTiter — Biology Lab Companion
+# BenchTiter - Web Browser-Based Biology Lab Tool
 
 **BenchTiter** is a browser-based quantitative companion for introductory biology laboratories. It helps students build intuition for metric orders of magnitude, practice unit conversions, choose appropriate labware, calculate dilutions, check water-mass accuracy and precision, and plot replicate lab data.
 
@@ -20,7 +20,7 @@
 
 ## Technical & Privacy Notes
 
-- **100% Client-Side:** Runs entirely inside the user's web browser from a single `index.html` file with zero external JavaScript/CSS libraries and zero backend servers.
+- **100% Client-Side:** Runs entirely inside the user's web browser.
 - **Zero PII & Zero Tracking:** No logins, cookies, analytics, or student data collection. Closing or refreshing the browser tab clears entered data unless exported locally by the user.
 - **Offline Ready:** All calculations, SVG plots, audio cues, and fallback icons run locally without an internet connection.
 
