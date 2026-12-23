@@ -1180,6 +1180,34 @@ No permission is granted to copy, modify, redistribute, or use commercially with
       white-space: nowrap;
     }
 
+
+    /* ---------- Tab 3: Visual Target Dot Strip ---------- */
+    .dot-strip-wrap {
+      margin-top: 0.85rem;
+      padding: 0.65rem 0.75rem 0.5rem;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow-x: auto;
+    }
+
+    .dot-strip-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .dot-strip-svg {
+      display: block;
+      width: 100%;
+      max-width: 720px;
+      height: auto;
+      margin: 0 auto;
+    }
+
   </style>
 </head>
 <body>
@@ -1700,125 +1728,69 @@ No permission is granted to copy, modify, redistribute, or use commercially with
     </article>
   </section>
 
-  <!-- ==================== TAB 3: WATER-MASS CHECK (MULTI-VESSEL + COPY/CSV) ==================== -->
+  <!-- ==================== TAB 3: WATER-MASS CHECK (SIMPLIFIED FOR INTRO BIO) ==================== -->
   <section id="tool3" class="tab-panel">
-
-    <section class="gauge-strip" aria-label="Water-Mass Check Readiness Gauge">
-      <div class="gauge-top">
-        <span class="gauge-heading">Practice Readiness</span>
-        <div class="ctrl-group">
-          <button type="button" class="btn-xs" id="btn-mute-3" aria-pressed="false" title="Toggle audio">Audio: On</button>
-          <button type="button" class="btn-xs" id="btn-reset-g3">Reset Gauge</button>
-        </div>
-      </div>
-
-      <div class="gauge-grid single-gauge">
-        <div class="gauge-card p3" id="gcard-3">
-          <div class="gauge-meta">
-            <span class="gauge-label">3. Water-Mass Check</span>
-            <span class="gauge-state" id="gstate-3">Starting</span>
-          </div>
-          <svg class="dial-svg" viewBox="0 0 80 44" aria-hidden="true">
-            <path d="M 10 36 A 30 30 0 0 1 25 10.02" fill="none" stroke="#e5e7eb" stroke-width="6"/>
-            <path d="M 25 10.02 A 30 30 0 0 1 55 10.02" fill="none" stroke="#fde68a" stroke-width="6"/>
-            <path d="M 55 10.02 A 30 30 0 0 1 70 36" fill="none" stroke="#4ade80" stroke-width="6"/>
-            <g class="dial-needle" id="needle-3" style="transform: rotate(-75deg);">
-              <line x1="40" y1="36" x2="40" y2="11" stroke="#1f2328" stroke-width="2.4" stroke-linecap="round"/>
-            </g>
-            <circle cx="40" cy="36" r="3.6" fill="#1f2328"/>
-          </svg>
-        </div>
-      </div>
-    </section>
 
     <article class="page-card page-3" id="sec-mass">
       <div class="page-card-header">
         <div class="summary-left">
           <span class="panel-badge">3</span>
-          <h2 class="panel-title">Water-Mass Check (Accuracy vs. Precision)</h2>
+          <h2 class="panel-title">Water-Mass Check (Accuracy &amp; Consistency)</h2>
           <a class="thumb-link" href="https://commons.wikimedia.org/wiki/File:Precision_versus_accuracy.svg" target="_blank" rel="noopener noreferrer" title="Wikimedia Commons: Precision_versus_accuracy.svg">
             <img class="panel-thumb" data-fallback="3" src="https://commons.wikimedia.org/wiki/Special:FilePath/Precision_versus_accuracy.svg?width=160" alt="Precision versus accuracy diagram" />
           </a>
         </div>
-        <div class="summary-right">
-          <span class="status-dot" id="dot-3" aria-hidden="true"></span>
-        </div>
       </div>
 
       <div class="panel-body">
-        <p class="card-desc"><span class="inst-tag">INSTRUCTIONS:</span> Use a digital scale to check how closely your lab tools measure water (1 mL of water weighs about 1 gram). Pick the tool you tested, type your target volume and scale readings, predict whether the data are accurate and consistent, and click <strong>Check Measurements</strong>.</p>
+        <p class="card-desc"><span class="inst-tag">INSTRUCTIONS:</span> Use a digital scale to check how closely your lab tools measure water (<strong>1 mL of water weighs about 1 g</strong>). Pick the tool you tested, enter your target volume and scale readings, and add each tool to the comparison table below.</p>
 
-        <div class="grid-4">
+        <div class="grid-3">
           <label class="field">
             <span class="field-label">Lab Tool Tested</span>
             <select id="mass-vessel">
-              <option value="3 mL Transfer Pipette">3 mL Transfer Pipette</option>
-              <option value="10 mL Graduated Cylinder" selected>10 mL Graduated Cylinder</option>
-              <option value="25 mL Graduated Cylinder">25 mL Graduated Cylinder</option>
-              <option value="50 mL Graduated Cylinder">50 mL Graduated Cylinder</option>
-              <option value="100 mL Graduated Cylinder">100 mL Graduated Cylinder</option>
-              <option value="100 mL Beaker">100 mL Beaker</option>
               <option value="100 mL Erlenmeyer Flask">100 mL Erlenmeyer Flask</option>
+              <option value="100 mL Beaker">100 mL Beaker</option>
+              <option value="50 mL Graduated Cylinder">50 mL Graduated Cylinder</option>
+              <option value="10 mL Graduated Cylinder" selected>10 mL Graduated Cylinder</option>
+              <option value="3 mL Transfer Pipette">3 mL Transfer Pipette</option>
+              <option value="25 mL Graduated Cylinder">25 mL Graduated Cylinder</option>
+              <option value="100 mL Graduated Cylinder">100 mL Graduated Cylinder</option>
               <option value="Micropipette">Micropipette</option>
               <option value="CUSTOM">Other (type custom name)</option>
             </select>
-          </label>
-          <label class="field hidden" id="mass-custom-wrap">
-            <span class="field-label">Custom Tool Name</span>
-            <input type="text" id="mass-vessel-custom" placeholder="e.g. P200 Micropipette" />
           </label>
           <label class="field">
             <span class="field-label">Target Volume</span>
             <input type="number" id="mass-vol" step="any" value="10" />
           </label>
           <label class="field">
-            <span class="field-label">Volume Unit</span>
-            <select id="mass-vunit">
-              <option value="mL" selected>mL</option>
-              <option value="uL">&micro;L</option>
-            </select>
-          </label>
-          <label class="field">
-            <span class="field-label">Scale Mass Unit</span>
-            <select id="mass-munit">
-              <option value="g" selected>grams (g)</option>
-              <option value="mg">milligrams (mg)</option>
+            <span class="field-label">Units</span>
+            <select id="mass-unit-pair">
+              <option value="mL_g" selected>mL &amp; grams (g) — 1 mL &approx; 1 g</option>
+              <option value="uL_mg">&micro;L &amp; milligrams (mg) — 1 &micro;L &approx; 1 mg</option>
             </select>
           </label>
         </div>
 
-        <div class="grid-3" style="margin-top:0.8rem;">
+        <div class="hidden" id="mass-custom-wrap" style="margin-top:0.8rem;max-width:340px;">
           <label class="field">
-            <span class="field-label">Water Density (g/mL)</span>
-            <input type="number" id="mass-density" step="0.001" value="1.000" title="1.000 g/mL standard room-temperature estimate" />
-          </label>
-          <label class="field">
-            <span class="field-label">Allowed Error (&plusmn;%)</span>
-            <input type="number" id="mass-tol" step="0.5" min="0.5" max="50" value="5" />
-          </label>
-          <label class="field">
-            <span class="field-label">Your Prediction</span>
-            <select id="mass-pred">
-              <option value="">— Predict accuracy &amp; consistency —</option>
-              <option value="HH">On Target &amp; Consistent (High Accuracy, High Precision)</option>
-              <option value="LH">Off Target, but Consistent (Low Accuracy, High Precision)</option>
-              <option value="HL">On Average, but Scattered (High Accuracy, Low Precision)</option>
-              <option value="LL">Off Target &amp; Scattered (Low Accuracy, Low Precision)</option>
-            </select>
+            <span class="field-label">Custom Tool Name</span>
+            <input type="text" id="mass-vessel-custom" placeholder="e.g. P200 Micropipette" />
           </label>
         </div>
 
         <div style="margin-top:0.8rem;">
           <label class="field">
             <span class="field-label">Measured Masses from Scale (separate trials with commas or spaces)</span>
-            <input type="text" id="mass-reps" value="9.92, 10.05, 9.98, 10.01" placeholder="e.g. 9.92, 10.05, 9.98, 10.01" />
+            <input type="text" id="mass-reps" value="" placeholder="e.g. 9.92, 10.05, 9.98, 10.01" />
           </label>
         </div>
 
         <div class="btn-row">
           <button type="button" class="btn" id="btn-mass-calc">Check Measurements</button>
           <button type="button" class="btn btn-secondary" id="btn-mass-save">Add to Comparison Table</button>
-          <button type="button" class="btn btn-secondary" id="btn-mass-practice">New Practice Dataset</button>
+          <button type="button" class="btn btn-secondary" id="btn-mass-sample">Load Example Data</button>
           <button type="button" class="btn btn-secondary" id="btn-mass-demo">Load Example Comparison</button>
         </div>
 
@@ -2157,14 +2129,14 @@ No permission is granted to copy, modify, redistribute, or use commercially with
 
   function syncMuteButtons() {
     const label = audioEnabled ? "Audio: On" : "Audio: Muted";
-    ["btn-mute-1", "btn-mute-2", "btn-mute-3"].forEach((id) => {
+    ["btn-mute-1", "btn-mute-2"].forEach((id) => {
       const btn = $(id);
       btn.textContent = label;
       btn.setAttribute("aria-pressed", String(!audioEnabled));
     });
   }
 
-  ["btn-mute-1", "btn-mute-2", "btn-mute-3"].forEach((id) => {
+  ["btn-mute-1", "btn-mute-2"].forEach((id) => {
     $(id).addEventListener("click", () => {
       audioEnabled = !audioEnabled;
       syncMuteButtons();
@@ -2180,8 +2152,7 @@ No permission is granted to copy, modify, redistribute, or use commercially with
     "1B": { consecutive: 0, lastSig: null },
     "1C": { consecutive: 0, lastSig: null },
     "1D": { consecutive: 0, lastSig: null },
-    "2":  { consecutive: 0, lastSig: null },
-    "3":  { consecutive: 0, lastSig: null }
+    "2":  { consecutive: 0, lastSig: null }
   };
 
   function renderGauges() {
@@ -2216,10 +2187,6 @@ No permission is granted to copy, modify, redistribute, or use commercially with
   });
   $("btn-reset-g2").addEventListener("click", () => {
     gaugeState["2"] = { consecutive: 0, lastSig: null };
-    renderGauges();
-  });
-  $("btn-reset-g3").addEventListener("click", () => {
-    gaugeState["3"] = { consecutive: 0, lastSig: null };
     renderGauges();
   });
 
@@ -3686,16 +3653,23 @@ No permission is granted to copy, modify, redistribute, or use commercially with
   $("btn-dial-fill").addEventListener("click", fillTargetDial);
 
   // ==========================================================
-  // TAB 3: WATER-MASS CHECK + MULTI-VESSEL COMPARISON (2-TRY SCAFFOLDING)
+  // TAB 3: WATER-MASS CHECK (SIMPLIFIED: MEAN, % ERROR, RANGE & DOT STRIP)
   // ==========================================================
   let massComparisonRows = [];
   let lastMassEvaluation = null;
-  const massTracker = makeTracker();
+
+  function getMassUnits() {
+    if ($("mass-unit-pair").value === "uL_mg") {
+      return { vUnit: "µL", mUnit: "mg" };
+    }
+    return { vUnit: "mL", mUnit: "g" };
+  }
 
   function showMassPrompt() {
     lastMassEvaluation = null;
+    const { vUnit, mUnit } = getMassUnits();
     $("mass-out").className = "result-box";
-    $("mass-out").innerHTML = `<strong>Ready:</strong> Look at your target volume and scale readings above, select your prediction in <strong>Your Prediction</strong>, and click <strong>Check Measurements</strong>.`;
+    $("mass-out").innerHTML = `<strong>Ready:</strong> Enter your target volume (${vUnit}) and scale readings (${mUnit}) above, then click <strong>Check Measurements</strong> or <strong>Add to Comparison Table</strong>.`;
   }
 
   $("mass-vessel").addEventListener("change", () => {
@@ -3704,11 +3678,12 @@ No permission is granted to copy, modify, redistribute, or use commercially with
     if (isCustom) $("mass-vessel-custom").focus();
   });
 
-  ["mass-vol", "mass-vunit", "mass-munit", "mass-density", "mass-tol", "mass-reps"].forEach((id) => {
-    $(id).addEventListener("change", () => {
-      massTracker.sig = null;
-      showMassPrompt();
-    });
+  $("mass-unit-pair").addEventListener("change", () => {
+    const { mUnit } = getMassUnits();
+    $("mass-reps").placeholder = mUnit === "mg"
+      ? "e.g. 198, 201, 199, 202"
+      : "e.g. 9.92, 10.05, 9.98, 10.01";
+    showMassPrompt();
   });
 
   function getSelectedVesselName() {
@@ -3719,34 +3694,97 @@ No permission is granted to copy, modify, redistribute, or use commercially with
     return $("mass-vessel").value;
   }
 
+  function buildDotStripSvg(target, mean, vals, mUnit) {
+    const W = 680, H = 112;
+    const padL = 44, padR = 44;
+    const trackW = W - padL - padR;
+    const axisY = 62;
+
+    const minVal = Math.min(...vals);
+    const maxVal = Math.max(...vals);
+
+    // Keep a sensible minimum visual window (±10% of target) so tight tools visually look tight
+    const minHalfSpan = Math.max(Math.abs(target) * 0.10, 0.2);
+    let xMin = Math.min(target - minHalfSpan, minVal);
+    let xMax = Math.max(target + minHalfSpan, maxVal);
+    const rawSpan = xMax - xMin;
+    if (minVal < target - minHalfSpan) xMin -= rawSpan * 0.08;
+    if (maxVal > target + minHalfSpan) xMax += rawSpan * 0.08;
+
+    const xToPx = (v) => padL + ((v - xMin) / (xMax - xMin)) * trackW;
+
+    const targetX = xToPx(target);
+    const meanX = xToPx(mean);
+    const minX = xToPx(minVal);
+    const maxX = xToPx(maxVal);
+
+    let p = [];
+    p.push(`<rect x="0" y="0" width="${W}" height="${H}" fill="#ffffff"/>`);
+
+    // Subtle ±5% target comfort band
+    const bandLo = xToPx(Math.max(xMin, target * 0.95));
+    const bandHi = xToPx(Math.min(xMax, target * 1.05));
+    p.push(`<rect x="${bandLo.toFixed(1)}" y="34" width="${Math.max(1, bandHi - bandLo).toFixed(1)}" height="54" fill="#dafbe1" fill-opacity="0.55" rx="3"/>`);
+
+    // Axis line & end ticks
+    p.push(`<line x1="${padL}" y1="${axisY}" x2="${W - padR}" y2="${axisY}" stroke="#94a3b8" stroke-width="2"/>`);
+    [xMin, xMax].forEach((endVal) => {
+      const ex = xToPx(endVal);
+      p.push(`<line x1="${ex.toFixed(1)}" y1="${axisY - 5}" x2="${ex.toFixed(1)}" y2="${axisY + 5}" stroke="#94a3b8" stroke-width="1.5"/>`);
+      p.push(`<text x="${ex.toFixed(1)}" y="${axisY + 21}" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#59636e">${escapeHtml(fmt(endVal, 2))} ${escapeHtml(mUnit)}</text>`);
+    });
+
+    // Spread bar (Min to Max) when n >= 2
+    if (vals.length >= 2) {
+      p.push(`<line x1="${minX.toFixed(1)}" y1="${axisY}" x2="${maxX.toFixed(1)}" y2="${axisY}" stroke="#d97706" stroke-width="5" stroke-linecap="round" opacity="0.45"/>`);
+    }
+
+    // Target dashed vertical line
+    p.push(`<line x1="${targetX.toFixed(1)}" y1="26" x2="${targetX.toFixed(1)}" y2="90" stroke="#116329" stroke-width="2" stroke-dasharray="4,3"/>`);
+    p.push(`<text x="${targetX.toFixed(1)}" y="19" text-anchor="middle" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="11.5" font-weight="700" fill="#116329">Target: ${escapeHtml(fmt(target, 3))} ${escapeHtml(mUnit)}</text>`);
+
+    // Individual trial dots (slight vertical stagger if dots overlap)
+    const sortedWithIdx = vals.map((v, i) => ({ v, x: xToPx(v), i })).sort((a, b) => a.x - b.x);
+    const placedDots = [];
+    sortedWithIdx.forEach((d) => {
+      let rowOffset = 0;
+      for (const prev of placedDots) {
+        if (Math.abs(prev.x - d.x) < 11 && prev.yOff === rowOffset) {
+          rowOffset = rowOffset <= 0 ? (Math.abs(rowOffset) + 11) : -rowOffset;
+        }
+      }
+      placedDots.push({ x: d.x, yOff: rowOffset });
+      const cy = axisY + rowOffset;
+      p.push(`<circle cx="${d.x.toFixed(1)}" cy="${cy.toFixed(1)}" r="5.5" fill="#d97706" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.3"><title>Trial: ${escapeHtml(fmt(d.v, 4))} ${escapeHtml(mUnit)}</title></circle>`);
+    });
+
+    // Average marker (blue diamond on axis)
+    const dSz = 7;
+    const pts = `${meanX.toFixed(1)},${(axisY - dSz).toFixed(1)} ${(meanX + dSz).toFixed(1)},${axisY} ${meanX.toFixed(1)},${(axisY + dSz).toFixed(1)} ${(meanX - dSz).toFixed(1)},${axisY}`;
+    p.push(`<polygon points="${pts}" fill="#0f5c78" stroke="#ffffff" stroke-width="1.5"><title>Average: ${escapeHtml(fmt(mean, 4))} ${escapeHtml(mUnit)}</title></polygon>`);
+
+    // Legend along bottom
+    p.push(`<text x="${W / 2}" y="${H - 5}" text-anchor="middle" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="10.5" fill="#59636e">Green band = &plusmn;5% of Target &nbsp;|&nbsp; Blue diamond = Average &nbsp;|&nbsp; Orange dots = Individual Trials</text>`);
+
+    return `<svg class="dot-strip-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Visual comparison of individual trials against target mass">${p.join("")}</svg>`;
+  }
+
   function runMassCalc() {
     const out = $("mass-out");
     const vRaw = $("mass-vol").value.trim();
-    const dRaw = $("mass-density").value.trim();
-    const tRaw = $("mass-tol").value.trim();
     const vol = parseFloat(vRaw);
-    const density = parseFloat(dRaw);
-    const tolPct = parseFloat(tRaw);
+    const { vUnit, mUnit } = getMassUnits();
 
     lastMassEvaluation = null;
 
-    if (vRaw === "" || !Number.isFinite(vol) || vol <= 0 || dRaw === "" || !Number.isFinite(density) || density <= 0) {
+    if (vRaw === "" || !Number.isFinite(vol) || vol <= 0) {
       out.className = "result-box err";
-      out.innerHTML = "Enter a positive target volume and water density.";
-      return null;
-    }
-    if (tRaw === "" || !Number.isFinite(tolPct) || tolPct <= 0) {
-      out.className = "result-box err";
-      out.innerHTML = "Enter a positive allowed error percentage (for example, 5).";
+      out.innerHTML = "Enter a positive target volume.";
       return null;
     }
 
-    const vUnitRaw = $("mass-vunit").value;
-    const vUnitDisp = vUnitRaw.replace("u", "µ");
-    const volML = vUnitRaw === "uL" ? vol / 1000 : vol;
-    const mUnit = $("mass-munit").value;
-    const predG = volML * density;
-    const predInUnit = mUnit === "mg" ? predG * 1000 : predG;
+    // 1 mL water = 1 g; 1 µL water = 1 mg
+    const expectedMass = vol;
 
     const tokens = $("mass-reps").value.split(/[\s,;]+/).filter((t) => t.trim() !== "");
     const vals = [];
@@ -3757,179 +3795,106 @@ No permission is granted to copy, modify, redistribute, or use commercially with
         out.innerHTML = `Could not read <span class="mono">"${escapeHtml(tok)}"</span> as a number. Separate your scale readings with commas or spaces.`;
         return null;
       }
-      vals.push(n);
+      vals.push(n); // Explicit zeros preserved
     }
 
     const n = vals.length;
     if (n === 0) {
-      out.className = "result-box err";
-      out.innerHTML = "Enter at least one scale reading.";
+      out.className = "result-box warn";
+      out.innerHTML = `Enter your scale readings in <strong>Measured Masses from Scale</strong> above (for example, <span class="mono">${mUnit === "mg" ? "198, 201, 199, 202" : "9.92, 10.05, 9.98, 10.01"}</span>), then click <strong>Check Measurements</strong>.`;
+      $("mass-reps").focus();
       return null;
     }
 
-    const sig = `${vol}|${vUnitRaw}|${mUnit}|${tolPct}|${vals.join(",")}`;
-    syncTracker(massTracker, sig);
-
     const mean = vals.reduce((a, b) => a + b, 0) / n;
-    const pctErr = ((mean - predInUnit) / predInUnit) * 100;
+    const diff = mean - expectedMass;
+    const pctErr = (diff / expectedMass) * 100;
+    const minVal = Math.min(...vals);
+    const maxVal = Math.max(...vals);
+    const range = maxVal - minVal;
+    const relRangePct = (range / expectedMass) * 100;
 
-    let sdText = "Need 2+ trials";
-    let cvText = "Need 2+ trials";
-    let sd = null;
-    let cv = null;
-    let actualCode = null;
-    let accurate = Math.abs(pctErr) <= tolPct;
-    let precise = false;
+    const closeToTarget = Math.abs(pctErr) <= 5;
+    const tightSpread = n >= 2 && relRangePct <= 5;
 
-    if (n >= 2) {
-      const ss = vals.reduce((acc, x) => acc + Math.pow(x - mean, 2), 0);
-      sd = Math.sqrt(ss / (n - 1));
-      cv = mean !== 0 ? (sd / Math.abs(mean)) * 100 : null;
-      sdText = `${fmt(sd, 4)} ${mUnit}`;
-      cvText = cv !== null ? `${fmt(cv, 2)}%` : "Undefined (mean = 0)";
-      precise = cv !== null && cv <= tolPct;
-      if (accurate && precise) actualCode = "HH";
-      else if (!accurate && precise) actualCode = "LH";
-      else if (accurate && !precise) actualCode = "HL";
-      else actualCode = "LL";
-    }
-
-    const userPred = $("mass-pred").value;
-
-    // Require prediction before revealing calculations when n >= 2 (unless already unlocked)
-    if (n >= 2 && !massTracker.unlocked) {
-      if (!userPred) {
-        out.className = "result-box warn";
-        out.innerHTML = `<strong>Make a prediction first!</strong> Eyeball your scale readings against the target volume (1 mL water &approx; 1 g), choose an option in <strong>Your Prediction</strong> above, then click <strong>Check Measurements</strong>.`;
-        $("mass-pred").focus();
-        return null;
-      }
-
-      if (userPred !== actualCode) {
-        updateGauge("3", sig, false);
-        const attempt = recordWrongAttempt(massTracker, userPred);
-
-        const predAcc = userPred[0] === "H";
-        const predPrec = userPred[1] === "H";
-        let hint = "";
-        if (predAcc !== accurate && predPrec === precise) {
-          hint = `You got <strong>consistency (precision)</strong> right, but take another look at <strong>accuracy</strong>: compare your scale readings to the expected water mass (1 mL &approx; 1 g). Are they within &plusmn;${fmt(tolPct, 2)}% of target?`;
-        } else if (predAcc === accurate && predPrec !== precise) {
-          hint = `You got <strong>accuracy</strong> right, but look closely at <strong>consistency (precision)</strong>: how tightly clustered are your individual trial readings compared to each other?`;
-        } else {
-          hint = `Check two things separately: (1) <strong>Accuracy</strong> — are the readings centered near expected water mass (1 mL &approx; 1 g)? (2) <strong>Consistency</strong> — are the trials close to one another or widely spread out?`;
-        }
-
-        if (attempt.repeated) {
-          out.className = "result-box warn";
-          out.innerHTML = `<strong>Try a different prediction:</strong> You already tried that option.<div style="margin-top:0.35rem;"><strong>Hint:</strong> ${hint}</div>`;
-          return null;
-        }
-
-        if (!attempt.reveal) {
-          out.className = "result-box warn";
-          out.innerHTML = `
-            <div><strong>Not quite (Try ${attempt.count} of ${MAX_TRIES_BEFORE_REVEAL}):</strong> Re-check your readings and choose another prediction above.</div>
-            <div style="margin-top:0.35rem;"><strong>Hint:</strong> ${hint}</div>
-          `;
-          return null;
-        }
-        // Else: 2 wrong tries reached -> fall through to full worked display
-      } else {
-        massTracker.unlocked = true;
-        updateGauge("3", sig, true);
-      }
-    }
-
-    let diagTitle = "";
-    let diagShort = "";
-    let diagBody = "";
+    let summaryTitle = "";
+    let summaryBody = "";
     let boxClass = "result-box";
-    const tolDisp = fmt(tolPct, 2);
 
     if (n < 2) {
-      boxClass = "result-box warn";
-      diagTitle = "Single Trial Only (n = 1)";
-      diagShort = "Single trial";
-      diagBody = `You can compare this reading to the expected water mass (${pctErr >= 0 ? "+" : ""}${fmt(pctErr, 2)}% vs. ±${tolDisp}%), but checking consistency (SD and %CV) takes at least 2–3 repeated trials.`;
-    } else if (actualCode === "HH") {
+      boxClass = closeToTarget ? "result-box ok" : "result-box warn";
+      summaryTitle = "Single Trial Recorded (n = 1)";
+      summaryBody = `This reading is <strong>${pctErr >= 0 ? "+" : ""}${fmt(pctErr, 1)}%</strong> from the expected ${fmt(expectedMass, 3)} ${mUnit}. Add 2–4 repeated trials to see how consistent this tool is.`;
+    } else if (closeToTarget && tightSpread) {
       boxClass = "result-box ok";
-      diagTitle = "On Target & Consistent (High Accuracy, High Precision)";
-      diagShort = "Accurate & Consistent";
-      diagBody = `Your average is within ±${tolDisp}% of expected water mass and your trials stay tightly grouped (CV ≤ ${tolDisp}%).`;
-    } else if (actualCode === "LH") {
+      summaryTitle = "Close to Target & Consistent";
+      summaryBody = `Your average (${fmt(mean, 3)} ${mUnit}) landed within 5% of target and all ${n} trials stayed tightly grouped (spread of ${fmt(range, 3)} ${mUnit}).`;
+    } else if (!closeToTarget && tightSpread) {
       boxClass = "result-box warn";
-      diagTitle = "Off Target, but Consistent (Low Accuracy, High Precision)";
-      diagShort = "Consistent, Off Target";
-      diagBody = `Your trials are repeatable (CV ≤ ${tolDisp}%), but the average is off by more than ±${tolDisp}%. Check how you read the line/meniscus, whether the scale was zeroed (tared), or whether the container markings are only rough estimates.`;
-    } else if (actualCode === "HL") {
+      summaryTitle = "Consistent Trials, but Off Target";
+      summaryBody = `Your ${n} trials agreed closely with each other (spread of ${fmt(range, 3)} ${mUnit}), but the average was off by <strong>${pctErr >= 0 ? "+" : ""}${fmt(pctErr, 1)}%</strong>. Check whether the scale was zeroed (tared), how you read the meniscus, or whether this container's printed lines are only rough estimates.`;
+    } else if (closeToTarget && !tightSpread) {
       boxClass = "result-box warn";
-      diagTitle = "On Average, but Scattered (High Accuracy, Low Precision)";
-      diagShort = "Accurate Avg, Scattered";
-      diagBody = `The average landed within ±${tolDisp}%, but individual trials vary widely (CV > ${tolDisp}%). Try using the exact same technique and eye-level meniscus check on every pour.`;
+      summaryTitle = "Average Near Target, but Wide Spread";
+      summaryBody = `The average landed near ${fmt(expectedMass, 3)} ${mUnit}, but individual trials stretched from ${fmt(minVal, 3)} to ${fmt(maxVal, 3)} ${mUnit} (spread of ${fmt(range, 3)} ${mUnit}). Check that every pour uses the same eye-level meniscus reading and full transfer.`;
     } else {
       boxClass = "result-box err";
-      diagTitle = "Off Target & Scattered (Low Accuracy, Low Precision)";
-      diagShort = "Off Target & Scattered";
-      diagBody = `Both the average error (> ±${tolDisp}%) and trial-to-trial spread (CV > ${tolDisp}%) are high. Re-zero the scale, verify the markings on your tool, and repeat slowly.`;
-    }
-
-    let predBanner = "";
-    if (userPred && actualCode) {
-      if (userPred === actualCode) {
-        predBanner = `<div style="margin-bottom:0.5rem;padding:0.45rem 0.65rem;border-radius:5px;background:rgba(255,255,255,0.75);border:1px solid var(--ok-border);color:var(--ok-text);"><strong>Prediction Correct!</strong> Your match was <em>${diagShort}</em>.</div>`;
-      } else {
-        predBanner = `<div style="margin-bottom:0.5rem;padding:0.45rem 0.65rem;border-radius:5px;background:rgba(255,255,255,0.75);border:1px solid var(--warn-border);color:var(--warn-text);"><strong>Worked Breakdown (after ${MAX_TRIES_BEFORE_REVEAL} tries):</strong> Compare Accuracy (% Error vs. ±${tolDisp}%) and Consistency (%CV vs. ${tolDisp}%). Actual result: <em>${diagShort}</em>.</div>`;
-      }
+      summaryTitle = "Off Target & Wide Spread";
+      summaryBody = `Both the average error (<strong>${pctErr >= 0 ? "+" : ""}${fmt(pctErr, 1)}%</strong>) and the spread between trials (${fmt(range, 3)} ${mUnit}) are large. Re-zero the scale, verify the markings on this tool, and compare it with a smaller graduated cylinder.`;
     }
 
     const zeroNotice = vals.includes(0)
-      ? `<div style="margin-top:0.4rem;font-size:0.84rem;"><strong>Note:</strong> Zero reading(s) were kept in the trial count and average.</div>`
+      ? `<div style="margin-top:0.45rem;font-size:0.84rem;"><strong>Note:</strong> Zero reading(s) were kept in the trial count and average.</div>`
+      : "";
+
+    const rangeTileVal = n >= 2
+      ? `${fmt(range, 3)} ${mUnit}`
+      : `Need 2+ trials`;
+
+    const minMaxSub = n >= 2
+      ? `<div style="font-size:0.78rem;color:var(--muted);margin-top:0.15rem;">${fmt(minVal, 3)} – ${fmt(maxVal, 3)} ${mUnit}</div>`
       : "";
 
     out.className = boxClass;
     out.innerHTML = `
-      ${predBanner}
-      <div><strong>Result: ${diagTitle}</strong> — ${diagBody}</div>
+      <div><strong>${summaryTitle}:</strong> ${summaryBody}</div>
       <div class="stat-grid">
         <div class="stat-tile">
           <div class="stat-label">Expected Mass</div>
-          <div class="stat-val">${fmt(predInUnit, 4)} ${mUnit}</div>
+          <div class="stat-val">${fmt(expectedMass, 3)} ${mUnit}</div>
         </div>
         <div class="stat-tile">
-          <div class="stat-label">Measured Mean (n = ${n})</div>
-          <div class="stat-val">${fmt(mean, 4)} ${mUnit}</div>
+          <div class="stat-label">Average Mass (n = ${n})</div>
+          <div class="stat-val">${fmt(mean, 3)} ${mUnit}</div>
         </div>
         <div class="stat-tile">
           <div class="stat-label">Accuracy (% Error)</div>
-          <div class="stat-val">${pctErr >= 0 ? "+" : ""}${fmt(pctErr, 2)}%</div>
+          <div class="stat-val">${pctErr >= 0 ? "+" : ""}${fmt(pctErr, 1)}%</div>
+          <div style="font-size:0.78rem;color:var(--muted);margin-top:0.15rem;">${diff >= 0 ? "+" : ""}${fmt(diff, 3)} ${mUnit} from target</div>
         </div>
         <div class="stat-tile">
-          <div class="stat-label">Consistency (SD)</div>
-          <div class="stat-val">${sdText}</div>
-        </div>
-        <div class="stat-tile">
-          <div class="stat-label">Consistency (%CV)</div>
-          <div class="stat-val">${cvText}</div>
+          <div class="stat-label">Spread / Range</div>
+          <div class="stat-val">${rangeTileVal}</div>
+          ${minMaxSub}
         </div>
       </div>
-      <div class="step-line">
-        Expected Mass = ${fmt(volML, 4)} mL &times; ${fmt(density, 4)} g/mL = ${fmt(predInUnit, 4)} ${mUnit} &nbsp;|&nbsp; Allowed Error = &plusmn;${tolDisp}%
+      <div class="dot-strip-wrap">
+        <div class="dot-strip-title">Visual Check: Trials vs. Target (${escapeHtml(getSelectedVesselName())})</div>
+        ${buildDotStripSvg(expectedMass, mean, vals, mUnit)}
       </div>
       ${zeroNotice}
     `;
 
     lastMassEvaluation = {
       vessel: getSelectedVesselName(),
-      targetVol: `${fmt(vol)} ${vUnitDisp}`,
-      expectedMass: `${fmt(predInUnit, 4)} ${mUnit}`,
+      targetVol: `${fmt(vol, 3)} ${vUnit}`,
+      expectedMass: `${fmt(expectedMass, 3)} ${mUnit}`,
       rawTrials: vals.join("; "),
       n: n,
-      mean: `${fmt(mean, 4)} ${mUnit}`,
-      pctErr: `${pctErr >= 0 ? "+" : ""}${fmt(pctErr, 2)}%`,
-      sd: sd !== null ? `${fmt(sd, 4)} ${mUnit}` : "—",
-      cv: cv !== null ? `${fmt(cv, 2)}%` : "—",
-      summary: diagShort
+      mean: `${fmt(mean, 3)} ${mUnit}`,
+      pctErr: `${pctErr >= 0 ? "+" : ""}${fmt(pctErr, 1)}%`,
+      minMax: n >= 2 ? `${fmt(minVal, 3)} – ${fmt(maxVal, 3)} ${mUnit}` : `${fmt(minVal, 3)} ${mUnit}`,
+      range: n >= 2 ? `${fmt(range, 3)} ${mUnit}` : "—"
     };
     return lastMassEvaluation;
   }
@@ -3937,7 +3902,7 @@ No permission is granted to copy, modify, redistribute, or use commercially with
   function renderMassCompareTable() {
     const wrap = $("mass-compare-wrap");
     if (massComparisonRows.length === 0) {
-      wrap.innerHTML = `<div style="padding:0.75rem;border:1px dashed var(--border);border-radius:6px;color:var(--muted);font-size:0.88rem;">No tools saved yet. Test a tool above and click <strong>Add to Comparison Table</strong> to compare glassware side-by-side.</div>`;
+      wrap.innerHTML = `<div style="padding:0.75rem;border:1px dashed var(--border);border-radius:6px;color:var(--muted);font-size:0.88rem;">No tools saved yet. Enter your measurements above and click <strong>Add to Comparison Table</strong> to compare glassware side-by-side.</div>`;
       return;
     }
 
@@ -3949,11 +3914,10 @@ No permission is granted to copy, modify, redistribute, or use commercially with
             <th>Target Vol.</th>
             <th>Expected Mass</th>
             <th>Trials (n)</th>
-            <th>Measured Mean</th>
+            <th>Average Mass</th>
             <th>Accuracy (% Error)</th>
-            <th>SD</th>
-            <th>%CV</th>
-            <th>Summary</th>
+            <th>Lowest – Highest</th>
+            <th>Spread (Range)</th>
             <th></th>
           </tr>
         </thead>
@@ -3969,9 +3933,8 @@ No permission is granted to copy, modify, redistribute, or use commercially with
           <td class="mono">${r.n}</td>
           <td class="mono">${escapeHtml(r.mean)}</td>
           <td class="mono">${escapeHtml(r.pctErr)}</td>
-          <td class="mono">${escapeHtml(r.sd)}</td>
-          <td class="mono">${escapeHtml(r.cv)}</td>
-          <td>${escapeHtml(r.summary)}</td>
+          <td class="mono">${escapeHtml(r.minMax)}</td>
+          <td class="mono">${escapeHtml(r.range)}</td>
           <td><button type="button" class="btn-del-row" data-del-mass="${idx}" title="Remove row">&times;</button></td>
         </tr>
       `;
@@ -4003,12 +3966,31 @@ No permission is granted to copy, modify, redistribute, or use commercially with
     renderMassCompareTable();
   });
 
+  const MASS_SAMPLES = [
+    { vessel: "10 mL Graduated Cylinder", vol: 10, pair: "mL_g", reps: "9.92, 10.05, 9.98, 10.01" },
+    { vessel: "100 mL Erlenmeyer Flask",  vol: 25, pair: "mL_g", reps: "21.8, 23.4, 22.1, 24.6" },
+    { vessel: "3 mL Transfer Pipette",    vol: 2,  pair: "mL_g", reps: "1.94, 2.02, 1.98, 2.01" },
+    { vessel: "50 mL Graduated Cylinder", vol: 10, pair: "mL_g", reps: "9.45, 9.52, 9.48, 9.55" }
+  ];
+  let massSampleIdx = 0;
+
+  $("btn-mass-sample").addEventListener("click", () => {
+    const s = MASS_SAMPLES[massSampleIdx % MASS_SAMPLES.length];
+    massSampleIdx++;
+    $("mass-vessel").value = s.vessel;
+    $("mass-custom-wrap").classList.add("hidden");
+    $("mass-vol").value = String(s.vol);
+    $("mass-unit-pair").value = s.pair;
+    $("mass-reps").value = s.reps;
+    runMassCalc();
+  });
+
   $("btn-mass-demo").addEventListener("click", () => {
     massComparisonRows = [
-      { vessel: "3 mL Transfer Pipette",    targetVol: "3 mL",  expectedMass: "3 g",  rawTrials: "2.89; 2.95; 2.91; 2.94", n: 4, mean: "2.9225 g", pctErr: "-2.58%", sd: "0.0275 g", cv: "0.94%", summary: "Accurate & Consistent" },
-      { vessel: "10 mL Graduated Cylinder", targetVol: "10 mL", expectedMass: "10 g", rawTrials: "9.94; 10.04; 9.98; 10.02", n: 4, mean: "9.995 g", pctErr: "-0.05%", sd: "0.0443 g", cv: "0.44%", summary: "Accurate & Consistent" },
-      { vessel: "100 mL Beaker",            targetVol: "50 mL", expectedMass: "50 g", rawTrials: "44.2; 45.1; 43.9; 44.8", n: 4, mean: "44.5 g",   pctErr: "-11%",   sd: "0.5477 g", cv: "1.23%", summary: "Consistent, Off Target" },
-      { vessel: "100 mL Erlenmeyer Flask",  targetVol: "50 mL", expectedMass: "50 g", rawTrials: "42.5; 47.8; 44.1; 49.0", n: 4, mean: "45.85 g",  pctErr: "-8.3%",  sd: "3.0512 g", cv: "6.65%", summary: "Off Target & Scattered" }
+      { vessel: "100 mL Erlenmeyer Flask",  targetVol: "25 mL", expectedMass: "25 g", rawTrials: "21.8; 23.4; 22.1; 24.6", n: 4, mean: "22.975 g", pctErr: "-8.1%", minMax: "21.8 – 24.6 g",  range: "2.8 g" },
+      { vessel: "50 mL Graduated Cylinder", targetVol: "10 mL", expectedMass: "10 g", rawTrials: "9.6; 10.2; 9.8; 10.1",   n: 4, mean: "9.925 g",  pctErr: "-0.8%", minMax: "9.6 – 10.2 g",   range: "0.6 g" },
+      { vessel: "10 mL Graduated Cylinder", targetVol: "10 mL", expectedMass: "10 g", rawTrials: "9.94; 10.04; 9.98; 10.02", n: 4, mean: "9.995 g", pctErr: "-0.1%", minMax: "9.94 – 10.04 g", range: "0.1 g" },
+      { vessel: "3 mL Transfer Pipette",    targetVol: "2 mL",  expectedMass: "2 g",  rawTrials: "1.94; 2.02; 1.98; 2.01", n: 4, mean: "1.988 g",  pctErr: "-0.6%", minMax: "1.94 – 2.02 g",  range: "0.08 g" }
     ];
     renderMassCompareTable();
   });
@@ -4017,13 +3999,13 @@ No permission is granted to copy, modify, redistribute, or use commercially with
     const grp = $("mass-group-label").value.trim();
     const hasGrp = grp !== "";
     const headers = hasGrp
-      ? ["Group", "Lab_Tool", "Target_Volume", "Expected_Mass", "Trials_n", "Measured_Mean", "Accuracy_Pct_Error", "SD", "CV_Pct", "Summary", "Raw_Trials"]
-      : ["Lab_Tool", "Target_Volume", "Expected_Mass", "Trials_n", "Measured_Mean", "Accuracy_Pct_Error", "SD", "CV_Pct", "Summary", "Raw_Trials"];
+      ? ["Group", "Lab_Tool", "Target_Volume", "Expected_Mass", "Trials_n", "Average_Mass", "Accuracy_Pct_Error", "Lowest_to_Highest", "Spread_Range", "Raw_Trials"]
+      : ["Lab_Tool", "Target_Volume", "Expected_Mass", "Trials_n", "Average_Mass", "Accuracy_Pct_Error", "Lowest_to_Highest", "Spread_Range", "Raw_Trials"];
     const lines = [headers.join(delim)];
     massComparisonRows.forEach((r) => {
       const vals = hasGrp
-        ? [grp, r.vessel, r.targetVol, r.expectedMass, r.n, r.mean, r.pctErr, r.sd, r.cv, r.summary, r.rawTrials]
-        : [r.vessel, r.targetVol, r.expectedMass, r.n, r.mean, r.pctErr, r.sd, r.cv, r.summary, r.rawTrials];
+        ? [grp, r.vessel, r.targetVol, r.expectedMass, r.n, r.mean, r.pctErr, r.minMax, r.range, r.rawTrials]
+        : [r.vessel, r.targetVol, r.expectedMass, r.n, r.mean, r.pctErr, r.minMax, r.range, r.rawTrials];
       lines.push(delim === "," ? vals.map(csvEscape).join(",") : vals.join("\t"));
     });
     return lines.join("\n");
@@ -4045,33 +4027,6 @@ No permission is granted to copy, modify, redistribute, or use commercially with
       return;
     }
     downloadFile(buildMassExport(","), "benchtiter_water_mass_comparison.csv", "text/csv;charset=utf-8;");
-  });
-
-  const MASS_PRACTICE = [
-    { vessel: "100 mL Beaker",            vol: 50,  vunit: "mL", munit: "g",  reps: "44.1, 44.5, 44.3, 44.6" },
-    { vessel: "10 mL Graduated Cylinder", vol: 10,  vunit: "mL", munit: "g",  reps: "9.95, 10.06, 9.92, 10.03" },
-    { vessel: "3 mL Transfer Pipette",    vol: 3,   vunit: "mL", munit: "g",  reps: "2.55, 3.38, 2.68, 3.42" },
-    { vessel: "100 mL Erlenmeyer Flask",  vol: 50,  vunit: "mL", munit: "g",  reps: "41.2, 47.9, 43.0, 48.5" },
-    { vessel: "Micropipette",             vol: 200, vunit: "uL", munit: "mg", reps: "173, 175, 174, 175" }
-  ];
-  let massPracIdx = 0;
-
-  $("btn-mass-practice").addEventListener("click", () => {
-    const p = MASS_PRACTICE[massPracIdx % MASS_PRACTICE.length];
-    massPracIdx++;
-    $("mass-vessel").value = p.vessel;
-    $("mass-custom-wrap").classList.add("hidden");
-    $("mass-vol").value = String(p.vol);
-    $("mass-vunit").value = p.vunit;
-    $("mass-munit").value = p.munit;
-    $("mass-density").value = "1.000";
-    $("mass-tol").value = "5";
-    $("mass-reps").value = p.reps;
-    $("mass-pred").value = "";
-    massTracker.sig = null;
-    $("mass-pred").focus();
-    $("mass-out").className = "result-box";
-    $("mass-out").innerHTML = `<strong>Practice Ready:</strong> Tool is <strong>${p.vessel}</strong>, target is <span class="mono">${p.vol} ${p.vunit.replace("u","µ")}</span>, scale readings are <span class="mono">${p.reps} ${p.munit}</span>. Choose your prediction above and click <strong>Check Measurements</strong>.`;
   });
 
   // ==========================================================
